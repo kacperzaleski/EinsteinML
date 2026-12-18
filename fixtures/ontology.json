@@ -1,0 +1,516 @@
+{
+ "concepts": [
+  {
+   "id": "linear-algebra",
+   "name": "Linear Algebra",
+   "domain": "math",
+   "description": ""
+  },
+  {
+   "id": "calculus",
+   "name": "Calculus",
+   "domain": "math",
+   "description": ""
+  },
+  {
+   "id": "multivariable-calculus",
+   "name": "Multivariable Calculus",
+   "domain": "math",
+   "description": ""
+  },
+  {
+   "id": "probability",
+   "name": "Probability",
+   "domain": "math",
+   "description": ""
+  },
+  {
+   "id": "statistics",
+   "name": "Statistics",
+   "domain": "math",
+   "description": ""
+  },
+  {
+   "id": "optimization",
+   "name": "Optimization",
+   "domain": "math",
+   "description": ""
+  },
+  {
+   "id": "information-theory",
+   "name": "Information Theory",
+   "domain": "math",
+   "description": ""
+  },
+  {
+   "id": "python-numpy",
+   "name": "Python & NumPy",
+   "domain": "tools",
+   "description": ""
+  },
+  {
+   "id": "supervised-learning",
+   "name": "Supervised Learning",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "unsupervised-learning",
+   "name": "Unsupervised Learning",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "loss-functions",
+   "name": "Loss Functions",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "mle",
+   "name": "Maximum Likelihood Estimation",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "bayesian-inference",
+   "name": "Bayesian Inference",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "gradient-descent",
+   "name": "Gradient Descent",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "bias-variance",
+   "name": "Bias-Variance Tradeoff",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "regularization",
+   "name": "Regularization",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "cross-validation",
+   "name": "Cross-Validation",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "eval-metrics",
+   "name": "Evaluation Metrics",
+   "domain": "foundations",
+   "description": ""
+  },
+  {
+   "id": "linear-regression",
+   "name": "Linear Regression",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "logistic-regression",
+   "name": "Logistic Regression",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "knn",
+   "name": "k-Nearest Neighbors",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "decision-trees",
+   "name": "Decision Trees",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "ensembles",
+   "name": "Ensembles (Bagging & Boosting)",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "svm",
+   "name": "Support Vector Machines",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "pca",
+   "name": "Principal Component Analysis",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "clustering",
+   "name": "Clustering (k-means)",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "em-algorithm",
+   "name": "EM & Gaussian Mixtures",
+   "domain": "classical",
+   "description": ""
+  },
+  {
+   "id": "perceptron",
+   "name": "Perceptron",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "mlp",
+   "name": "Multilayer Perceptron",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "backpropagation",
+   "name": "Backpropagation",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "sgd-optimizers",
+   "name": "SGD, Momentum & Adam",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "cnn",
+   "name": "Convolutional Neural Networks",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "rnn",
+   "name": "Recurrent Neural Networks",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "embeddings",
+   "name": "Embeddings",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "attention",
+   "name": "Attention",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "transformers",
+   "name": "Transformers",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "autoencoders",
+   "name": "Autoencoders",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "vae",
+   "name": "Variational Autoencoders",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "gans",
+   "name": "Generative Adversarial Networks",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "diffusion",
+   "name": "Diffusion Models",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "mdp",
+   "name": "Markov Decision Processes",
+   "domain": "rl",
+   "description": ""
+  },
+  {
+   "id": "q-learning",
+   "name": "Q-Learning",
+   "domain": "rl",
+   "description": ""
+  },
+  {
+   "id": "policy-gradient",
+   "name": "Policy Gradients",
+   "domain": "rl",
+   "description": ""
+  }
+ ],
+ "edges": [
+  {
+   "prereq": "calculus",
+   "concept": "multivariable-calculus"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "multivariable-calculus"
+  },
+  {
+   "prereq": "probability",
+   "concept": "statistics"
+  },
+  {
+   "prereq": "multivariable-calculus",
+   "concept": "optimization"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "optimization"
+  },
+  {
+   "prereq": "probability",
+   "concept": "information-theory"
+  },
+  {
+   "prereq": "statistics",
+   "concept": "supervised-learning"
+  },
+  {
+   "prereq": "statistics",
+   "concept": "unsupervised-learning"
+  },
+  {
+   "prereq": "supervised-learning",
+   "concept": "loss-functions"
+  },
+  {
+   "prereq": "probability",
+   "concept": "mle"
+  },
+  {
+   "prereq": "statistics",
+   "concept": "mle"
+  },
+  {
+   "prereq": "mle",
+   "concept": "bayesian-inference"
+  },
+  {
+   "prereq": "optimization",
+   "concept": "gradient-descent"
+  },
+  {
+   "prereq": "loss-functions",
+   "concept": "gradient-descent"
+  },
+  {
+   "prereq": "supervised-learning",
+   "concept": "bias-variance"
+  },
+  {
+   "prereq": "bias-variance",
+   "concept": "regularization"
+  },
+  {
+   "prereq": "loss-functions",
+   "concept": "regularization"
+  },
+  {
+   "prereq": "bias-variance",
+   "concept": "cross-validation"
+  },
+  {
+   "prereq": "supervised-learning",
+   "concept": "eval-metrics"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "linear-regression"
+  },
+  {
+   "prereq": "loss-functions",
+   "concept": "linear-regression"
+  },
+  {
+   "prereq": "python-numpy",
+   "concept": "linear-regression"
+  },
+  {
+   "prereq": "linear-regression",
+   "concept": "logistic-regression"
+  },
+  {
+   "prereq": "mle",
+   "concept": "logistic-regression"
+  },
+  {
+   "prereq": "gradient-descent",
+   "concept": "logistic-regression"
+  },
+  {
+   "prereq": "supervised-learning",
+   "concept": "knn"
+  },
+  {
+   "prereq": "supervised-learning",
+   "concept": "decision-trees"
+  },
+  {
+   "prereq": "information-theory",
+   "concept": "decision-trees"
+  },
+  {
+   "prereq": "decision-trees",
+   "concept": "ensembles"
+  },
+  {
+   "prereq": "bias-variance",
+   "concept": "ensembles"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "svm"
+  },
+  {
+   "prereq": "optimization",
+   "concept": "svm"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "pca"
+  },
+  {
+   "prereq": "statistics",
+   "concept": "pca"
+  },
+  {
+   "prereq": "unsupervised-learning",
+   "concept": "pca"
+  },
+  {
+   "prereq": "unsupervised-learning",
+   "concept": "clustering"
+  },
+  {
+   "prereq": "mle",
+   "concept": "em-algorithm"
+  },
+  {
+   "prereq": "clustering",
+   "concept": "em-algorithm"
+  },
+  {
+   "prereq": "linear-regression",
+   "concept": "perceptron"
+  },
+  {
+   "prereq": "perceptron",
+   "concept": "mlp"
+  },
+  {
+   "prereq": "logistic-regression",
+   "concept": "mlp"
+  },
+  {
+   "prereq": "mlp",
+   "concept": "backpropagation"
+  },
+  {
+   "prereq": "multivariable-calculus",
+   "concept": "backpropagation"
+  },
+  {
+   "prereq": "gradient-descent",
+   "concept": "sgd-optimizers"
+  },
+  {
+   "prereq": "backpropagation",
+   "concept": "cnn"
+  },
+  {
+   "prereq": "backpropagation",
+   "concept": "rnn"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "embeddings"
+  },
+  {
+   "prereq": "mlp",
+   "concept": "embeddings"
+  },
+  {
+   "prereq": "rnn",
+   "concept": "attention"
+  },
+  {
+   "prereq": "embeddings",
+   "concept": "attention"
+  },
+  {
+   "prereq": "attention",
+   "concept": "transformers"
+  },
+  {
+   "prereq": "sgd-optimizers",
+   "concept": "transformers"
+  },
+  {
+   "prereq": "backpropagation",
+   "concept": "autoencoders"
+  },
+  {
+   "prereq": "pca",
+   "concept": "autoencoders"
+  },
+  {
+   "prereq": "autoencoders",
+   "concept": "vae"
+  },
+  {
+   "prereq": "bayesian-inference",
+   "concept": "vae"
+  },
+  {
+   "prereq": "information-theory",
+   "concept": "vae"
+  },
+  {
+   "prereq": "backpropagation",
+   "concept": "gans"
+  },
+  {
+   "prereq": "vae",
+   "concept": "diffusion"
+  },
+  {
+   "prereq": "probability",
+   "concept": "mdp"
+  },
+  {
+   "prereq": "mdp",
+   "concept": "q-learning"
+  },
+  {
+   "prereq": "mdp",
+   "concept": "policy-gradient"
+  },
+  {
+   "prereq": "gradient-descent",
+   "concept": "policy-gradient"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+[project]
+name = "einsteinml"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic",
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2",
+    "httpx",
+    "beautifulsoup4",
+    "pypdf",
+    "python-multipart",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not llm'"
+markers = ["llm: calls the real LLM (skipped by default; run with -m llm)"]
+
+[tool.uv]
+package = false

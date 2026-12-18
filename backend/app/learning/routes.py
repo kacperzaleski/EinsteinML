@@ -1,0 +1,63 @@
+"""Owner: B."""
+import uuid
+
+from fastapi import APIRouter, HTTPException
+
+from app.knowledge.routes import get_assignment
+from app.learning import interview, srs, tutor
+from app.shared import mastery, store
+from app.shared.schemas import (Card, InterviewAnswer, InterviewQuestion, InterviewResult,
+                                MasteryEvent, Review, TutorReply, TutorRequest)
+
+router = APIRouter(tags=["learning"])
+
+
+def _cards() -> list[Card]:
+    return [Card(**c) for c in store.load("cards", [])]
+
+
+@router.post("/tutor", response_model=TutorReply)
+def tutor_reply(req: TutorRequest):
+    return tutor.reply(req, get_assignment(req.assignment_id))
+
+
+@router.get("/interview/{concept_id}", response_model=InterviewQuestion)
+def interview_question(concept_id: str):
+    return interview.question(concept_id)
+
+
+@router.post("/interview/judge", response_model=InterviewResult)
+def interview_judge(ans: InterviewAnswer):
+    res = interview.judge(ans)
+    mastery.record(MasteryEvent(concept_id=res.concept_id, score=res.score, source="interview"))
+    return res
+
+
+@router.get("/quiz/today", response_model=list[Card])
+def quiz_today():
+    return srs.due(_cards())
+
+
+@router.post("/quiz/{card_id}/review", response_model=Card)
+def quiz_review(card_id: str, review: Review):
+    cards = _cards()
+    for i, c in enumerate(cards):
+        if c.id == card_id:
+            cards[i] = srs.review(c, review.quality)
+            store.save("cards", cards)
+            mastery.record(MasteryEvent(concept_id=c.concept_id, score=review.quality / 5, source="quiz"))
+            return cards[i]
+    raise HTTPException(404, "card not found")
+
+
+@router.post("/cards", response_model=Card)
+def add_card(card: Card):
+    card.id = card.id or uuid.uuid4().hex[:8]
+    store.append("cards", card)
+    return card
+
+
+@router.post("/mastery", response_model=MasteryEvent)
+def add_mastery(event: MasteryEvent):
+    mastery.record(event)
+    return event
