@@ -59,7 +59,7 @@ pre{background:var(--card);padding:14px 16px;font-size:14px;margin:12px 0}
 <h1>EinsteinML system design</h1>
 <p>A browser game in front of one FastAPI process. Every LLM call goes through a single module that picks Claude or Grok, and all state is JSON files seeded from <code>fixtures/</code>. Every endpoint still answers with no API key, so the demo never blocks on credentials.</p>
 </header>
-<nav class="scroll" aria-label="Sections"><a href="#architecture">Architecture</a><a href="#loop">Core loop</a><a href="#api">API</a><a href="#contract">Data contract</a><a href="#llm">LLM routing</a><a href="#owners">Ownership</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#architecture">Architecture</a><a href="#loop">Core loop</a><a href="#quests">Side quests</a><a href="#api">API</a><a href="#contract">Data contract</a><a href="#llm">LLM routing</a><a href="#mcp">MCP</a><a href="#owners">Ownership</a></nav>
 
 <section id="architecture">
 <h2>One process, three layers, two outside services</h2>
@@ -119,18 +119,30 @@ pre{background:var(--card);padding:14px 16px;font-size:14px;margin:12px 0}
 <li><b>4. Daily quiz</b>SM-2 picks due cards. Each review writes a quiz mastery event (quality ÷ 5) and sets the next due date.</li>
 </ol>
 <div class="back">↺ Back to step 2: new events change which nodes are gaps, mastered or learning.</div>
-<p style="color:var(--mut);font-size:15px">Thresholds: mastered at a score of 0.7 or higher (<code>graph.MASTERED</code>). Not wired yet: <code>missing_concepts</code> doesn't create events by itself; that's phase 2 in <code>docs/PLAN.md</code>.</p>
+<p style="color:var(--mut);font-size:15px">Thresholds: mastered at a score of 0.7 or higher (<code>graph.MASTERED</code>). The judge records a score-0 event for each of its <code>missing_concepts</code>, and any concept assessed below 0.4 (<code>graph.WEAK</code>) shows as a gap, even inside a course.</p>
+</section>
+
+<section id="quests">
+<h2>Side quests grow the graph per student</h2>
+<p>A student types a goal ("after the explainable-AI lecture, go deeper toward AI safety"). <code>knowledge/quests.py</code> designs a 4–6 step branch from the concept they're on, pitched at their study level (bachelor: intuition first; master: formal, papers).</p>
+<ol class="loop">
+<li><b>1. Plan</b>The LLM picks steps, reusing ontology concepts and inventing new ones only where the graph lacks them. Each new concept gets edges to real prerequisites.</li>
+<li><b>2. Search</b><code>shared/search.py</code> queries arXiv, Semantic Scholar, YouTube and Grok web search per step, then drops dead links.</li>
+<li><b>3. Pick</b>The LLM chooses 1–3 resources per step by reference only, so it can't invent a URL.</li>
+<li><b>4. Grow</b>The quest is saved; <code>graph.get_graph()</code> merges its concepts (domain <code>side-quest</code>), so the explorer, map and gaps all see the new branch.</li>
+</ol>
+<p style="color:var(--mut);font-size:15px">Each step has a checkpoint question that opens the interview on that concept. Without an LLM key, the example quest from <code>fixtures/quest_example.json</code> is saved instead.</p>
 </section>
 
 <section id="api">
-<h2>Thirteen endpoints, all with a no-key fallback</h2>
+<h2>30 endpoints, all but ingest with a no-key fallback</h2>
 <div class="scroll">
 <table class="stack">
 <thead><tr><th>Method</th><th>Path</th><th>Owner</th><th>Returns</th><th>Calls LLM</th></tr></thead>
 <tbody id="api-rows"></tbody>
 </table>
 </div>
-<p style="color:var(--mut);font-size:15px">Without credentials, the interview and tutor endpoints return mock text. Ingest returns 503, and the fixtures stand in for it.</p>
+<p style="color:var(--mut);font-size:15px">Without credentials, every LLM endpoint returns mock or demo data (the quiz uses hand-written distractors, side quests the example quest). Ingest returns 503, and the fixtures stand in for it. The table is generated from the live OpenAPI spec.</p>
 </section>
 
 <section id="contract">
@@ -174,7 +186,12 @@ XAI_API_KEY=...
 
 # in code
 llm.structured(system, prompt, Course, provider="grok")</code></pre>
-<p style="color:var(--mut);font-size:15px">Grok goes through <code>POST https://api.grok.com/v1/responses</code> with a JSON-schema text format. Status codes 401, 402, 403 and 429 raise <code>LLMUnavailable</code>, so endpoints fall back to mocks instead of erroring. Prices are from xAI's model page as of 18 Dec 2026.</p>
+<p style="color:var(--mut);font-size:15px">Grok goes through <code>POST https://api.grok.com/v1/responses</code> with a JSON-schema text format. Status codes 401, 402, 403 and 429 raise <code>LLMUnavailable</code>, so endpoints fall back to mocks instead of erroring. Prices are from xAI's model page as of 18 Dec 2026. A key without the <code>xai-</code> prefix is ignored (xAI answers 400 to it), and any Grok error falls back instead of failing the request.</p>
+</section>
+
+<section id="mcp">
+<h2>The same game from any AI assistant</h2>
+<p><code>backend/app/mcp_server.py</code> is an MCP server (stdio) that calls the same functions as the web API, on the same <code>data/</code>. Tools: <code>skill_tree</code>, <code>explore_concept</code>, <code>design_side_quest</code>, <code>list_side_quests</code>, <code>quiz_due</code>, <code>quiz_answer</code>, <code>set_study_level</code>. Claude Code picks it up from <code>.mcp.json</code>; <code>docs/mcp.md</code> covers Claude Desktop and Cursor.</p>
 </section>
 
 <section id="owners">
@@ -189,19 +206,36 @@ llm.structured(system, prompt, Course, provider="grok")</code></pre>
 <script>
 {
 const rows=[
-["GET","/api/health","joint","ok, llm, model","no"],
-["GET","/api/courses","A","Course[]","no"],
-["GET","/api/assignments/{id}","A","Assignment","no"],
-["GET","/api/graph","A","Graph","no"],
-["GET","/api/graph/view","A","GraphView","no"],
-["POST","/api/ingest","A","Course","yes"],
-["POST","/api/tutor","B","TutorReply","yes"],
-["GET","/api/interview/{concept_id}","B","InterviewQuestion","yes"],
-["POST","/api/interview/judge","B","InterviewResult","yes"],
-["GET","/api/quiz/today","B","Card[]","no"],
-["POST","/api/quiz/{card_id}/review","B","Card","no"],
-["POST","/api/cards","B","Card","no"],
-["POST","/api/mastery","B","MasteryEvent","no"]];
+["GET", "/api/assignments/{assignment_id}", "A", "Assignment", "no"],
+["POST", "/api/cards", "B", "Card", "no"],
+["GET", "/api/courses", "A", "list[Course]", "no"],
+["GET", "/api/graph", "A", "Graph", "no"],
+["GET", "/api/graph/view", "A", "GraphView", "no"],
+["GET", "/api/health", "joint", "JSON", "no"],
+["POST", "/api/ingest", "A", "Course", "yes"],
+["POST", "/api/interview/judge", "B", "InterviewResult", "yes"],
+["GET", "/api/interview/{concept_id}", "B", "InterviewQuestion", "yes"],
+["POST", "/api/mastery", "B", "MasteryEvent", "no"],
+["POST", "/api/mentor", "B", "MentorReply", "yes"],
+["GET", "/api/plan", "B", "Plan", "no"],
+["PUT", "/api/plan/assignments/{assignment_id}", "B", "AssignmentProgress", "no"],
+["GET", "/api/plan/settings", "B", "PlanSettings", "no"],
+["PUT", "/api/plan/settings", "B", "PlanSettings", "no"],
+["GET", "/api/quests", "A/B", "list[Quest]", "no"],
+["POST", "/api/quests", "A/B", "Quest", "yes"],
+["DELETE", "/api/quests/{quest_id}", "A/B", "JSON", "no"],
+["GET", "/api/quiz/today", "B", "list[Card]", "no"],
+["GET", "/api/quiz/{card_id}/choices", "B", "Choices", "yes"],
+["POST", "/api/quiz/{card_id}/grade", "B", "QuizGrade", "yes"],
+["POST", "/api/quiz/{card_id}/review", "B", "Card", "no"],
+["POST", "/api/rpg/character", "B", "Profile", "no"],
+["GET", "/api/rpg/classes", "B", "JSON", "no"],
+["GET", "/api/rpg/items", "B", "list[Item]", "no"],
+["GET", "/api/rpg/profile", "B", "Profile", "no"],
+["PUT", "/api/rpg/spec", "B", "Profile", "no"],
+["GET", "/api/study-profile", "B", "StudyProfile", "no"],
+["PUT", "/api/study-profile", "B", "StudyProfile", "no"],
+["POST", "/api/tutor", "B", "TutorReply", "yes"]];
 document.getElementById("api-rows").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="k"><code>${r[1]}</code></td><td>${r[2]}</td><td><code>${r[3]}</code></td><td${r[4]=="yes"?' class="yes"':''}>${r[4]}</td></tr>`).join("");
 }
 </script>
