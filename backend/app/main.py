@@ -37,4 +37,4 @@ app.include_router(quest_router, prefix="/api")
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "llm": llm.available(), "model": llm.MODEL}
+    return {"ok": True, "llm": llm.available(), "model": llm.active_model() if llm.available() else None}

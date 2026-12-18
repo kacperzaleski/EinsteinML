@@ -9,7 +9,7 @@ async function req<R>(path: string, init?: RequestInit): Promise<R> {
 const post = <R>(path: string, body: unknown) => req<R>(path, { method: "POST", body: JSON.stringify(body) });
 
 export const api = {
-  health: () => req<{ ok: boolean; llm: boolean; model: string }>("/health"),
+  health: () => req<{ ok: boolean; llm: boolean; model: string | null }>("/health"),
   // knowledge (A)
   courses: () => req<T.Course[]>("/courses"),
   graphView: () => req<T.GraphView>("/graph/view"),

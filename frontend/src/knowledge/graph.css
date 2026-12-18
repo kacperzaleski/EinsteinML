@@ -12,7 +12,6 @@
 .chip { background: var(--bg); color: var(--ink); box-shadow: none; border: 2px solid var(--learn); padding: 6px 8px; }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
-.toolbar .grp { display: inline-flex; gap: 4px; align-items: center; margin-left: 8px; }
 .toolbar button:disabled { opacity: .4; cursor: default; }
 
 .lanes { display: flex; gap: 22px; overflow-x: auto; padding: 4px 4px 16px; align-items: flex-start; }

@@ -124,21 +124,15 @@ export default function GraphView({ navigate, params }: ScreenProps) {
           {[...view.graph.concepts].sort((a, b) => a.name.localeCompare(b.name))
             .map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
-        <span className="grp">Behind
-          <button className="ghost" disabled={behind <= 1} onClick={() => setBehind(behind - 1)} aria-label="fewer steps behind">−</button>
-          <button className="ghost" disabled={!moreBehind} onClick={() => setBehind(behind + 1)} aria-label="more steps behind">+</button>
-        </span>
-        <span className="grp">Ahead
-          <button className="ghost" disabled={ahead <= 1} onClick={() => setAhead(ahead - 1)} aria-label="fewer steps ahead">−</button>
-          <button className="ghost" disabled={!moreAhead} onClick={() => setAhead(ahead + 1)} aria-label="more steps ahead">+</button>
-        </span>
-        <button className="ghost" onClick={() => { setBehind(ALL); setAhead(ALL); }}>expand all</button>
+        {moreBehind || moreAhead
+          ? <button className="ghost" onClick={() => { setBehind(ALL); setAhead(ALL); }}>expand all</button>
+          : (behind > 1 || ahead > 1) && <button className="ghost" onClick={() => { setBehind(1); setAhead(1); }}>collapse</button>}
       </div>
 
       <div className="lanes">
         {moreBehind && <button className="more" onClick={() => setBehind(behind + 1)}>+ earlier</button>}
         {behindLayers.map((ids, i) => ({ ids, i })).reverse().map(({ ids, i }) => (
-          <Column key={`b${i}`} ids={ids} title={i === 0 ? "Needs" : `${i + 1} steps back`} />
+          <Column key={`b${i}`} ids={ids} title={i === 0 ? "Directly needs" : `${i + 1} steps back`} />
         ))}
         {!behindLayers.length && <div className="col empty">Nothing before this: a starting point.</div>}
 
@@ -148,7 +142,7 @@ export default function GraphView({ navigate, params }: ScreenProps) {
           <div className="lb">{LABEL[st]}</div>
           <div className="bar"><div style={{ width: `${Math.round((s?.mastery ?? 0) * 100)}%` }} /></div>
           {g.desc.get(focus) && <p>{g.desc.get(focus)}</p>}
-          <p className="muted">{doneBehind} of {allBehind.length} prerequisites done · unlocks {allAhead.length}</p>
+          <p className="muted">Everything behind it: {doneBehind}/{allBehind.length} done<br />Everything it unlocks: {allAhead.length}</p>
           {s?.needed_for.length ? <p className="muted">Needed for {s.needed_for.map(nm).join(", ")}</p> : null}
           <p><button onClick={() => navigate("interview", { conceptId: focus })}>Interview me</button></p>
           <p><button className="ghost" onClick={() => navigate("tutor", { conceptId: focus })}>Ask the tutor</button></p>
