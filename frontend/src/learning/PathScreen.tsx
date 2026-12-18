@@ -24,7 +24,9 @@ async function call<R>(path: string, body?: unknown): Promise<R> {
 
 const CLEARED = new Set(["assumed", "known"]);
 const isCleared = (n: PNode) => CLEARED.has(n.state ?? "");
-const COL_W = 150, MAP_H = 420, GROUND = 360, TOP = 70, PAD = 60;
+const COL_W = 210, TOP = 80, PAD = 70, ROW = 64;
+// Map height grows with the tallest column so levels never squeeze together (set by layout()).
+let MAP_H = 520, GROUND = 460;
 const WORLD_COLORS = ["#3b6e4a", "#6b5a2e", "#2e5a6b", "#5a3b6b", "#6b3b3b", "#3b4a6b"];
 const SKY_COLORS = ["#1f3a5a", "#3a2f4f", "#1f4a4f", "#2f2a4a", "#4a2a2a", "#22304a"];
 
@@ -78,10 +80,13 @@ function layout(data: PathData) {
   if (bands.length) bands[bands.length - 1].x1 += PAD;
   const width = PAD * 2 + cols.length * COL_W;
   const pos: Record<string, { x: number; y: number; col: number }> = {};
+  const maxRows = Math.max(1, ...cols.map((c) => c.length));
+  GROUND = Math.max(460, TOP + 40 + (maxRows - 1) * ROW + 70);
+  MAP_H = GROUND + 70;
   cols.forEach((c, ci) => {
     const span = GROUND - 40 - TOP;
-    const step = c.length > 1 ? Math.min(70, span / (c.length - 1)) : 0;
-    const start = TOP + (span - step * (c.length - 1)) / 2 + Math.sin(ci * 1.3) * 18;
+    const step = c.length > 1 ? ROW : 0;
+    const start = TOP + (span - step * (c.length - 1)) / 2 + (c.length < maxRows ? Math.sin(ci * 1.3) * 24 : 0);
     c.forEach((n, ri) => { pos[n.id] = { x: PAD + ci * COL_W + COL_W / 2, y: start + ri * step, col: ci }; });
   });
   return { pos, width, bands, colWorld };
@@ -126,6 +131,27 @@ export default function PathScreen({ navigate }: ScreenProps) {
   const [drillErr, setDrillErr] = useState("");
   const [heroClass, setHeroClass] = useState<string | undefined>(undefined);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(1);
+  const zoomRef = useRef(1);
+  const zoomTo = useCallback((z: number, centreX?: number) => {
+    const el = scrollRef.current;
+    const nz = Math.min(1.6, Math.max(0.12, Math.round(z * 100) / 100));
+    const cx = centreX ?? (el ? (el.scrollLeft + el.clientWidth / 2) / zoomRef.current : 0);
+    zoomRef.current = nz;
+    setZoom(nz);
+    requestAnimationFrame(() => { if (el) el.scrollLeft = Math.max(0, cx * nz - el.clientWidth / 2); });
+  }, []);
+  useEffect(() => {  // Ctrl + mouse wheel zooms (needs a non-passive listener to stop page zoom)
+    const el = scrollRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      zoomTo(zoomRef.current * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  });
   const centred = useRef(false);
 
   const load = useCallback(() => {
@@ -149,7 +175,7 @@ export default function PathScreen({ navigate }: ScreenProps) {
 
   const scrollToX = (x: number, smooth = true) => {
     const el = scrollRef.current;
-    if (el) el.scrollTo({ left: Math.max(0, x - el.clientWidth / 2), behavior: smooth ? "smooth" : "auto" });
+    if (el) el.scrollTo({ left: Math.max(0, x * zoomRef.current - el.clientWidth / 2), behavior: smooth ? "smooth" : "auto" });
   };
   useEffect(() => {
     if (heroPos && !centred.current) { centred.current = true; requestAnimationFrame(() => scrollToX(heroPos.x, false)); }
@@ -157,10 +183,10 @@ export default function PathScreen({ navigate }: ScreenProps) {
   const jumpWorld = (dir: -1 | 1) => {
     const el = scrollRef.current;
     if (!el || !L) return;
-    const cx = el.scrollLeft + el.clientWidth / 2;
+    const cx = (el.scrollLeft + el.clientWidth / 2) / zoomRef.current;
     const i = Math.max(0, L.bands.findIndex((b) => cx >= b.x0 && cx < b.x1));
     const t = L.bands[Math.min(L.bands.length - 1, Math.max(0, i + dir))];
-    if (t) el.scrollTo({ left: dir < 0 ? t.x0 : Math.max(t.x0, 0), behavior: "smooth" });
+    if (t) el.scrollTo({ left: Math.max(t.x0, 0) * zoomRef.current, behavior: "smooth" });
   };
 
   const select = (id: string) => { setSelected(id); setDrill(null); setAnswer(""); setDrillErr(""); };
@@ -209,11 +235,16 @@ export default function PathScreen({ navigate }: ScreenProps) {
           <button className="ghost" onClick={() => jumpWorld(-1)}>◀ behind me</button>
           <button onClick={() => heroPos && scrollToX(heroPos.x)}>Jump to hero</button>
           <button className="ghost" onClick={() => jumpWorld(1)}>ahead ▶</button>
+          <button className="ghost" title="Zoom out (Ctrl + wheel)" onClick={() => zoomTo(zoom / 1.25)}>−</button>
+          <span className="muted small">{Math.round(zoom * 100)}%</span>
+          <button className="ghost" title="Zoom in (Ctrl + wheel)" onClick={() => zoomTo(zoom * 1.25)}>+</button>
+          <button className="ghost" onClick={() => zoomTo(scrollRef.current ? Math.max(0.12, scrollRef.current.clientWidth / L.width) : 0.4, L.width / 2)}>Overview</button>
         </span>
       </div>
       <div className="path-body">
         <div className="path-scroll" ref={scrollRef}>
-          <svg width={L.width} height={MAP_H} className="path-svg" shapeRendering="crispEdges">
+          <svg width={L.width * zoom} height={MAP_H * zoom} viewBox={`0 0 ${L.width} ${MAP_H}`}
+            className={`path-svg${zoom < 0.6 ? " far" : ""}`} shapeRendering="crispEdges">
             {L.bands.map((b) => <Decor key={b.idx} b={b} />)}
             {heroPos && <rect x={0} y={0} width={Math.max(0, heroPos.x - COL_W / 2)} height={MAP_H} fill="#0b0b18" opacity={0.35} pointerEvents="none" />}
             {data.edges.map((e, i) => {
@@ -261,6 +292,20 @@ export default function PathScreen({ navigate }: ScreenProps) {
                 <SpriteRects grid={hero.grid} palette={hero.palette} />
               </svg>
             )}
+            {zoom < 0.6 && L.bands.map((b) => {
+              const inBand = levels.filter((n) => { const c = L.pos[n.id]?.col ?? -1; return c >= b.c0 && c <= b.c1; });
+              const done = inBand.filter(isCleared).length;
+              const cx = (b.x0 + b.x1) / 2;
+              return (
+                <g key={`ov${b.idx}`} className="path-overview" onClick={() => zoomTo(1, cx)}>
+                  <title>Zoom into {b.world}</title>
+                  <rect x={b.x0 + 8} y={MAP_H / 2 - 90} width={b.x1 - b.x0 - 16} height={180} fill="#11112acc" />
+                  <text x={cx} y={MAP_H / 2 - 30} textAnchor="middle" className="path-ov-title">World {b.idx + 1}</text>
+                  <text x={cx} y={MAP_H / 2 + 20} textAnchor="middle" className="path-ov-name">{trunc(b.world, 26)}</text>
+                  <text x={cx} y={MAP_H / 2 + 70} textAnchor="middle" className="path-ov-stat">{done}/{inBand.length} cleared</text>
+                </g>
+              );
+            })}
           </svg>
         </div>
         <div className="panel path-side">
