@@ -30,6 +30,10 @@ def interview_question(concept_id: str):
 def interview_judge(ans: InterviewAnswer):
     res = interview.judge(ans)
     mastery.record(MasteryEvent(concept_id=res.concept_id, score=res.score, source="interview"))
+    # Core loop: each concept the judge saw missing becomes a gap (graph.WEAK) and so a quest on the map.
+    for cid in res.missing_concepts:
+        if cid != res.concept_id:
+            mastery.record(MasteryEvent(concept_id=cid, score=0.0, source="interview"))
     return res
 
 
