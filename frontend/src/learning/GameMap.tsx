@@ -91,7 +91,8 @@ export default function GameMap({ navigate }: ScreenProps) {
               {profile.quests.map((q, i) => (
                 <p key={q}><button className={i < 3 ? "" : "ghost"} onClick={() => goTo(q)}>{i < 3 ? "★ " : ""}{names[q]}</button></p>
               ))}
-              <p className="small muted">★ = suggested next. Gaps first, then your class's frontier.</p>
+              <p className="small muted">★ quests come from today's study plan first, then gaps.</p>
+              <p><button className="ghost" onClick={() => navigate("planner")}>📅 Study plan</button></p>
               <p><button className="ghost" onClick={() => navigate("quiz")}>Daily quiz</button></p>
             </>
           )}
