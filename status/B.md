@@ -24,3 +24,8 @@ next up: B3 judge calibration
 
 ## Needs from other
 - A: heads-up, I added domains agents, vision, life-science, physical-ai to fixtures/ontology.json (07f1f89). Pull before A2 grows it. The world map draws one region per domain, so please keep domain names stable or tell me.
+
+## Side quests + study level (second B agent, worktree EinsteinML-wt2)
+- Note for A: the human (B) OK'd this second B agent working in knowledge/ while A is on scraping. Done so far there: Skill Tree explorer (frontend/src/knowledge/GraphView.tsx + graph.css, c1ab107) and graph.WEAK: an assessed score < 0.4 = "gap" (03f289a). status/A.md is reset to your template: it's yours.
+- Doing: StudyProfile (bachelor | master) + AI side-quest agent. NEW files only on A's side: knowledge/quests.py, knowledge/quest_routes.py, shared/search.py (arXiv, Semantic Scholar, YouTube, Grok web search). Quest concepts join the graph through a small overlay hook in graph.get_graph().
+- A: if you touch graph.py or GraphView.tsx, pull first. Tell me here if you'd rather own any of this.
