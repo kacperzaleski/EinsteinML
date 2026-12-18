@@ -11,8 +11,16 @@ def test_quiz_review_updates_card_and_mastery(monkeypatch):
     assert cards
     c = client.post(f"/api/quiz/{cards[0]['id']}/review", json={"quality": 5}).json()
     assert c["reps"] == 1
-    statuses = {s["concept_id"]: s for s in client.get("/api/graph/view").json()["statuses"]}
-    assert statuses[c["concept_id"]]["state"] == "mastered"
+
+    def state():
+        statuses = {s["concept_id"]: s for s in client.get("/api/graph/view").json()["statuses"]}
+        return statuses[c["concept_id"]]["state"]
+
+    # Mastery evidence ramps over three reviews (B5): one review alone stays below mastered.
+    assert state() != "mastered"
+    for _ in range(2):
+        client.post(f"/api/quiz/{cards[0]['id']}/review", json={"quality": 5})
+    assert state() == "mastered"
 
 
 def test_interview_works_without_llm(monkeypatch):
