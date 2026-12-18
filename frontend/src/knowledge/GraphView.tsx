@@ -4,10 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../shared/api";
 import type { ConceptState, ConceptStatus, GraphView as GV } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
+import QuestPanel from "./QuestPanel";
 import "./graph.css";
 
 const LABEL: Record<ConceptState, string> = {
-  mastered: "done", learning: "learning", in_course: "in your courses", gap: "gap", unknown: "not started",
+  mastered: "done", learning: "learning", in_course: "on your path", gap: "gap", unknown: "not started",
 };
 
 type Adj = Map<string, string[]>;
@@ -41,7 +42,8 @@ export default function GraphView({ navigate }: ScreenProps) {
   const [trail, setTrail] = useState<string[]>([]);
   const [behind, setBehind] = useState(1);
   const [ahead, setAhead] = useState(1);
-  useEffect(() => { api.graphView().then(setView).catch((e) => setErr(String(e))); }, []);
+  const load = () => api.graphView().then(setView).catch((e) => setErr(String(e)));
+  useEffect(() => { load(); }, []);
 
   const g = useMemo(() => {
     if (!view) return null;
@@ -158,6 +160,8 @@ export default function GraphView({ navigate }: ScreenProps) {
         {!aheadLayers.length && <div className="col empty">Nothing builds on this yet.</div>}
         {moreAhead && <button className="more" onClick={() => setAhead(ahead + 1)}>+ further</button>}
       </div>
+
+      <QuestPanel from={focus} fromName={nm(focus)} nameOf={nm} onChange={load} onFocus={go} />
 
       <p className="muted legend">
         {(Object.keys(LABEL) as ConceptState[]).map((k) => <span key={k} className={`c-${k}`}>■ {LABEL[k]} </span>)}

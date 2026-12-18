@@ -27,6 +27,9 @@ next up: B3 judge calibration
 - A: heads-up, I added domains agents, vision, life-science, physical-ai to fixtures/ontology.json (07f1f89). Pull before A2 grows it. The world map draws one region per domain, so please keep domain names stable or tell me.
 
 ## Side quests + study level (second B agent, worktree EinsteinML-wt2)
-- Note for A: the human (B) OK'd this second B agent working in knowledge/ while A is on scraping. Done so far there: Skill Tree explorer (frontend/src/knowledge/GraphView.tsx + graph.css, c1ab107) and graph.WEAK: an assessed score < 0.4 = "gap" (03f289a). status/A.md is reset to your template: it's yours.
-- Doing: StudyProfile (bachelor | master) + AI side-quest agent. NEW files only on A's side: knowledge/quests.py, knowledge/quest_routes.py, shared/search.py (arXiv, Semantic Scholar, YouTube, Grok web search). Quest concepts join the graph through a small overlay hook in graph.get_graph().
-- A: if you touch graph.py or GraphView.tsx, pull first. Tell me here if you'd rather own any of this.
+- Note for A: the human (B) OK'd this second B agent working in knowledge/ while A is on scraping. status/A.md is yours (reset to template).
+- Done: study level (shared/study.py, GET/PUT /api/study-profile, style note in persona.system_prompt).
+- Done: side-quest agent. knowledge/quests.py + quest_routes.py, shared/search.py (arXiv, Semantic Scholar, YouTube, Grok web search; links checked; the model picks by ref, never writes URLs). POST/GET/DELETE /api/quests. Without a key it saves fixtures/quest_example.json (XAI -> AI safety).
+- Done: Skill Tree explorer + side-quest panel (frontend/src/knowledge/GraphView.tsx, QuestPanel.tsx, graph.css).
+- A, touching graph.py: get_graph() now merges saved quests' concepts/edges (domain "side-quest"), and view() treats quest step concepts like course concepts (quest_concepts()). Keep both when you edit it.
+- Next: a live run with XAI_API_KEY; one interview per quest checkpoint; quests on the map (B main agent).

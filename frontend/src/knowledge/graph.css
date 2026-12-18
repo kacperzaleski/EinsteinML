@@ -35,3 +35,19 @@
 
 .more { flex: none; align-self: center; background: var(--panel); color: var(--ink); box-shadow: 0 4px 0 #11112a; }
 .legend { line-height: 2; }
+
+.quests h3 { margin: 0 0 8px; }
+.qrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.qrow input { flex: 1 1 320px; min-width: 0; }
+.quest { border-top: 2px solid #11112a; padding: 8px 0; }
+.qhead { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.qhead .muted { flex: 1; }
+.steps { margin: 8px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; }
+.steps p { margin: 4px 0; line-height: 1.6; }
+.link { background: none; box-shadow: none; color: var(--accent); padding: 0; text-decoration: underline; }
+.res { margin: 6px 0; line-height: 1.6; }
+.res a { color: var(--learn); }
+.kind { font-size: 9px; padding: 2px 6px; color: var(--bg); background: var(--muted); }
+.k-paper { background: var(--accent); }
+.k-video { background: var(--gap); }
+.k-article { background: var(--learn); }
