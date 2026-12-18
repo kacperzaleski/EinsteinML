@@ -6,9 +6,9 @@ import type { Quest } from "../shared/types";
 
 const STAGES = ["Planning your path…", "Searching papers, videos and articles…", "Checking every link…", "Picking the best ones…"];
 
-export default function QuestPanel({ from, fromName, nameOf, onChange, onFocus }: {
+export default function QuestPanel({ from, fromName, nameOf, onChange, onFocus, onInterview }: {
   from: string; fromName: string; nameOf: (id: string) => string;
-  onChange: () => void; onFocus: (id: string) => void;
+  onChange: () => void; onFocus: (id: string) => void; onInterview: (id: string) => void;
 }) {
   const [quests, setQuests] = useState<Quest[]>([]);
   const [goal, setGoal] = useState("");
@@ -80,6 +80,7 @@ export default function QuestPanel({ from, fromName, nameOf, onChange, onFocus }
                     </div>
                   ))}
                   {s.checkpoint && <p className="muted">Checkpoint: {s.checkpoint}</p>}
+                  <button className="ghost" onClick={() => onInterview(s.concept_id)}>Take the checkpoint</button>
                 </li>
               ))}
             </ol>

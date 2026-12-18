@@ -35,10 +35,10 @@ function layers(start: string, next: Adj, depth: number): string[][] {
 
 const ALL = 99;
 
-export default function GraphView({ navigate }: ScreenProps) {
+export default function GraphView({ navigate, params }: ScreenProps) {
   const [view, setView] = useState<GV | null>(null);
   const [err, setErr] = useState("");
-  const [focus, setFocus] = useState("");
+  const [focus, setFocus] = useState(params?.conceptId ?? "");
   const [trail, setTrail] = useState<string[]>([]);
   const [behind, setBehind] = useState(1);
   const [ahead, setAhead] = useState(1);
@@ -150,8 +150,8 @@ export default function GraphView({ navigate }: ScreenProps) {
           {g.desc.get(focus) && <p>{g.desc.get(focus)}</p>}
           <p className="muted">{doneBehind} of {allBehind.length} prerequisites done · unlocks {allAhead.length}</p>
           {s?.needed_for.length ? <p className="muted">Needed for {s.needed_for.map(nm).join(", ")}</p> : null}
-          <p><button onClick={() => navigate("interview")}>Interview me</button></p>
-          <p><button className="ghost" onClick={() => navigate("tutor")}>Ask the tutor</button></p>
+          <p><button onClick={() => navigate("interview", { conceptId: focus })}>Interview me</button></p>
+          <p><button className="ghost" onClick={() => navigate("tutor", { conceptId: focus })}>Ask the tutor</button></p>
         </div>
 
         {aheadLayers.map((ids, i) => (
@@ -161,7 +161,8 @@ export default function GraphView({ navigate }: ScreenProps) {
         {moreAhead && <button className="more" onClick={() => setAhead(ahead + 1)}>+ further</button>}
       </div>
 
-      <QuestPanel from={focus} fromName={nm(focus)} nameOf={nm} onChange={load} onFocus={go} />
+      <QuestPanel from={focus} fromName={nm(focus)} nameOf={nm} onChange={load} onFocus={go}
+        onInterview={(id) => navigate("interview", { conceptId: id })} />
 
       <p className="muted legend">
         {(Object.keys(LABEL) as ConceptState[]).map((k) => <span key={k} className={`c-${k}`}>■ {LABEL[k]} </span>)}
