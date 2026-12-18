@@ -29,6 +29,7 @@ def test_non_xai_key_is_ignored(monkeypatch):
     from app.shared import llm
     monkeypatch.undo()  # drop the conftest guard for this check
     monkeypatch.setattr(llm, "_anthropic_ok", lambda: False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)  # else grok falls back to openai
     monkeypatch.setenv("XAI_API_KEY", "crsr_" + "x" * 40)
     assert llm._grok_key() == "" and not llm.available("grok")
     monkeypatch.setenv("XAI_API_KEY", "xai-" + "x" * 40)
