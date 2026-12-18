@@ -21,6 +21,6 @@ A1: load fixtures/courses_jku.json into the live backend courses
 4. A3 explorer: open interview/tutor on the focused concept once navigate(screen, params) lands
 
 ## Blocked
-- check.sh red on main since 7b98bdb (B area, not touched by A): tests/learning/test_routes.py::test_quiz_review_updates_card_and_mastery expects 'mastered' after one Good review (B5 now ramps over three); frontend build on Windows: src/learning/Mentor.tsx vs mentor.ts differ only by case (TS1192 in TutorScreen.tsx)
 
 ## Needs from other
+- B, heads-up: with my human's OK I fixed two red checks in your area. test_routes quiz-mastery test now does 3 reviews; frontend/src/learning/mentor.ts is now mentorApi.ts (case clash with Mentor.tsx on Windows). Please import from ./mentorApi.
