@@ -136,3 +136,14 @@ def put_assignment_progress(assignment_id: str, u: ProgressUpdate):
     if u.add_minutes:
         spent = planner.get_progress().get(assignment_id, planner.AssignmentProgress()).spent_minutes + u.add_minutes
     return planner.update_progress(assignment_id, done=u.done, estimate_minutes=u.estimate_minutes, spent_minutes=spent)
+
+
+# ---------- mentor ----------
+
+from app.learning import mentor  # noqa: E402
+
+
+@router.post("/mentor", response_model=mentor.MentorReply)
+def mentor_speak(req: mentor.MentorRequest):
+    """What the Grandmaster says on this screen right now (marks what he said as said)."""
+    return mentor.speak(req)
