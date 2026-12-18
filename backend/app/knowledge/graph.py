@@ -3,6 +3,7 @@ from app.shared import mastery, store
 from app.shared.schemas import ConceptStatus, Course, Graph, GraphView
 
 MASTERED = 0.7
+WEAK = 0.4  # assessed below this = gap, e.g. an interview's missing_concepts (B records score 0)
 
 
 def get_graph() -> Graph:
@@ -30,7 +31,8 @@ def view(courses: list[Course] | None = None) -> GraphView:
     """Every concept gets a state: mastered > learning > in_course > gap > unknown.
 
     gap = a (transitive) prerequisite of something in the user's courses that no course covers
-    and that the user hasn't mastered: the knowledge "between the nodes".
+    and that the user hasn't mastered: the knowledge "between the nodes". Also any concept the user
+    was assessed on and scored below WEAK, in a course or not.
     """
     graph = get_graph()
     courses = get_courses() if courses is None else courses
@@ -40,7 +42,8 @@ def view(courses: list[Course] | None = None) -> GraphView:
     needed_for: dict[str, list[str]] = {}
     for cid in in_course:
         for anc in ancestors(graph, cid):
-            if anc not in in_course and scores.get(anc, 0) < MASTERED:
+            weak = scores.get(anc) is not None and scores[anc] < WEAK
+            if (anc not in in_course or weak) and scores.get(anc, 0) < MASTERED:
                 needed_for.setdefault(anc, []).append(cid)
 
     statuses = []
@@ -48,6 +51,8 @@ def view(courses: list[Course] | None = None) -> GraphView:
         s = scores.get(c.id)
         if s is not None and s >= MASTERED:
             state = "mastered"
+        elif s is not None and s < WEAK:
+            state = "gap"
         elif s is not None:
             state = "learning"
         elif c.id in in_course:
