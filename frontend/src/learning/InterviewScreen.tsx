@@ -1,34 +1,88 @@
 // Owner: B. User explains a concept; LLM judge scores it. TODO(B): voice input (Web Speech API), follow-up questions.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { api } from "../shared/api";
-import type { InterviewQuestion, InterviewResult } from "../shared/types";
+import type { ConceptState, GraphView, InterviewQuestion, InterviewResult } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
 
+// Picker groups, most useful first: gaps are the point of the interview.
+const GROUPS: { state: ConceptState; label: string }[] = [
+  { state: "gap", label: "Knowledge gaps" },
+  { state: "in_course", label: "In your courses" },
+  { state: "learning", label: "Learning" },
+  { state: "mastered", label: "Mastered" },
+  { state: "unknown", label: "Other ML concepts" },
+];
+
 export default function InterviewScreen(_: ScreenProps) {
-  const [conceptId, setConceptId] = useState("backpropagation");
+  const [view, setView] = useState<GraphView | null>(null);
+  const [conceptId, setConceptId] = useState("");
   const [q, setQ] = useState<InterviewQuestion | null>(null);
+  const [qErr, setQErr] = useState("");
   const [text, setText] = useState("");
   const [res, setRes] = useState<InterviewResult | null>(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { setRes(null); api.interviewQuestion(conceptId).then(setQ); }, [conceptId]);
+
+  useEffect(() => {
+    api.graphView().then((v) => {
+      setView(v);
+      const first = GROUPS.map((g) => v.statuses.find((s) => s.state === g.state)).find(Boolean);
+      if (first) setConceptId(first.concept_id);
+    });
+  }, []);
+
+  const names = useMemo(
+    () => Object.fromEntries(view?.graph.concepts.map((c) => [c.id, c.name]) ?? []),
+    [view],
+  );
+
+  // One question request per concept the user actually picks (a <select> changes only on a real choice).
+  const loadQuestion = (id: string) => {
+    setQ(null); setQErr(""); setRes(null); setText("");
+    if (!id) return;
+    api.interviewQuestion(id).then(setQ).catch((e) => setQErr(String(e)));
+  };
+  useEffect(() => loadQuestion(conceptId), [conceptId]);
+
   const submit = async () => {
     if (!q) return;
     setBusy(true);
     try { setRes(await api.interviewJudge({ concept_id: conceptId, question: q.question, explanation: text })); }
     finally { setBusy(false); }
   };
+
+  if (!view) return <div className="panel">loading concepts…</div>;
+  const status = view.statuses.find((s) => s.concept_id === conceptId);
+
   return (
     <div className="panel">
-      <input value={conceptId} onChange={(e) => setConceptId(e.target.value)} />
-      <h3>{q?.question ?? "…"}</h3>
-      <textarea rows={8} style={{ width: "100%" }} value={text} onChange={(e) => setText(e.target.value)} placeholder="Explain it in your own words…" />
-      <p><button disabled={busy || !text} onClick={submit}>{busy ? "Judging…" : "Submit"}</button></p>
+      <select value={conceptId} onChange={(e) => setConceptId(e.target.value)} disabled={busy}>
+        {GROUPS.map(({ state, label }) => {
+          const items = view.statuses.filter((s) => s.state === state);
+          if (!items.length) return null;
+          return (
+            <optgroup key={state} label={`${label} (${items.length})`}>
+              {items.map((s) => <option key={s.concept_id} value={s.concept_id}>{names[s.concept_id]}</option>)}
+            </optgroup>
+          );
+        })}
+      </select>{" "}
+      <button className="ghost" disabled={busy || !conceptId} onClick={() => loadQuestion(conceptId)}>New question</button>
+      {status?.needed_for.length ? (
+        <p className="muted">Needed for: {status.needed_for.map((id) => names[id]).join(", ")}</p>
+      ) : null}
+
+      <h3>{qErr ? <span style={{ color: "var(--warn)" }}>{qErr}</span> : q?.question ?? "…"}</h3>
+      <textarea rows={8} style={{ width: "100%" }} value={text} onChange={(e) => setText(e.target.value)}
+        placeholder="Explain it in your own words…" />
+      <p><button disabled={busy || !text || !q} onClick={submit}>{busy ? "Judging…" : "Submit"}</button></p>
       {res && (
         <div>
           <h3>Score {(res.score * 100).toFixed(0)}%</h3>
           <p className="muted">{Object.entries(res.rubric).map(([k, v]) => `${k} ${v}/5`).join(" · ")}</p>
           <p>{res.feedback}</p>
-          {res.missing_concepts.length > 0 && <p style={{ color: "var(--gap)" }}>Gaps: {res.missing_concepts.join(", ")}</p>}
+          {res.missing_concepts.length > 0 && (
+            <p style={{ color: "var(--gap)" }}>Gaps: {res.missing_concepts.map((id) => names[id] ?? id).join(", ")}</p>
+          )}
         </div>
       )}
     </div>

@@ -1,13 +1,13 @@
 # Status: B (Learning)
 
 ## Doing
-B1: interview concept picker (stop LLM call per keystroke)
+B2: judge missing_concepts -> mastery events
 
 ## Done
+- B1 interview concept picker: grouped dropdown (gaps first) from /graph/view, one question per pick, "New question" button
 - scaffold: tutor, interview + judge, SM-2 quiz, placeholder screens
 
 ## Next
-1. B1 interview screen: concept dropdown from /graph/view (gaps + in_course), not free text
 2. B2 close the loop: judge missing_concepts -> mastery events (see Needs from other)
 3. B3 judge calibration: 3 sample answers per concept, @llm test that bad < ok < great
 4. B4 POST /api/cards/generate (concept or assignment -> 3-5 cards, provider="grok"); auto-run for missing concepts
