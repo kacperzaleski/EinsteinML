@@ -14,6 +14,7 @@ import AgentPanel from "./learning/AgentPanel";
 import CourseSetupScreen from "./learning/CourseSetupScreen";
 import EinsteinTour from "./learning/EinsteinTour";
 import PathScreen from "./learning/PathScreen";
+import Brand from "./learning/Brand";
 
 const SCREENS = {
   path: { label: "Path", el: PathScreen },
@@ -85,7 +86,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <div className="app" ref={appRef}>
-        <h1 id="app-title">EinsteinML</h1>
+        <Brand />
         <nav className="tabs app-nav" aria-label="Main navigation" data-tour="main-navigation">
           <button className={screen === "path" ? "" : "ghost"} onClick={() => navigate("path")}>Path</button>
           <button className="next-step-button" data-tour="next-step" onClick={goToNextStep}>
@@ -99,7 +100,7 @@ export default function App() {
             {MORE_SCREENS.map((id) => <option key={id} value={id}>{SCREENS[id].label}</option>)}
           </select>
           <button className="ghost tour-replay" onClick={startTour}>Einstein tour</button>
-          <span className="muted llm-status">
+          <span className={`muted llm-status${llm ? " on" : ""}`}>
             {llm === null ? "backend offline" : llm ? "LLM on" : "LLM off (mock mode)"}
           </span>
         </nav>
