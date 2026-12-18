@@ -28,3 +28,13 @@ export interface Rubric { correctness: number; completeness: number; clarity: nu
 export interface InterviewResult { concept_id: string; score: number; rubric: Rubric; feedback: string; missing_concepts: string[] }
 
 export interface Card { id: string; concept_id: string; front: string; back: string; ease: number; interval_days: number; reps: number; due: string }
+
+export type StudyLevel = "bachelor" | "master";
+export interface StudyProfile { level: StudyLevel; interests: string[] }
+export interface Resource { kind: "paper" | "video" | "article"; title: string; url: string; source: string; why: string; year: number | null }
+export interface QuestStep { concept_id: string; title: string; summary: string; resources: Resource[]; checkpoint: string }
+export interface QuestRequest { goal: string; from_concept?: string | null }
+export interface Quest {
+  id: string; title: string; goal: string; from_concept: string | null; level: StudyLevel;
+  steps: QuestStep[]; new_concepts: Concept[]; new_edges: Edge[]; mock: boolean; created: string;
+}

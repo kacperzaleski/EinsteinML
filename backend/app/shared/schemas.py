@@ -126,3 +126,49 @@ class Card(BaseModel):
 
 class Review(BaseModel):
     quality: int = Field(ge=0, le=5)  # SM-2: 0 blackout .. 5 perfect
+
+
+# ---------- Personalization + side quests (joint) ----------
+
+StudyLevel = Literal["bachelor", "master"]
+
+
+class StudyProfile(BaseModel):
+    level: StudyLevel = "bachelor"  # bachelor: intuition first, simple; master: formal, papers, depth
+    interests: list[str] = []  # free-text topics the student wants to explore
+
+
+class Resource(BaseModel):
+    kind: Literal["paper", "video", "article"]
+    title: str
+    url: str  # always taken from a search result, never written by the model
+    source: str  # arxiv | semantic-scholar | youtube | web
+    why: str = ""
+    year: int | None = None
+
+
+class QuestStep(BaseModel):
+    concept_id: str  # an ontology id, or one of Quest.new_concepts
+    title: str
+    summary: str  # what to learn here, pitched at the student's level
+    resources: list[Resource] = []
+    checkpoint: str = ""  # interview question that proves the step
+
+
+class QuestRequest(BaseModel):
+    goal: str  # e.g. "after the XAI lecture I want to go deeper, toward AI safety"
+    from_concept: str | None = None
+
+
+class Quest(BaseModel):
+    """A side quest an agent designed for one student: a new branch hanging off the graph."""
+    id: str
+    title: str
+    goal: str
+    from_concept: str | None = None
+    level: StudyLevel = "bachelor"
+    steps: list[QuestStep] = []
+    new_concepts: list[Concept] = []  # join this student's graph, domain "side-quest"
+    new_edges: list[Edge] = []
+    mock: bool = False  # True when built without an LLM (fixture quest)
+    created: datetime = Field(default_factory=datetime.now)

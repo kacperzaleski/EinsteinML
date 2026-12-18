@@ -19,4 +19,10 @@ export const api = {
   interviewJudge: (body: T.InterviewAnswer) => post<T.InterviewResult>("/interview/judge", body),
   quizToday: () => req<T.Card[]>("/quiz/today"),
   quizReview: (cardId: string, quality: number) => post<T.Card>(`/quiz/${cardId}/review`, { quality }),
+  // personalization + side quests (joint)
+  studyProfile: () => req<T.StudyProfile>("/study-profile"),
+  setStudyProfile: (body: T.StudyProfile) => req<T.StudyProfile>("/study-profile", { method: "PUT", body: JSON.stringify(body) }),
+  quests: () => req<T.Quest[]>("/quests"),
+  createQuest: (body: T.QuestRequest) => post<T.Quest>("/quests", body),
+  deleteQuest: (id: string) => req<{ ok: boolean }>(`/quests/${id}`, { method: "DELETE" }),
 };
