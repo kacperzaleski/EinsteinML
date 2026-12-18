@@ -51,3 +51,21 @@ def test_keyword_grade_ignores_words_the_question_gives_away():
              back="Bias decreases, variance increases; test error is U-shaped.")
     assert keyword_grade(c, "bias and variance, model complexity").quality == 1
     assert keyword_grade(c, "bias decreases while variance increases, so test error is U shaped").quality == 5
+
+
+def test_quiz_choices_have_one_correct_answer_and_are_stable():
+    cards = client.get("/api/quiz/today").json()
+    for card in cards:
+        ch = client.get(f"/api/quiz/{card['id']}/choices").json()
+        assert len(ch["options"]) == 4 and len(set(ch["options"])) == 4
+        assert ch["options"][ch["answer"]] == card["back"]
+        assert client.get(f"/api/quiz/{card['id']}/choices").json() == ch  # no reshuffle on reload
+    assert client.get("/api/quiz/nope/choices").status_code == 404
+
+
+def test_quiz_choices_borrow_other_answers_for_new_cards():
+    from app.learning import quiz_choices
+    from app.shared.schemas import Card
+    cards = [Card(id=f"n{i}", concept_id="pca", front=f"q{i}", back=f"a{i}") for i in range(5)]
+    ch = quiz_choices._fallback(cards[0], cards)
+    assert ch.by == "borrowed" and ch.options[ch.answer] == "a0" and len(ch.options) == 4

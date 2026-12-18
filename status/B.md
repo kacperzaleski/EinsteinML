@@ -4,6 +4,7 @@
 next up: B3 judge calibration
 
 ## Done
+- Quiz v2: multiple choice by default (GET /quiz/{id}/choices: LLM/Grok-generated + cached, demo distractors or borrowed answers offline); typed mode kept as a toggle
 - Quiz: typed answers + "I don't know"; POST /quiz/{id}/grade suggests a rating (LLM, else keyword guess), student confirms Again/Hard/Good/Easy
 - Classes v2: 2 specializations per class (Academy, switch any time), 4 talents at Lv 1/2/4/6 (XP boosts, fog reveal, rarity up), 16x16 class heroes; mentor renamed Einstein (no fake real-person quotes)
 - Grandmaster Gradien: mentor character (persona for tutor/interviewer/judge in learning/persona.py; rule-based guide POST /api/mentor; RPG dialog box on every B screen; reacts to interviews and quizzes; bachelor/master picker in hero creation). World map has a 'side-quest' region (The Wandering Isles).
