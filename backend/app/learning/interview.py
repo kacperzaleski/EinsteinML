@@ -29,13 +29,17 @@ class _Q(BaseModel):
 
 def question(concept_id: str) -> InterviewQuestion:
     name = next((c.name for c in get_graph().concepts if c.id == concept_id), concept_id)
+    offline = InterviewQuestion(concept_id=concept_id, question=f"Tell me, apprentice: how would you explain {name} to a fellow traveller who has never heard of it?")
     if not llm.available():
-        return InterviewQuestion(concept_id=concept_id, question=f"Tell me, apprentice: how would you explain {name} to a fellow traveller who has never heard of it?")
-    q = llm.structured(
-        system=persona.system_prompt("interviewer", "Ask ONE open question about the concept that makes the apprentice "
-                                     "explain how and why it works. One or two sentences."),
-        prompt=f"Concept: {name}", schema=_Q, effort="low",
-    )
+        return offline
+    try:
+        q = llm.structured(
+            system=persona.system_prompt("interviewer", "Ask ONE open question about the concept that makes the apprentice "
+                                         "explain how and why it works. One or two sentences."),
+            prompt=f"Concept: {name}", schema=_Q, effort="low", max_tokens=400,
+        )
+    except llm.LLMUnavailable:
+        return offline
     return InterviewQuestion(concept_id=concept_id, question=q.question)
 
 

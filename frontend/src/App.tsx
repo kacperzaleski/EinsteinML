@@ -13,8 +13,10 @@ import PlannerScreen from "./learning/PlannerScreen";
 import AgentPanel from "./learning/AgentPanel";
 import CourseSetupScreen from "./learning/CourseSetupScreen";
 import EinsteinTour from "./learning/EinsteinTour";
+import PathScreen from "./learning/PathScreen";
 
 const SCREENS = {
+  path: { label: "Path", el: PathScreen },
   map: { label: "Map", el: GameMap },
   planner: { label: "Planner", el: PlannerScreen },
   courseSetup: { label: "Add Course", el: CourseSetupScreen },
@@ -24,7 +26,7 @@ const SCREENS = {
   tutor: { label: "Tutor", el: TutorScreen },
 } as const;
 export type ScreenId = keyof typeof SCREENS;
-const MORE_SCREENS: ScreenId[] = ["courseSetup", "planner", "graph", "interview", "quiz", "tutor"];
+const MORE_SCREENS: ScreenId[] = ["map", "courseSetup", "planner", "graph", "interview", "quiz", "tutor"];
 const TOUR_KEY = "einstein-guided-tour-v1";
 
 function tourCompleted() {
@@ -32,7 +34,7 @@ function tourCompleted() {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<ScreenId>("map");
+  const [screen, setScreen] = useState<ScreenId>("path");
   const [params, setParams] = useState<ScreenParams>({});
   const navigate = useCallback((s: ScreenId, p: ScreenParams = {}) => { setParams(p); setScreen(s); }, []);
   const [llm, setLlm] = useState<boolean | null>(null);
@@ -85,7 +87,7 @@ export default function App() {
       <div className="app" ref={appRef}>
         <h1 id="app-title">EinsteinML</h1>
         <nav className="tabs app-nav" aria-label="Main navigation" data-tour="main-navigation">
-          <button className={screen === "map" ? "" : "ghost"} onClick={() => navigate("map")}>Map</button>
+          <button className={screen === "path" ? "" : "ghost"} onClick={() => navigate("path")}>Path</button>
           <button className="next-step-button" data-tour="next-step" onClick={goToNextStep}>
             <span>Next step</span>
             <small>{nextItem?.title ?? "View today's plan"}</small>
