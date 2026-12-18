@@ -18,6 +18,7 @@ STAT_NAMES = {"INT": "Intellect", "WIS": "Wisdom", "ARC": "Arcana", "CUN": "Cunn
 DOMAIN_STAT: dict[str, Stat] = {
     "math": "INT", "foundations": "WIS", "classical": "WIS", "tools": "CRF", "deep-learning": "ARC",
     "vision": "ARC", "rl": "CUN", "agents": "CUN", "life-science": "VIT", "physical-ai": "CRF",
+    "side-quest": "WIS",  # self-chosen paths: curiosity is wisdom
 }
 Rarity = Literal["common", "uncommon", "rare", "epic", "legendary"]
 ItemKind = Literal["weapon", "armor", "trinket", "tome", "potion"]
@@ -157,7 +158,7 @@ DOMAIN_TEMPLATE: dict[str, tuple[str, ItemKind]] = {
     "math": ("Tome of", "tome"), "foundations": ("Scroll of", "tome"), "classical": ("Rune of", "trinket"),
     "tools": ("Tinker's", "weapon"), "deep-learning": ("Neural Charm of", "trinket"), "rl": ("Token of", "trinket"),
     "agents": ("Sigil of", "trinket"), "vision": ("Lens of", "trinket"), "life-science": ("Elixir of", "potion"),
-    "physical-ai": ("Cog of", "trinket"),
+    "physical-ai": ("Cog of", "trinket"), "side-quest": ("Wanderer's Compass of", "trinket"),
 }
 
 
