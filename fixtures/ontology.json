@@ -257,6 +257,156 @@
    "name": "Policy Gradients",
    "domain": "rl",
    "description": ""
+  },
+  {
+   "id": "graph-neural-networks",
+   "name": "Graph Neural Networks",
+   "domain": "deep-learning",
+   "description": ""
+  },
+  {
+   "id": "language-models",
+   "name": "Language Models",
+   "domain": "agents",
+   "description": ""
+  },
+  {
+   "id": "prompting",
+   "name": "Prompting & In-Context Learning",
+   "domain": "agents",
+   "description": ""
+  },
+  {
+   "id": "rlhf",
+   "name": "RLHF & Preference Tuning",
+   "domain": "agents",
+   "description": ""
+  },
+  {
+   "id": "rag",
+   "name": "Retrieval-Augmented Generation",
+   "domain": "agents",
+   "description": ""
+  },
+  {
+   "id": "tool-use-agents",
+   "name": "Tool-Using Agents",
+   "domain": "agents",
+   "description": ""
+  },
+  {
+   "id": "agent-planning",
+   "name": "Agent Planning & Reasoning",
+   "domain": "agents",
+   "description": ""
+  },
+  {
+   "id": "multi-agent-systems",
+   "name": "Multi-Agent Systems",
+   "domain": "agents",
+   "description": ""
+  },
+  {
+   "id": "agent-evals",
+   "name": "Evaluating Agents",
+   "domain": "agents",
+   "description": ""
+  },
+  {
+   "id": "image-processing",
+   "name": "Image Processing",
+   "domain": "vision",
+   "description": ""
+  },
+  {
+   "id": "object-detection",
+   "name": "Object Detection",
+   "domain": "vision",
+   "description": ""
+  },
+  {
+   "id": "segmentation",
+   "name": "Image Segmentation",
+   "domain": "vision",
+   "description": ""
+  },
+  {
+   "id": "vision-transformers",
+   "name": "Vision Transformers",
+   "domain": "vision",
+   "description": ""
+  },
+  {
+   "id": "clip",
+   "name": "Contrastive Vision-Language Models",
+   "domain": "vision",
+   "description": ""
+  },
+  {
+   "id": "bioinformatics",
+   "name": "Bioinformatics Basics",
+   "domain": "life-science",
+   "description": ""
+  },
+  {
+   "id": "biological-sequence-models",
+   "name": "Biological Sequence Models",
+   "domain": "life-science",
+   "description": ""
+  },
+  {
+   "id": "protein-structure",
+   "name": "Protein Structure Prediction",
+   "domain": "life-science",
+   "description": ""
+  },
+  {
+   "id": "single-cell",
+   "name": "Single-Cell Analysis",
+   "domain": "life-science",
+   "description": ""
+  },
+  {
+   "id": "molecular-ml",
+   "name": "Molecular ML & Drug Discovery",
+   "domain": "life-science",
+   "description": ""
+  },
+  {
+   "id": "control-theory",
+   "name": "Control Theory",
+   "domain": "physical-ai",
+   "description": ""
+  },
+  {
+   "id": "state-estimation",
+   "name": "State Estimation (Kalman Filters)",
+   "domain": "physical-ai",
+   "description": ""
+  },
+  {
+   "id": "imitation-learning",
+   "name": "Imitation Learning",
+   "domain": "physical-ai",
+   "description": ""
+  },
+  {
+   "id": "sim2real",
+   "name": "Sim-to-Real Transfer",
+   "domain": "physical-ai",
+   "description": ""
+  },
+  {
+   "id": "world-models",
+   "name": "World Models",
+   "domain": "physical-ai",
+   "description": ""
+  },
+  {
+   "id": "vla-models",
+   "name": "Vision-Language-Action Models",
+   "domain": "physical-ai",
+   "description": ""
   }
  ],
  "edges": [
@@ -511,6 +661,186 @@
   {
    "prereq": "gradient-descent",
    "concept": "policy-gradient"
+  },
+  {
+   "prereq": "backpropagation",
+   "concept": "graph-neural-networks"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "graph-neural-networks"
+  },
+  {
+   "prereq": "transformers",
+   "concept": "language-models"
+  },
+  {
+   "prereq": "language-models",
+   "concept": "prompting"
+  },
+  {
+   "prereq": "language-models",
+   "concept": "rlhf"
+  },
+  {
+   "prereq": "policy-gradient",
+   "concept": "rlhf"
+  },
+  {
+   "prereq": "language-models",
+   "concept": "rag"
+  },
+  {
+   "prereq": "embeddings",
+   "concept": "rag"
+  },
+  {
+   "prereq": "prompting",
+   "concept": "tool-use-agents"
+  },
+  {
+   "prereq": "tool-use-agents",
+   "concept": "agent-planning"
+  },
+  {
+   "prereq": "mdp",
+   "concept": "agent-planning"
+  },
+  {
+   "prereq": "tool-use-agents",
+   "concept": "multi-agent-systems"
+  },
+  {
+   "prereq": "tool-use-agents",
+   "concept": "agent-evals"
+  },
+  {
+   "prereq": "eval-metrics",
+   "concept": "agent-evals"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "image-processing"
+  },
+  {
+   "prereq": "python-numpy",
+   "concept": "image-processing"
+  },
+  {
+   "prereq": "cnn",
+   "concept": "object-detection"
+  },
+  {
+   "prereq": "cnn",
+   "concept": "segmentation"
+  },
+  {
+   "prereq": "transformers",
+   "concept": "vision-transformers"
+  },
+  {
+   "prereq": "image-processing",
+   "concept": "vision-transformers"
+  },
+  {
+   "prereq": "vision-transformers",
+   "concept": "clip"
+  },
+  {
+   "prereq": "embeddings",
+   "concept": "clip"
+  },
+  {
+   "prereq": "statistics",
+   "concept": "bioinformatics"
+  },
+  {
+   "prereq": "python-numpy",
+   "concept": "bioinformatics"
+  },
+  {
+   "prereq": "bioinformatics",
+   "concept": "biological-sequence-models"
+  },
+  {
+   "prereq": "transformers",
+   "concept": "biological-sequence-models"
+  },
+  {
+   "prereq": "biological-sequence-models",
+   "concept": "protein-structure"
+  },
+  {
+   "prereq": "attention",
+   "concept": "protein-structure"
+  },
+  {
+   "prereq": "bioinformatics",
+   "concept": "single-cell"
+  },
+  {
+   "prereq": "pca",
+   "concept": "single-cell"
+  },
+  {
+   "prereq": "clustering",
+   "concept": "single-cell"
+  },
+  {
+   "prereq": "graph-neural-networks",
+   "concept": "molecular-ml"
+  },
+  {
+   "prereq": "bioinformatics",
+   "concept": "molecular-ml"
+  },
+  {
+   "prereq": "linear-algebra",
+   "concept": "control-theory"
+  },
+  {
+   "prereq": "calculus",
+   "concept": "control-theory"
+  },
+  {
+   "prereq": "bayesian-inference",
+   "concept": "state-estimation"
+  },
+  {
+   "prereq": "control-theory",
+   "concept": "state-estimation"
+  },
+  {
+   "prereq": "supervised-learning",
+   "concept": "imitation-learning"
+  },
+  {
+   "prereq": "mdp",
+   "concept": "imitation-learning"
+  },
+  {
+   "prereq": "policy-gradient",
+   "concept": "sim2real"
+  },
+  {
+   "prereq": "imitation-learning",
+   "concept": "sim2real"
+  },
+  {
+   "prereq": "vae",
+   "concept": "world-models"
+  },
+  {
+   "prereq": "mdp",
+   "concept": "world-models"
+  },
+  {
+   "prereq": "clip",
+   "concept": "vla-models"
+  },
+  {
+   "prereq": "imitation-learning",
+   "concept": "vla-models"
   }
  ]
 }
