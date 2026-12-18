@@ -40,3 +40,31 @@ def append(name: str, item) -> None:
         items = load(name, [])
     items.append(item.model_dump(mode="json") if isinstance(item, BaseModel) else item)
     save(name, items)
+
+
+BACKUPS = ".backups"
+KEEP_BACKUPS = 5
+
+
+def reset() -> Path | None:
+    """Start the game fresh from fixtures/: move everything in data/ to data/.backups/<time>/.
+
+    Nothing is deleted except backups beyond the newest KEEP_BACKUPS. Returns the backup folder, if any.
+    """
+    if not DATA.exists():
+        return None
+    with _lock:
+        items = [p for p in DATA.iterdir() if p.name != BACKUPS]
+        if not items:
+            return None
+        from datetime import datetime
+        dest = DATA / BACKUPS / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        dest.mkdir(parents=True)
+        for p in items:
+            p.replace(dest / p.name)
+        olds = sorted((DATA / BACKUPS).iterdir())
+        for old in olds[:-KEEP_BACKUPS]:
+            for f in old.iterdir():
+                f.unlink()
+            old.rmdir()
+    return dest
