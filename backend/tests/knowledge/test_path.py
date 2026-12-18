@@ -48,3 +48,13 @@ def test_drill_all_keywords_stops_early(monkeypatch):
     r = c.get("/api/path").json()
     states = {n["id"]: n["state"] for n in r["nodes"]}
     assert states["probability-basics"] == "known"
+
+
+def test_master_student_has_bsc_topics_behind(monkeypatch):
+    from app.shared.schemas import StudyProfile
+    topics = {"bg": {"id": "bg", "prereqs": [], "level": "bsc"}, "t": {"id": "t", "prereqs": ["bg"], "level": "msc"}}
+    monkeypatch.setattr(path.mastery, "scores", lambda: {})
+    monkeypatch.setattr(path.study, "get", lambda: StudyProfile(level="master"))
+    assert path._states(topics) == {"bg": "assumed", "t": "unchecked"}
+    monkeypatch.setattr(path.study, "get", lambda: StudyProfile(level="bachelor"))
+    assert path._states(topics)["bg"] == "unchecked"

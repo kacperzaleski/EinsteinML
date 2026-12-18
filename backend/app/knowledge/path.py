@@ -11,13 +11,14 @@ from collections import deque
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from app.shared import llm, mastery, store
+from app.shared import llm, mastery, store, study
 from app.shared.schemas import MasteryEvent
 
 router = APIRouter(prefix="/api")
 
 BUDGET = 8
 PASS = 0.6
+DONE = {"known", "assumed"}  # states that count as behind the student
 _DRILLS: dict[str, dict] = {}
 
 
@@ -91,7 +92,10 @@ def _from_moodle(v: dict) -> dict:
         else:
             hard, model = f"Explain {t['name']}: what it is, how it works, and where it shows up in your assignment.", ""
         lec = lectures.get(t.get("lec"), {})
-        topics.append({"id": tid, "name": t["name"], "lecture": lec.get("title"), "prereqs": [p for p in t.get("pre", []) if p in keep],
+        bsc = lec.get("kind") == "BG"
+        world = "Bachelor foundations" if bsc else courses.get(lec.get("course"), {}).get("title") or lec.get("course")
+        topics.append({"id": tid, "name": t["name"], "lecture": lec.get("title"), "level": "bsc" if bsc else "msc",
+                       "world": world, "prereqs": [p for p in t.get("pre", []) if p in keep],
                        "question_hard": hard, "keywords": (_words(model) or _words(t["name"]))[:5]})
     return {"course": {"id": "moodle", "title": "Your Moodle courses"}, "deliverables": deliverables, "topics": topics}
 
@@ -124,6 +128,10 @@ def _states(topics: dict[str, dict]) -> dict[str, str]:
         if st[tid] == "known":
             for p in _subtree(topics, tid):
                 st[p] = "known"
+    if study.get().level == "master":  # a master's student has the bachelor foundations behind them
+        for tid, t in topics.items():
+            if t.get("level") == "bsc" and st[tid] == "unchecked":
+                st[tid] = "assumed"
     return st
 
 
@@ -149,11 +157,12 @@ def get_path():
                 for r in _subtree(topics, tid):
                     if r not in deadline or dl["due"] < deadline[r]:
                         deadline[r] = dl["due"]
-    frontier = {tid for tid, t in topics.items() if tid in deadline and st[tid] != "known"
-                and all(st.get(p) == "known" for p in t["prereqs"])}
+    frontier = {tid for tid, t in topics.items() if tid in deadline and st[tid] not in DONE
+                and all(st.get(p) in DONE for p in t["prereqs"])}
     for t in topics.values():
         nodes.append({"id": t["id"], "kind": "topic", "label": t["name"], "state": st[t["id"]],
-                      "due": deadline.get(t["id"]), "frontier": t["id"] in frontier, "lecture": t.get("lecture")})
+                      "due": deadline.get(t["id"]), "frontier": t["id"] in frontier, "lecture": t.get("lecture"),
+                      "world": t.get("world")})
     nxt = sorted(frontier, key=lambda tid: (deadline[tid], tid))
     return {"nodes": nodes, "edges": edges, "next": nxt}
 
@@ -215,7 +224,7 @@ def drill_start(body: DrillStart):
         raise HTTPException(404, f"unknown subtask {body.subtask_id}")
     topics = _topics(d)
     st = _states(topics)
-    queue = deque((tid, 0) for tid in sub["topic_ids"] if tid in topics and st[tid] != "known")
+    queue = deque((tid, 0) for tid in sub["topic_ids"] if tid in topics and st[tid] not in DONE)
     drill = {"id": uuid.uuid4().hex, "topics": topics, "queue": queue, "seen": {t for t, _ in queue},
              "budget": BUDGET, "known": [], "failed": [], "st": st}
     _DRILLS[drill["id"]] = drill
@@ -239,7 +248,7 @@ def drill_answer(body: DrillAnswer):
     else:
         drill["failed"].append(tid)
         for p in topic["prereqs"]:
-            if p not in drill["seen"] and drill["st"].get(p) != "known":
+            if p not in drill["seen"] and drill["st"].get(p) not in DONE:
                 drill["seen"].add(p)
                 drill["queue"].append((p, depth + 1))
     return _step(drill)
