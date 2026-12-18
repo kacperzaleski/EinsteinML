@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ScreenId } from "../App";
 import type { ScreenProps } from "../shared/screen";
-import { askMentor, type MentorEvent, type MentorLine } from "./mentor";
+import { askMentor, type MentorEvent, type MentorLine } from "./mentorApi";
 import { Sprite, grandmasterGrid, grandmasterPalette } from "./sprites";
 import "./game.css";
 

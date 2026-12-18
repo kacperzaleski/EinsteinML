@@ -4,7 +4,7 @@ import { api } from "../shared/api";
 import type { ConceptState, GraphView, InterviewQuestion, InterviewResult } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
 import Mentor from "./Mentor";
-import type { MentorEvent } from "./mentor";
+import type { MentorEvent } from "./mentorApi";
 
 interface SpeechAlternative { transcript: string }
 interface SpeechResult { 0: SpeechAlternative; length: number }

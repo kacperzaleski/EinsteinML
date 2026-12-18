@@ -8,7 +8,7 @@ import { api } from "../shared/api";
 import type { Card } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
 import Mentor from "./Mentor";
-import type { MentorEvent } from "./mentor";
+import type { MentorEvent } from "./mentorApi";
 import { getChoices, gradeAnswer, mcQuality, MC_MAX_WRONG, type Choices, type Quality, type QuizMode, type QuizGrade } from "./quiz";
 import "./game.css";
 
