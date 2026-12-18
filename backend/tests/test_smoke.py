@@ -23,3 +23,26 @@ def test_fixture_courses_reference_known_concepts():
         assert set(course["concept_ids"]) <= ids
         for a in course["assignments"]:
             assert set(a["concept_ids"]) <= ids
+
+
+def test_non_xai_key_is_ignored(monkeypatch):
+    from app.shared import llm
+    monkeypatch.undo()  # drop the conftest guard for this check
+    monkeypatch.setattr(llm, "_anthropic_ok", lambda: False)
+    monkeypatch.setenv("XAI_API_KEY", "crsr_" + "x" * 40)
+    assert llm._grok_key() == "" and not llm.available("grok")
+    monkeypatch.setenv("XAI_API_KEY", "xai-" + "x" * 40)
+    assert llm.available("grok")
+
+
+def test_grok_400_falls_back_instead_of_500(monkeypatch):
+    import httpx
+    from app.shared import llm
+    monkeypatch.setattr(llm, "_grok_key", lambda: "xai-test")
+    monkeypatch.setattr(httpx, "post", lambda url, **k: httpx.Response(
+        400, text='{"error":"Incorrect API key provided."}', request=httpx.Request("POST", url)))
+    try:
+        llm.complete("s", [{"role": "user", "content": "hi"}], provider="grok")
+        raise AssertionError("expected LLMUnavailable")
+    except llm.LLMUnavailable as e:
+        assert "400" in str(e)

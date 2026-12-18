@@ -48,8 +48,19 @@ def _anthropic_ok() -> bool:
     return any(getattr(c, k, None) for k in ("api_key", "auth_token", "credentials"))
 
 
+_warned_bad_key = False
+
+
 def _grok_key() -> str:
-    return os.getenv("XAI_API_KEY", "").strip()
+    """The xAI key, or "" if unset or not an xAI key (xAI keys start with "xai-"; others get HTTP 400)."""
+    global _warned_bad_key
+    k = os.getenv("XAI_API_KEY", "").strip().strip("\"'")
+    if k and not k.startswith("xai-"):
+        if not _warned_bad_key:
+            print("EinsteinML: XAI_API_KEY is not an xAI key (should start with xai-); ignoring it.")
+            _warned_bad_key = True
+        return ""
+    return k
 
 
 def _resolve(provider: Provider | None) -> Provider:
@@ -109,9 +120,8 @@ def _grok(system: str, messages: list[dict], effort: str, max_tokens: int, schem
                        headers={"Authorization": f"Bearer {_grok_key()}"})
     except httpx.HTTPError as e:
         raise LLMUnavailable(f"grok request failed: {e}") from e
-    if r.status_code in (401, 402, 403, 429):  # bad key, out of credits, forbidden, rate limited
-        raise LLMUnavailable(f"grok unavailable ({r.status_code}): {r.text[:200]}")
-    r.raise_for_status()
+    if r.status_code >= 400:  # bad key (400/401), out of credits, rate limited, outage: callers fall back
+        raise LLMUnavailable(f"grok error {r.status_code}: {r.text[:300]}")
     return r.json()
 
 
