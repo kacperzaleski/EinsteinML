@@ -84,36 +84,38 @@ export function Sprite({ grid, palette, size = 32 }: { grid: Grid; palette: Pale
   );
 }
 
-// Grandmaster Gradien, 16x16. H hat, S star, b brows, F face, E eyes, M mouth, W/w beard, R/r robe,
-// O/o staff orb, B staff, h hand. Moods only swap palette colors (eyes, mouth, orb glow).
+// Grandmaster Gradien, 16x16: the realm's Einstein-style sage. H/h wild white hair, b brows, F/f face,
+// E eyes, U/u mustache, M mouth, T collar, C/c cardigan, k hand, B staff, O/o staff orb.
+// Moods only swap palette colors (eyes, mouth, brows, orb glow).
 export const grandmasterGrid: Grid = [
-  "........HH......",
-  ".......HHH......",
-  "......HHSH....o.",
-  ".....HHHHHH..oOo",
-  "...HHHHHHHHHH.o.",
-  ".....bbFFbb...B.",
-  ".....FEFFEF...B.",
-  ".....FFFFFF...B.",
-  "....WWWMMWWW..B.",
-  "...RWWWWWWWWR.B.",
-  "..RRWWWwWWWWRRB.",
-  "..RRRWWWWwWRRRh.",
-  "..RRRRWWWWRRRRB.",
-  "..RRRRRWWRRRRRB.",
-  "..rRRRRRRRRRRrB.",
-  "..rrrrrrrrrrrrB.",
+  ".H..h....h..H.o.",
+  "HHHhFFFFh.HHHoOo",
+  "HHHFFFFFFHHH..o.",
+  "HHHFFFFFFHHHh.B.",
+  "hHHbbFFbbHHh..B.",
+  "HHHFEFFEFHHH..B.",
+  "hHHFFffFFHHh..B.",
+  ".hHUUUUUUHh...B.",
+  "..huUMMUuh....B.",
+  "...FFFFFF.....B.",
+  "..CCTTTTCC...kB.",
+  ".CCCCTTCCCCCCkB.",
+  ".CCcCCTTCCcCC.B.",
+  ".CCcCCCCCCcCC.B.",
+  ".CCcCCCCCCcCC.B.",
+  ".cccccccccccc.B.",
 ];
 export type MentorMood = "idle" | "happy" | "proud" | "worried" | "wise";
 const GM_BASE: Palette = {
-  H: "#2e3a87", S: "#f2c14e", b: "#f4f1de", F: "#f1c27d", E: "#1b1b2f", M: "#8a5a3b",
-  W: "#f4f1de", w: "#c9c3b0", R: "#3b4bb0", r: "#2e3a87", B: "#6b4226", h: "#f1c27d", O: "#9be7ff", o: "#4ea8de",
+  H: "#f4f1de", h: "#c9c3b0", b: "#d6d2c4", F: "#f1c27d", f: "#d9a066", E: "#1b1b2f",
+  U: "#e8e4d8", u: "#b9b3a3", M: "#8a5a3b", T: "#f4f1de", C: "#7a5230", c: "#5e3d22",
+  k: "#f1c27d", B: "#6b4226", O: "#9be7ff", o: "#4ea8de",
 };
 const GM_MOOD: Record<MentorMood, Palette> = {
   idle: {},
   wise: { O: "#e0faff", o: "#9be7ff" },
   happy: { M: "#d96b6b", O: "#fff3c4", o: "#f2c14e" },
-  proud: { M: "#d96b6b", E: "#f1c27d", O: "#f2c14e", o: "#f78154", S: "#fff3c4" }, // eyes closed in delight
-  worried: { b: "#9a98c3", M: "#5a3b2a", O: "#b46ef0", o: "#6d5a8c" },
+  proud: { M: "#d96b6b", E: "#d9a066", O: "#f2c14e", o: "#f78154" }, // eyes closed in delight
+  worried: { b: "#9a98a8", M: "#5a3b2a", O: "#b46ef0", o: "#6d5a8c" },
 };
 export const grandmasterPalette = (mood: MentorMood): Palette => ({ ...GM_BASE, ...GM_MOOD[mood] });
