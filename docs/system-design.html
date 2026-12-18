@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EinsteinML system design</title>
+<meta name="claude:search" content="System design overview of EinsteinML, a hackathon learning platform that turns university ML courses into a game. It shows the architecture diagram (React frontend, FastAPI backend, shared contract, JSON storage, Claude and Grok LLM providers), the core learning loop, the API endpoints, the data contract and team ownership. A technical architecture document with diagrams and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mut:light-dark(#545b63,#9eabb0);--rule:light-dark(#d9dde1,#26343a);--teal:light-dark(#0b5d63,#5cc3c9);--tint:light-dark(#e6f1f1,#12272a);--card:light-dark(#f6f7f8,#121c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14px ui-monospace,Menlo,monospace}html{scroll-padding-top:72px}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:16px;margin:0 0 6px}
+main{max-width:1240px;margin:0 auto;padding:0 20px 64px}
+header{padding:40px 0 24px;border-bottom:1px solid var(--rule)}
+header p{max-width:70ch;color:var(--mut);margin:12px 0 0;font-size:17px}
+nav.scroll{display:flex;gap:20px;padding:12px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+nav a{color:var(--teal);text-decoration:none;font-weight:600;font-size:15px;flex:none}
+nav a:hover{text-decoration:underline}
+section{padding:40px 0 0}
+section>p{max-width:70ch}
+figure{margin:0}figcaption{color:var(--mut);font-size:14px;margin-top:8px;max-width:80ch}
+svg{display:block;width:100%;height:auto}
+.arch text{font:13px Inter,sans-serif;fill:currentColor}
+.arch .t{font-weight:600;font-size:14px}.arch .m{fill:var(--mut)}
+.arch .box{fill:var(--card);stroke:var(--rule);stroke-width:1.5}
+.arch .in{fill:var(--bg);stroke:var(--rule);stroke-width:1.2}
+.arch .hot{fill:var(--tint);stroke:var(--teal);stroke-width:1.5}
+.arch .ln{stroke:currentColor;stroke-width:1.4;fill:none}
+.arch .lt{stroke:var(--teal);stroke-width:2;fill:none}
+.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.loop li{background:var(--card);border-top:3px solid var(--teal);padding:14px 16px;position:relative}
+.loop b{display:block;margin-bottom:4px}
+.loop code{font-size:13px}
+.back{margin-top:10px;color:var(--teal);font-weight:600;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.k{white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.card{background:var(--card);padding:18px 20px}
+.card ul{margin:6px 0 0;padding-left:18px}
+.fig{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.fig div{flex:1 1 180px;border-left:3px solid var(--teal);padding:4px 12px}
+.fig strong{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-size:28px;font-weight:400}
+.fig span{color:var(--mut);font-size:14px}
+pre{background:var(--card);padding:14px 16px;font-size:14px;margin:12px 0}
+.yes{color:var(--teal);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<main>
+<header>
+<h1>EinsteinML system design</h1>
+<p>A browser game in front of one FastAPI process. Every LLM call goes through a single module that picks Claude or Grok, and all state is JSON files seeded from <code>fixtures/</code>. Every endpoint still answers with no API key, so the demo never blocks on credentials.</p>
+</header>
+<nav class="scroll" aria-label="Sections"><a href="#architecture">Architecture</a><a href="#loop">Core loop</a><a href="#api">API</a><a href="#contract">Data contract</a><a href="#llm">LLM routing</a><a href="#owners">Ownership</a></nav>
+
+<section id="architecture">
+<h2>One process, three layers, two outside services</h2>
+<figure>
+<svg class="arch" viewBox="0 0 1000 540" role="img" aria-label="The React frontend calls the FastAPI backend over /api. Two routers, knowledge and learning, use the shared layer. The shared store reads and writes data JSON files, seeded from fixtures. The shared llm module calls Claude by default and Grok when asked or when only a Grok key is set.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5d63"/></marker></defs>
+<rect class="box" x="20" y="60" width="160" height="460"/>
+<text class="t" x="34" y="88">Browser</text><text class="m" x="34" y="106">Vite + React, :5173</text>
+<rect class="in" x="32" y="124" width="136" height="54"/><text x="44" y="146">Map</text><text class="m" x="44" y="164">role B</text>
+<rect class="in" x="32" y="190" width="136" height="54"/><text x="44" y="212">Skill Tree</text><text class="m" x="44" y="230">role A</text>
+<rect class="in" x="32" y="256" width="136" height="54"/><text x="44" y="278">Daily Quiz</text><text class="m" x="44" y="296">role B</text>
+<rect class="in" x="32" y="322" width="136" height="54"/><text x="44" y="344">Interview</text><text class="m" x="44" y="362">role B</text>
+<rect class="in" x="32" y="388" width="136" height="54"/><text x="44" y="410">Tutor</text><text class="m" x="44" y="428">role B</text>
+<text class="m" x="34" y="476">shared/api.ts</text><text class="m" x="34" y="494">shared/types.ts</text>
+
+<rect class="box" x="240" y="60" width="460" height="460"/>
+<text class="t" x="256" y="88">FastAPI backend</text><text class="m" x="256" y="106">uvicorn, :8000, routes under /api</text>
+<rect class="in" x="260" y="124" width="170" height="150"/>
+<text class="t" x="274" y="148">knowledge/</text><text class="m" x="274" y="166">role A</text>
+<text x="274" y="194">routes.py</text><text x="274" y="214">graph.py: gaps</text><text x="274" y="234">ingest.py: PDF/URL</text><text x="274" y="254">→ Course</text>
+<rect class="in" x="260" y="322" width="170" height="150"/>
+<text class="t" x="274" y="346">learning/</text><text class="m" x="274" y="364">role B</text>
+<text x="274" y="392">tutor.py</text><text x="274" y="412">interview.py: judge</text><text x="274" y="432">srs.py: SM-2</text><text x="274" y="452">routes.py</text>
+<line class="ln" x1="345" y1="322" x2="345" y2="278" marker-end="url(#ar)"/><text class="m" x="352" y="304">assignment, graph</text>
+
+<rect class="in" x="470" y="124" width="210" height="380" style="stroke-dasharray:4 3"/>
+<text class="t" x="484" y="148">shared/</text><text class="m" x="560" y="148">the contract</text>
+<rect class="in" x="482" y="162" width="186" height="52"/><text x="494" y="184">schemas.py</text><text class="m" x="494" y="202">Pydantic, mirrored in TS</text>
+<rect class="in" x="482" y="224" width="186" height="52"/><text x="494" y="246">mastery.py</text><text class="m" x="494" y="264">events → EMA score</text>
+<rect class="in" x="482" y="286" width="186" height="90"/><text x="494" y="308">store.py</text><text class="m" x="494" y="326">JSON load / save</text><text class="m" x="494" y="344">data/ first, then</text><text class="m" x="494" y="362">fixtures/</text>
+<rect class="hot" x="482" y="388" width="186" height="104"/><text x="494" y="410" style="font-weight:600">llm.py</text><text class="m" x="494" y="428">complete(), structured()</text><text class="m" x="494" y="446">available()</text><text class="m" x="494" y="464">provider = anthropic</text><text class="m" x="494" y="482">or grok</text>
+<line class="ln" x1="430" y1="200" x2="478" y2="200" marker-end="url(#ar)"/><text class="m" x="438" y="192">use</text><line class="ln" x1="430" y1="420" x2="478" y2="420" marker-end="url(#ar)"/><text class="m" x="438" y="412">use</text>
+
+<line class="ln" x1="180" y1="300" x2="236" y2="300" marker-end="url(#ar)"/><text class="m" x="186" y="292">/api/*</text>
+
+<rect class="box" x="780" y="270" width="200" height="44"/><text x="794" y="290">data/*.json</text><text class="m" x="794" y="306">runtime state, gitignored</text>
+<rect class="box" x="780" y="326" width="200" height="44"/><text x="794" y="346">fixtures/*.json</text><text class="m" x="794" y="362">43 concepts, 2 courses</text>
+<line class="ln" x1="668" y1="300" x2="776" y2="292" marker-end="url(#ar)" marker-start="url(#ar)"/><text class="m" x="694" y="286">read, write</text>
+<line class="ln" x1="776" y1="348" x2="668" y2="348" marker-end="url(#ar)"/><text class="m" x="694" y="342">seed</text>
+<rect class="box" x="780" y="392" width="200" height="48"/><text x="794" y="413">Anthropic API</text><text class="m" x="794" y="430">claude-opus-5-5</text>
+<rect class="hot" x="780" y="452" width="200" height="48"/><text x="794" y="473">xAI Grok API</text><text class="m" x="794" y="490">grok-4.3, Responses</text>
+<line class="ln" x1="668" y1="416" x2="776" y2="416" marker-end="url(#ar)"/><text class="m" x="690" y="410">default</text>
+<line class="lt" x1="668" y1="476" x2="776" y2="476" marker-end="url(#at)"/><text x="674" y="470" style="fill:var(--teal);font-weight:600">provider=grok</text>
+</svg>
+<figcaption>The frontend talks only to <code>/api</code> (Vite proxies it to :8000). Routers never reach storage or an LLM directly: they go through <code>shared/</code>, so swapping storage or model touches one file. Learning reads knowledge (assignments, graph); knowledge reads learning only through mastery events.</figcaption>
+</figure>
+</section>
+
+<section id="loop">
+<h2>The core loop runs on mastery events</h2>
+<p>This is the path the demo must always show. Each step is one endpoint; the only thing passed between the two roles is the <code>MasteryEvent</code> log in <code>data/mastery.json</code>.</p>
+<ol class="loop">
+<li><b>1. Interview</b>Student explains a concept. <code>POST /interview/judge</code> returns a rubric score and <code>missing_concepts</code>, and records a mastery event.</li>
+<li><b>2. Skill tree</b><code>graph.view()</code> folds events into scores (EMA, newest 60%). An unmastered prerequisite of a course concept that no course covers becomes a <b style="display:inline">gap</b>.</li>
+<li><b>3. Map</b>Gaps show up as side quests next to the course quests, with "needed for" from the graph.</li>
+<li><b>4. Daily quiz</b>SM-2 picks due cards. Each review writes a quiz mastery event (quality ÷ 5) and sets the next due date.</li>
+</ol>
+<div class="back">↺ Back to step 2: new events change which nodes are gaps, mastered or learning.</div>
+<p style="color:var(--mut);font-size:15px">Thresholds: mastered at a score of 0.7 or higher (<code>graph.MASTERED</code>). Not wired yet: <code>missing_concepts</code> doesn't create events by itself; that's phase 2 in <code>docs/PLAN.md</code>.</p>
+</section>
+
+<section id="api">
+<h2>Thirteen endpoints, all with a no-key fallback</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Method</th><th>Path</th><th>Owner</th><th>Returns</th><th>Calls LLM</th></tr></thead>
+<tbody id="api-rows"></tbody>
+</table>
+</div>
+<p style="color:var(--mut);font-size:15px">Without credentials, the interview and tutor endpoints return mock text. Ingest returns 503, and the fixtures stand in for it.</p>
+</section>
+
+<section id="contract">
+<h2>The contract is one Python file</h2>
+<p><code>backend/app/shared/schemas.py</code> is the source of truth, mirrored in <code>frontend/src/shared/types.ts</code> in the same commit. Changes are additive only, committed alone as <code>contract:</code>.</p>
+<div class="two">
+<div class="card"><h3>Knowledge (A produces, B reads)</h3><ul>
+<li><code>Concept</code> id, name, domain</li>
+<li><code>Edge</code> prereq → concept</li>
+<li><code>Course</code> concept_ids, assignments[]</li>
+<li><code>Assignment</code> course_id, concept_ids, due</li>
+<li><code>ConceptStatus</code> state: mastered | learning | in_course | gap | unknown, mastery, needed_for</li>
+<li><code>GraphView</code> graph + statuses</li>
+</ul></div>
+<div class="card"><h3>Learning (B produces, A reads)</h3><ul>
+<li><code>MasteryEvent</code> concept_id, score 0..1, source: quiz | interview | tutor | manual</li>
+<li><code>InterviewResult</code> score, rubric (4 × 0–5), feedback, missing_concepts</li>
+<li><code>Card</code> front, back, ease, interval_days, reps, due</li>
+<li><code>TutorRequest</code> mode: teach | hint | solution</li>
+</ul></div>
+</div>
+</section>
+
+<section id="llm">
+<h2>Claude by default, Grok for bulk work</h2>
+<p>Both providers sit behind <code>llm.complete()</code> and <code>llm.structured()</code>. A call picks a provider with <code>provider=</code> or the <code>EINSTEIN_PROVIDER</code> default. If that provider has no key, it falls back to the other one, so a single key is enough for a live demo.</p>
+<div class="fig">
+<div><strong>$50</strong><span>Grok credit for the project</span></div>
+<div><strong>$1.25 / $2.50</strong><span>grok-4.3 per million input / output tokens</span></div>
+<div><strong>≈ $0.03</strong><span>one ingest: a 20k-token syllabus in, 2k tokens out</span></div>
+</div>
+<div class="two">
+<div class="card"><h3>Use Grok for</h3><ul><li>Course ingest: PDF or URL → <code>Course</code></li><li>Generating cards per concept (<code>POST /cards</code>, phase 2)</li><li>Fallback when no Anthropic key is set</li></ul></div>
+<div class="card"><h3>Keep on Claude</h3><ul><li>Interview judge: rubric consistency matters most</li><li>Tutor in teach mode</li></ul></div>
+</div>
+<pre><code># .env (gitignored)
+ANTHROPIC_API_KEY=...
+XAI_API_KEY=...
+# EINSTEIN_PROVIDER=anthropic   # or grok
+# GROK_MODEL=grok-4.3
+
+# in code
+llm.structured(system, prompt, Course, provider="grok")</code></pre>
+<p style="color:var(--mut);font-size:15px">Grok goes through <code>POST https://api.grok.com/v1/responses</code> with a JSON-schema text format. Status codes 401, 402, 403 and 429 raise <code>LLMUnavailable</code>, so endpoints fall back to mocks instead of erroring. Prices are from xAI's model page as of 18 Dec 2026.</p>
+</section>
+
+<section id="owners">
+<h2>Two roles, one trunk</h2>
+<div class="two">
+<div class="card"><h3>A: Knowledge</h3><p style="margin:0">What to learn. <code>backend/app/knowledge/</code>, <code>frontend/src/knowledge/</code>. Ingest, ontology (aiming for 100–150 nodes), gap detection, graph view.</p></div>
+<div class="card"><h3>B: Learning</h3><p style="margin:0">How to learn it. <code>backend/app/learning/</code>, <code>frontend/src/learning/</code>. Tutor, interview + judge, SM-2 quizzes, game map, sprites.</p></div>
+</div>
+<p>Joint files (<code>shared/</code>, <code>App.tsx</code>, <code>main.py</code>, <code>fixtures/</code>, <code>scripts/</code>, <code>docs/</code>) take additive changes only. <code>scripts/sync.sh</code> commits, rebases on <code>main</code>, runs the checks (under 60 s) and pushes. It refuses files outside your role's paths.</p>
+</section>
+</main>
+<script>
+{
+const rows=[
+["GET","/api/health","joint","ok, llm, model","no"],
+["GET","/api/courses","A","Course[]","no"],
+["GET","/api/assignments/{id}","A","Assignment","no"],
+["GET","/api/graph","A","Graph","no"],
+["GET","/api/graph/view","A","GraphView","no"],
+["POST","/api/ingest","A","Course","yes"],
+["POST","/api/tutor","B","TutorReply","yes"],
+["GET","/api/interview/{concept_id}","B","InterviewQuestion","yes"],
+["POST","/api/interview/judge","B","InterviewResult","yes"],
+["GET","/api/quiz/today","B","Card[]","no"],
+["POST","/api/quiz/{card_id}/review","B","Card","no"],
+["POST","/api/cards","B","Card","no"],
+["POST","/api/mastery","B","MasteryEvent","no"]];
+document.getElementById("api-rows").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="k"><code>${r[1]}</code></td><td>${r[2]}</td><td><code>${r[3]}</code></td><td${r[4]=="yes"?' class="yes"':''}>${r[4]}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
