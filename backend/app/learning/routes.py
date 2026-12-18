@@ -4,7 +4,7 @@ import uuid
 from fastapi import APIRouter, HTTPException
 
 from app.knowledge.routes import get_assignment
-from app.learning import interview, srs, tutor
+from app.learning import interview, rpg, srs, tutor
 from app.shared import mastery, store
 from app.shared.schemas import (Card, InterviewAnswer, InterviewQuestion, InterviewResult,
                                 MasteryEvent, Review, TutorReply, TutorRequest)
@@ -65,3 +65,24 @@ def add_card(card: Card):
 def add_mastery(event: MasteryEvent):
     mastery.record(event)
     return event
+
+
+# ---------- RPG ----------
+
+@router.get("/rpg/classes")
+def rpg_classes():
+    return {"classes": rpg.CLASSES, "quiz": rpg.PERSONALITY_QUIZ, "stat_names": rpg.STAT_NAMES}
+
+
+@router.get("/rpg/profile", response_model=rpg.Profile)
+def rpg_profile():
+    return rpg.profile()
+
+
+@router.post("/rpg/character", response_model=rpg.Profile)
+def rpg_create_character(new: rpg.NewCharacter):
+    try:
+        rpg.create_character(new)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return rpg.profile()
