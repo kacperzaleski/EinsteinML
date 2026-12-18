@@ -1,0 +1,37 @@
+/* Owner: A. Skill Tree explorer. */
+.explorer { --c: var(--muted); }
+.s-mastered, .c-mastered { --c: var(--good); color: var(--good); }
+.s-learning, .c-learning { --c: var(--learn); color: var(--learn); }
+.s-in_course, .c-in_course { --c: var(--accent); color: var(--accent); }
+.s-gap, .c-gap { --c: var(--gap); color: var(--gap); }
+.s-unknown, .c-unknown, .c-muted { --c: var(--muted); color: var(--muted); }
+
+.summary { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.summary b { font-size: 18px; margin-right: 6px; }
+.summary .next { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex-basis: 100%; }
+.chip { background: var(--bg); color: var(--ink); box-shadow: none; border: 2px solid var(--learn); padding: 6px 8px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.toolbar .grp { display: inline-flex; gap: 4px; align-items: center; margin-left: 8px; }
+.toolbar button:disabled { opacity: .4; cursor: default; }
+
+.lanes { display: flex; gap: 22px; overflow-x: auto; padding: 4px 4px 16px; align-items: flex-start; }
+.col { flex: 0 0 200px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+.col + .col::before { content: "→"; position: absolute; left: -18px; top: 2px; color: var(--muted); }
+.ch { color: var(--muted); font-size: 10px; line-height: 1.6; }
+.col.empty { color: var(--muted); border: 2px dashed var(--muted); padding: 12px; line-height: 1.6; }
+
+.node { text-align: left; background: var(--panel); color: var(--ink); border-left: 6px solid var(--c);
+  box-shadow: 0 4px 0 #11112a; display: flex; flex-direction: column; gap: 4px; }
+.node .nm { line-height: 1.5; }
+.node .lb, .focus .lb { color: var(--c); font-size: 9px; }
+.node:hover { outline: 2px solid var(--c); }
+
+.col.focus { flex-basis: 260px; background: var(--panel); border: 4px solid var(--c); padding: 14px; color: var(--ink); }
+.focus h3 { margin: 4px 0; line-height: 1.5; color: var(--c); }
+.focus p { margin: 6px 0; line-height: 1.6; }
+.focus .bar { height: 10px; background: var(--bg); border: 2px solid #11112a; }
+.focus .bar div { height: 100%; background: var(--c); }
+
+.more { flex: none; align-self: center; background: var(--panel); color: var(--ink); box-shadow: 0 4px 0 #11112a; }
+.legend { line-height: 2; }
