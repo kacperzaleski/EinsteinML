@@ -156,7 +156,7 @@ export default function GraphView({ navigate, params }: ScreenProps) {
       </div>
 
       <QuestPanel from={focus} fromName={nm(focus)} nameOf={nm} onChange={load} onFocus={go}
-        onInterview={(id) => navigate("interview", { conceptId: id })} />
+        onInterview={(id, question) => navigate("interview", { conceptId: id, question })} />
 
       <p className="muted legend">
         {(Object.keys(LABEL) as ConceptState[]).map((k) => <span key={k} className={`c-${k}`}>■ {LABEL[k]} </span>)}

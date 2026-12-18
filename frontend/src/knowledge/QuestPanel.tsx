@@ -8,7 +8,7 @@ const STAGES = ["Planning your pathâ€¦", "Searching papers, videos and articlesâ
 
 export default function QuestPanel({ from, fromName, nameOf, onChange, onFocus, onInterview }: {
   from: string; fromName: string; nameOf: (id: string) => string;
-  onChange: () => void; onFocus: (id: string) => void; onInterview: (id: string) => void;
+  onChange: () => void; onFocus: (id: string) => void; onInterview: (id: string, question?: string) => void;
 }) {
   const [quests, setQuests] = useState<Quest[]>([]);
   const [goal, setGoal] = useState("");
@@ -80,7 +80,7 @@ export default function QuestPanel({ from, fromName, nameOf, onChange, onFocus, 
                     </div>
                   ))}
                   {s.checkpoint && <p className="muted">Checkpoint: {s.checkpoint}</p>}
-                  <button className="ghost" onClick={() => onInterview(s.concept_id)}>Take the checkpoint</button>
+                  <button className="ghost" onClick={() => onInterview(s.concept_id, s.checkpoint || undefined)}>Take the checkpoint</button>
                 </li>
               ))}
             </ol>
