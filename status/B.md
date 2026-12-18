@@ -4,6 +4,7 @@
 next up: B3 judge calibration
 
 ## Done
+- Quiz: typed answers + "I don't know"; POST /quiz/{id}/grade suggests a rating (LLM, else keyword guess), student confirms Again/Hard/Good/Easy
 - Classes v2: 2 specializations per class (Academy, switch any time), 4 talents at Lv 1/2/4/6 (XP boosts, fog reveal, rarity up), 16x16 class heroes; mentor renamed Einstein (no fake real-person quotes)
 - Grandmaster Gradien: mentor character (persona for tutor/interviewer/judge in learning/persona.py; rule-based guide POST /api/mentor; RPG dialog box on every B screen; reacts to interviews and quizzes; bachelor/master picker in hero creation). World map has a 'side-quest' region (The Wandering Isles).
 - Planner tab (B11): daily minute budget + max new concepts/day, buffer days before each deadline, EDF urgency order, learn prereq gaps before assignment work, rescue hint; map ★ quests come from today's plan. /api/plan*

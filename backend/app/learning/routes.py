@@ -6,8 +6,8 @@ from pydantic import BaseModel as _BaseModel
 from fastapi import APIRouter, HTTPException
 
 from app.knowledge.routes import get_assignment
-from app.learning import interview, rpg, srs, tutor
-from app.shared import mastery, store
+from app.learning import interview, quiz_grade, rpg, srs, tutor
+from app.shared import llm, mastery, store
 from app.shared.schemas import (Card, InterviewAnswer, InterviewQuestion, InterviewResult,
                                 MasteryEvent, Review, TutorReply, TutorRequest)
 
@@ -54,6 +54,18 @@ def quiz_review(card_id: str, review: Review):
             mastery.record(MasteryEvent(concept_id=c.concept_id, score=review.quality / 5, source="quiz"))
             return cards[i]
     raise HTTPException(404, "card not found")
+
+
+@router.post("/quiz/{card_id}/grade", response_model=quiz_grade.QuizGrade)
+def quiz_grade_answer(card_id: str, body: quiz_grade.QuizAnswer):
+    """Suggest a rating for a typed answer; the student confirms it via /review."""
+    card = next((c for c in _cards() if c.id == card_id), None)
+    if not card:
+        raise HTTPException(404, "card not found")
+    try:
+        return quiz_grade.grade(card, body.answer)
+    except llm.LLMUnavailable:
+        return quiz_grade.keyword_grade(card, body.answer)
 
 
 @router.post("/cards", response_model=Card)
