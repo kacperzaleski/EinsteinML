@@ -86,3 +86,11 @@ def rpg_create_character(new: rpg.NewCharacter):
     except ValueError as e:
         raise HTTPException(400, str(e))
     return rpg.profile()
+
+
+@router.get("/rpg/items", response_model=list[rpg.Item])
+def rpg_loot_table():
+    """The item each concept drops when mastered (for map previews)."""
+    from app.knowledge.graph import get_graph
+    g = get_graph()
+    return [rpg.item_for(c.id, g) for c in g.concepts]

@@ -1,9 +1,11 @@
 # Status: B (Learning)
 
 ## Doing
-RPG layer: classes, items, XP, zoomable world map
+B11 daily study planner: per-day workload cap, buffer days before deadlines, urgency ordering
 
 ## Done
+- RPG: 6 hero classes (one per track) + personality quiz, item per mastered concept (rarity by prereq depth), XP/levels (1.5x on class focus), stats, quest log; /api/rpg/*
+- World map (Map tab): one themed region per domain, landmark per concept, roads = prereq edges, fog on undiscovered regions, semantic zoom, click -> interview/tutor via navigate params
 - B2 judge missing_concepts -> MasteryEvent(score=0) -> gap on the graph
 - contract: navigate(screen, params?) (0086b39); ontology +25 concepts in new domains agents/vision/life-science/physical-ai (07f1f89)
 - B1 interview concept picker: grouped dropdown (gaps first) from /graph/view, one question per pick, "New question" button
@@ -14,7 +16,7 @@ RPG layer: classes, items, XP, zoomable world map
 4. B4 POST /api/cards/generate (concept or assignment -> 3-5 cards, provider="grok"); auto-run for missing concepts
 5. B5 quiz mastery weighting: one "Good" must not mark a concept mastered
 6. B6 tutor: solution mode unlocked only after attempts; streaming replies
-7. B7-B9 pixel map + quests, XP/streaks, voice input for interviews
+7. B11 planner (doing), then B9 streaks, B10 voice input for interviews
 
 ## Blocked
 

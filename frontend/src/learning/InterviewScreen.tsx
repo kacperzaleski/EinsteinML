@@ -13,7 +13,7 @@ const GROUPS: { state: ConceptState; label: string }[] = [
   { state: "unknown", label: "Other ML concepts" },
 ];
 
-export default function InterviewScreen(_: ScreenProps) {
+export default function InterviewScreen({ params }: ScreenProps) {
   const [view, setView] = useState<GraphView | null>(null);
   const [conceptId, setConceptId] = useState("");
   const [q, setQ] = useState<InterviewQuestion | null>(null);
@@ -25,7 +25,8 @@ export default function InterviewScreen(_: ScreenProps) {
   useEffect(() => {
     api.graphView().then((v) => {
       setView(v);
-      const first = GROUPS.map((g) => v.statuses.find((s) => s.state === g.state)).find(Boolean);
+      const wanted = v.statuses.find((s) => s.concept_id === params.conceptId);
+      const first = wanted ?? GROUPS.map((g) => v.statuses.find((s) => s.state === g.state)).find(Boolean);
       if (first) setConceptId(first.concept_id);
     });
   }, []);

@@ -177,8 +177,12 @@ def depths(g: Graph) -> dict[str, int]:
     return {c.id: d(c.id) for c in g.concepts}
 
 
-def rarity(depth: int) -> Rarity:
-    return "common" if depth <= 1 else "uncommon" if depth <= 3 else "rare" if depth <= 5 else "epic" if depth <= 7 else "legendary"
+RARITIES: list[Rarity] = ["common", "uncommon", "rare", "epic", "legendary"]
+
+
+def rarity(depth: int, max_depth: int) -> Rarity:
+    """Deeper in the prerequisite chain = rarer, in five equal bands of the deepest chain."""
+    return RARITIES[min(4, depth * 5 // (max_depth + 1))]
 
 
 def item_for(concept_id: str, g: Graph) -> Item:
@@ -189,8 +193,9 @@ def item_for(concept_id: str, g: Graph) -> Item:
     else:
         prefix, kind = DOMAIN_TEMPLATE.get(c.domain, ("Relic of", "trinket"))
         name, flavor = f"{prefix} {c.name}", f"Earned by mastering {c.name}."
+    d = depths(g)
     return Item(id=f"item-{concept_id}", concept_id=concept_id, name=name, kind=kind,
-                rarity=rarity(depths(g).get(concept_id, 0)), flavor=flavor, stat=stat)
+                rarity=rarity(d.get(concept_id, 0), max(d.values(), default=0)), flavor=flavor, stat=stat)
 
 
 # ---------- character & profile ----------

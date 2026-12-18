@@ -1,0 +1,38 @@
+/* Owner: B. Map screen, hero creation, bag. */
+.game .hud { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 0; }
+.xpbar { width: 180px; height: 8px; background: #11112a; margin-top: 6px; }
+.xpbar > div { height: 100%; background: var(--accent); }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 10px; color: var(--muted); }
+.stats .main { color: var(--accent); }
+.game-body { display: grid; grid-template-columns: 1fr 280px; gap: 12px; }
+@media (max-width: 900px) { .game-body { grid-template-columns: 1fr; } }
+.side { margin: 0; max-height: 72vh; overflow: auto; }
+.side button { text-align: left; width: 100%; }
+.small { font-size: 10px; line-height: 1.5; }
+.loot, .item { border: 2px solid; padding: 8px; margin: 8px 0; background: #1b1b2f; }
+
+.world { position: relative; }
+.world-svg { width: 100%; height: 72vh; display: block; border: 4px solid #11112a; cursor: grab; touch-action: none; user-select: none; }
+.world-svg:active { cursor: grabbing; }
+.world-controls { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.world-hint { position: absolute; bottom: 10px; left: 12px; font-size: 10px; text-shadow: 0 1px 0 #000; }
+.world .landmark { cursor: pointer; }
+.world .label, .world .region-label, .world .region-sub {
+  fill: var(--ink); paint-order: stroke; stroke: #11112a; stroke-width: 2px; font-family: inherit;
+}
+.world .region-label { stroke-width: 3px; }
+.world .region-sub { fill: var(--accent); }
+.world .pulse { animation: pulse 1.2s ease-in-out infinite; }
+.world .bob { animation: bob 1s steps(2) infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+@keyframes bob { 50% { transform: translateY(-1.5px); } }
+
+.hero-create .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 12px 0; }
+.class-card { display: flex; flex-direction: column; gap: 6px; text-align: left; align-items: flex-start; padding: 12px; }
+.class-card.chosen { outline: 3px solid var(--accent); }
+.class-card.chosen .muted { color: #3a3a5a; }
+.answer { text-align: left; width: 100%; }
+
+.modal { position: fixed; inset: 0; background: #000a; display: grid; place-items: center; z-index: 10; }
+.bag { width: min(900px, 92vw); max-height: 85vh; overflow: auto; }
+.bag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }

@@ -4,14 +4,14 @@ import { api } from "../shared/api";
 import type { Assignment, ChatMessage, TutorRequest } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
 
-export default function TutorScreen(_: ScreenProps) {
+export default function TutorScreen({ params }: ScreenProps) {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [aid, setAid] = useState("");
   const [history, setHistory] = useState<ChatMessage[]>([]);
   const [msg, setMsg] = useState("");
   const [mode, setMode] = useState<TutorRequest["mode"]>("teach");
   useEffect(() => {
-    api.courses().then((cs) => { const all = cs.flatMap((c) => c.assignments); setAssignments(all); setAid(all[0]?.id ?? ""); });
+    api.courses().then((cs) => { const all = cs.flatMap((c) => c.assignments); setAssignments(all); setAid(all.find((a) => a.id === params.assignmentId)?.id ?? all[0]?.id ?? ""); });
   }, []);
   const send = async () => {
     const r = await api.tutor({ assignment_id: aid, message: msg, history, mode });
