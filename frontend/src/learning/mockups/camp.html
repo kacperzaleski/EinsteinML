@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mockup A · The Camp</title>
+<link rel="stylesheet" href="./kit.css" />
+<style>
+  body { overflow-x: hidden; }
+  .scene { position: relative; height: calc(100vh - 34px); min-height: 640px; overflow: hidden;
+    background: linear-gradient(#0d0b22 0%, #1d1840 38%, #3b2a5e 52%, #6b3f6b 58%, #1a2a1f 58.2%, #13221a 100%); }
+  .star { position: absolute; width: 3px; height: 3px; background: #fff3c4; }
+  .moon { position: absolute; left: 5%; top: 17%; width: 48px; height: 48px; background: #fff3c4; box-shadow: 0 0 0 6px #fff3c422, 0 0 40px #fff3c455; }
+  .moon::after { content: ""; position: absolute; left: 14px; top: 10px; width: 10px; height: 10px; background: #e8dca8; box-shadow: 14px 16px 0 -2px #e8dca8; }
+  .ridge { position: absolute; left: 0; right: 0; top: 44%; height: 15%; background: #241c3e;
+    clip-path: polygon(0 60%, 6% 40%, 12% 55%, 20% 20%, 27% 50%, 34% 35%, 41% 60%, 50% 25%, 58% 55%, 66% 30%, 74% 52%, 82% 18%, 90% 48%, 100% 30%, 100% 100%, 0 100%); }
+  .ridge.near { top: 50%; height: 9%; background: #1a2a1f; clip-path: polygon(0 40%, 10% 70%, 22% 30%, 35% 65%, 48% 45%, 60% 70%, 72% 35%, 85% 60%, 100% 40%, 100% 100%, 0 100%); }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; top: 58%;
+    background-image: linear-gradient(45deg, #183020 25%, transparent 25%, transparent 75%, #183020 75%),
+      linear-gradient(45deg, #183020 25%, transparent 25%, transparent 75%, #183020 75%);
+    background-size: 16px 16px; background-position: 0 0, 8px 8px; background-color: #1d3826; }
+  .glow { position: absolute; left: 50%; top: 74%; width: 640px; height: 340px; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, #f2c14e40, #f7815418 55%, transparent 100%); pointer-events: none; animation: flicker 0.4s steps(2) infinite; }
+  @keyframes flicker { 50% { opacity: .82; } }
+
+  .spot { position: absolute; cursor: pointer; transition: transform .1s steps(2); }
+  .spot:hover { transform: translateY(-4px); filter: drop-shadow(0 0 6px #f2c14eaa); }
+  .spot .tag { position: absolute; left: 50%; transform: translateX(-50%); bottom: 100%; margin-bottom: 6px; white-space: nowrap;
+    background: var(--deep); border: 2px solid var(--accent); padding: 4px 6px; font-size: 9px; opacity: 0; transition: opacity .1s; pointer-events: none; }
+  .spot:hover .tag, .spot.always .tag { opacity: 1; }
+  .spot .tag .n { color: var(--accent); }
+
+  /* quest board */
+  .board { left: 2%; top: 53%; width: 300px; }
+  .board .plank { background: #8a5a2b; border: 4px solid #4a2e1a; box-shadow: inset 0 0 0 3px #a8743a, 0 6px 0 #0b0b1c; padding: 10px 10px 4px; }
+  .board .head { text-align: center; color: #fff3c4; margin-bottom: 8px; font-size: 10px; text-shadow: 2px 2px 0 #4a2e1a; }
+  .note { background: #fff3c4; color: #1b1b2f; padding: 6px 8px; margin-bottom: 6px; font-size: 9px; line-height: 1.5; position: relative;
+    box-shadow: 2px 2px 0 #4a2e1a; display: flex; gap: 6px; align-items: baseline; }
+  .note:nth-child(odd) { transform: rotate(-1deg); } .note:nth-child(even) { transform: rotate(1deg); }
+  .note::before { content: ""; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; background: #e84a5f; }
+  .note.done { opacity: .55; text-decoration: line-through; }
+  .note.now { background: #f2c14e; outline: 3px solid #fff; }
+  .note .min { margin-left: auto; color: #6b4226; white-space: nowrap; }
+  .posts { display: flex; justify-content: space-between; padding: 0 30px; }
+  .posts i { width: 12px; height: 44px; background: #4a2e1a; display: block; }
+
+  /* signpost */
+  .sign { left: 26%; top: 69%; width: 190px; }
+  .sign .pole { position: absolute; left: 86px; top: 0; width: 14px; height: 210px; background: #4a2e1a; }
+  .sign .arm { position: relative; margin-bottom: 6px; padding: 5px 8px; font-size: 8px; color: #fff3c4; background: #8a5a2b; border: 3px solid #4a2e1a; width: 172px; }
+  .sign .arm:nth-child(odd) { margin-left: 18px; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); }
+  .sign .arm:nth-child(even) { margin-left: 0; clip-path: polygon(8% 0, 100% 0, 100% 100%, 8% 100%, 0 50%); padding-left: 18px; }
+  .sign .arm b { color: var(--accent); float: right; margin-right: 8px; }
+  .sign .arm.fog { color: #b9b3a3; background: #5a4a3a; }
+
+  .fire { left: calc(50% - 6px); top: 70%; }
+  .hero { left: calc(50% - 128px); top: 63%; }
+  .gm { left: calc(50% + 90px); top: 64%; }
+  .log { position: absolute; height: 18px; background: #6b4226; border: 3px solid #4a2e1a; }
+  .tent { left: 70%; top: 46%; }
+  .chest { left: 65%; top: 82%; }
+  .well { left: 78%; top: 71%; }
+  .portal { left: 87%; top: 50%; }
+  .bossrow { position: absolute; left: 20%; right: 44%; top: 30%; height: 160px; display: flex; align-items: flex-end; justify-content: space-around; }
+  .boss { position: relative; cursor: pointer; text-align: center; }
+  .boss .lbl { font-size: 8px; color: #e8dca8; margin-top: 4px; white-space: nowrap; }
+  .boss .lbl b { color: var(--gap); }
+  .boss:hover svg { filter: drop-shadow(0 0 8px #e84a5f); }
+
+  .hud { position: absolute; left: 16px; top: 12px; right: 16px; display: flex; gap: 14px; align-items: center; z-index: 5; }
+  .hud .who { display: flex; gap: 10px; align-items: center; }
+  .hud .streak { margin-left: auto; color: var(--warn); }
+  .say { position: absolute; left: calc(50% + 150px); top: 31%; width: 320px; font-size: 10px; z-index: 6; }
+  .say::after { content: ""; position: absolute; left: 24px; bottom: -20px; border: 8px solid transparent; border-top-color: #1b1b2f; }
+  .cta { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 6; }
+  .cta .px-btn { font-size: 13px; padding: 14px 20px; }
+
+  .drawer { position: absolute; right: 0; top: 0; bottom: 0; width: 380px; background: var(--panel); border-left: 4px solid var(--deep);
+    box-shadow: -8px 0 0 #0b0b1c66; padding: 18px; transform: translateX(110%); transition: transform .15s steps(3); z-index: 20; overflow: auto; }
+  .drawer.open { transform: none; }
+  .drawer h2 { font-size: 13px; margin: 0 0 12px; color: var(--accent); }
+  .drawer .x { position: absolute; right: 12px; top: 12px; }
+  .row { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 2px solid #34346a; font-size: 10px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="moon"></div>
+  <div class="ridge"></div>
+  <div class="bossrow" id="bosses"></div>
+  <div class="ridge near"></div>
+  <div class="ground"></div>
+  <div class="glow"></div>
+
+  <div class="hud px-panel" style="padding:8px 12px">
+    <div class="who" id="who"></div>
+    <div style="width:220px"><div class="small muted" id="xpl"></div><div class="bar"><i id="xpb"></i></div></div>
+    <span class="streak">🔥 <span id="streak"></span>-day streak</span>
+    <span class="muted small" id="day"></span>
+  </div>
+
+  <div class="spot board" data-k="plan"><span class="tag">Quest board · <span class="n">today's plan</span></span>
+    <div class="plank"><div class="head">TODAY'S QUESTS</div><div id="notes"></div></div>
+    <div class="posts"><i></i><i></i></div>
+  </div>
+  <div class="spot sign" data-k="regions"><span class="tag">Signpost · <span class="n">the 11 regions</span></span>
+    <div class="pole"></div><div id="arms" style="position:relative"></div>
+  </div>
+
+  <div class="log" style="left:calc(50% - 150px);top:76%;width:110px"></div>
+  <div class="log" style="left:calc(50% + 86px);top:76.5%;width:110px"></div>
+  <div class="spot hero bob" data-k="hero" id="hero"><span class="tag">Your hero · <span class="n">character sheet</span></span></div>
+  <div class="spot fire" id="fire" data-k="einstein"></div>
+  <div class="spot gm" data-k="einstein" id="gm"><span class="tag">Einstein · <span class="n">ask for advice</span></span></div>
+
+  <div class="spot tent" data-k="rest" id="tent"><span class="tag">Tent · <span class="n">planner & rest days</span></span></div>
+  <div class="spot chest" data-k="bag" id="chest"><span class="tag">Chest · <span class="n">8 treasures</span></span></div>
+  <div class="spot well" data-k="quiz" id="well"><span class="tag">Wishing well · <span class="n">daily quiz (5)</span></span></div>
+  <div class="spot portal" data-k="trial" id="portal"><span class="tag">Portal · <span class="n">Trial of Explanation</span></span></div>
+
+  <div class="bubble say"><span class="who">Einstein</span><div id="say"></div></div>
+  <div class="cta"><button class="px-btn">▶ Continue: Regularization (30 min)</button></div>
+
+  <div class="drawer" id="drawer"><button class="px-btn ghost x" id="close">×</button><div id="dbody"></div></div>
+</div>
+
+<script type="module">
+import { chrome, svg, tile, hero, einstein, DEMO, REGIONS, RARITY, KIND, STATUS, pct } from "./kit.js";
+chrome("A · The Camp", "diegetic hub: every object at the campfire is a menu. Hover and click things.");
+const $ = (id) => document.getElementById(id);
+const scene = $("scene");
+
+for (let i = 0; i < 90; i++) {
+  const s = document.createElement("i"); s.className = "star" + (i % 5 ? "" : " pulse");
+  s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 42 + "%";
+  s.style.opacity = 0.3 + Math.random() * 0.7; scene.prepend(s);
+}
+
+const D = DEMO, H = D.hero;
+$("who").innerHTML = `${hero(H.cls, 36)}<div><b>${H.name}</b><div class="small muted">Lv ${H.level} ${H.clsName} · ${H.spec}</div></div>`;
+$("xpl").textContent = `XP ${H.into} / ${H.need} to Lv ${H.level + 1}`;
+$("xpb").style.width = pct(H.into, H.need) + "%";
+$("streak").textContent = D.streak; $("day").textContent = D.today;
+$("say").textContent = D.einstein;
+
+$("notes").innerHTML = D.plan.map((p) => `<div class="note ${p.done ? "done" : ""} ${p.now ? "now" : ""}">
+  <span>${{ review: "♻", learn: "✦", work: "⚒" }[p.kind]}</span><span>${p.title}</span><span class="min">${p.min}m</span></div>`).join("");
+const shown = REGIONS.filter((r) => !r.fog).slice(2, 5).concat(REGIONS.filter((r) => r.fog).slice(0, 1));
+$("arms").innerHTML = shown.map((r) => `<div class="arm ${r.fog ? "fog" : ""}">${r.fog ? "??? " + r.name : r.name}<b>${r.fog ? "" : pct(r.mastered, r.total) + "%"}</b></div>`).join("");
+
+$("hero").insertAdjacentHTML("beforeend", hero(H.cls, 112));
+$("gm").insertAdjacentHTML("beforeend", einstein("wise", 104));
+$("tent").insertAdjacentHTML("beforeend", tile("tent", 150));
+$("chest").insertAdjacentHTML("beforeend", tile("chest", 84));
+
+const FIRE = [
+  ["...y....", "..yYy...", "..yOy.y.", ".yOROy..", ".yORRy..", "..oRRo..", "LLlLLlLL", ".LlLLlL."],
+  ["....y...", "...yYy..", ".y.yOy..", "..yOROy.", "..yRROy.", "..oRRo..", "LlLLlLLL", ".LLlLLl."],
+];
+const FP = { y: "#f2c14e", Y: "#fff3c4", O: "#f78154", R: "#e84a5f", o: "#f78154", L: "#6b4226", l: "#4a2e1a" };
+let f = 0; const drawFire = () => { $("fire").innerHTML = svg(FIRE[f], FP, 80); f ^= 1; }; drawFire(); setInterval(drawFire, 260);
+
+const WELL = ["..rrrrrr..", ".rRRRRRRr.", "rRRRRRRRRr", "..b....b..", "..b.ww.b..", "..b....b..", ".SSSSSSSS.", "SsSSsSSsSS", "SSsWWWsSSs", "SSSSsSSSSS", ".SSSSSSSS."];
+$("well").insertAdjacentHTML("beforeend", svg(WELL, { r: "#b5432f", R: "#d65a3f", b: "#6b4226", S: "#9a9aa8", s: "#77778a", W: "#4ea8de", w: "#c48a3f" }, 92));
+const PORTAL = ["...SSSS...", "..SppppS..", ".SpPPPPpS.", ".SpPwwPpS.", "SpPwPPwPpS", "SpPwPPwPpS", "SpPPwwPPpS", "SpPPPPPPpS", "SppPPPPppS", "SpppPPpppS", "SppppppppS", "SpppppppPS", "SSppppppSS", "SSSSSSSSSS"];
+$("portal").insertAdjacentHTML("beforeend", `<div class="pulse" style="animation-duration:2s">${svg(PORTAL, { S: "#77778a", p: "#6d5a8c", P: "#b46ef0", w: "#f0d8ff" }, 110)}</div>`);
+
+const BOSS = ["....XXXX....", "...XXXXXX...", "..XXrXXrXX..", "..XXXXXXXX..", ".XXXXXXXXXX.", "XX.XXXXXX.XX", "X..XXXXXX..X", "...XXXXXX...", "...XX..XX...", "...XX..XX...", "..XXX..XXX.."];
+$("bosses").innerHTML = D.deadlines.map((d, i) => {
+  const px = Math.max(40, 150 - d.days * 3);
+  return `<div class="boss" data-boss="${i}" title="${d.title}">${svg(BOSS, { X: "#2a2140", r: STATUS[d.status][0] }, px)}
+    <div class="lbl">${d.due} · <b>${d.days}d</b></div></div>`;
+}).join("");
+
+const content = {
+  plan: () => `<h2>Today's quests · ${D.budget} min</h2>` + D.plan.map((p) => `<div class="row">${p.done ? "✔" : p.now ? "▶" : "○"} <span style="flex:1">${p.title}<br><span class="muted">${p.detail}</span></span><span>${p.min}m</span></div>`).join("") +
+    `<p class="small muted">The planner keeps the day at ${D.budget} min, with at most 2 new concepts and reviews capped at 25%.</p>`,
+  regions: () => `<h2>The realm</h2>` + REGIONS.map((r) => `<div class="row"><span style="width:14px;height:14px;background:${r.color};display:inline-block"></span><span style="flex:1">${r.fog ? "??? (fog)" : r.name}${r.home ? ' <span class="chip">home</span>' : ""}</span><span>${r.fog ? "" : r.mastered + "/" + r.total}</span></div>`).join(""),
+  bag: () => `<h2>Treasure chest</h2>` + D.items.map((it) => `<div class="row"><span style="color:${RARITY[it.rarity]}">${KIND[it.kind]}</span><span style="flex:1;color:${RARITY[it.rarity]}">${it.name}<br><span class="muted">${it.flavor}</span></span><span>+${it.stat}</span></div>`).join(""),
+  hero: () => `<h2>${H.name}</h2><div style="text-align:center">${hero(H.cls, 128)}</div><p>Lv ${H.level} ${H.clsName} · ${H.spec}</p>` +
+    Object.entries(D.stats).map(([k, v]) => `<div class="row"><span style="width:40px">${k}</span><div class="bar" style="flex:1"><i style="width:${v * 8}%"></i></div><span>${v}</span></div>`).join("") +
+    `<p class="small">Talents: ${D.talents.map((t) => (t.on ? "◆ " : "◇ ") + t.name).join(" · ")}</p>`,
+  einstein: () => `<h2>Einstein</h2><div style="text-align:center">${einstein("happy", 120)}</div><div class="bubble small">${D.einstein}</div><p class="small muted">Click him any time for the next step, or a proverb.</p>`,
+  rest: () => `<h2>The tent</h2><p class="small">Plan settings: 90 min/day · 2 buffer days · max 2 new concepts/day · Sun off.</p><p class="small muted">Rest is part of training: a skipped day here is planned, not failed.</p><button class="px-btn">Open planner</button>`,
+  quiz: () => `<h2>Wishing well</h2><p class="small">5 cards are due. Multiple choice, about 10 min.</p><button class="px-btn">Draw from the well</button>`,
+  trial: () => `<h2>Trial of Explanation</h2><p class="small">Explain a concept to Einstein. He grades it and turns what you missed into quests.</p><p class="small">Suggested: <b>Bias-Variance Tradeoff</b> (a gap)</p><button class="px-btn">Step through</button>`,
+};
+const open = (k) => { $("dbody").innerHTML = content[k](); $("drawer").classList.add("open"); };
+document.querySelectorAll("[data-k]").forEach((el) => el.addEventListener("click", () => open(el.dataset.k)));
+document.querySelectorAll("[data-boss]").forEach((el) => el.addEventListener("click", () => {
+  const d = D.deadlines[+el.dataset.boss], [c, lbl] = STATUS[d.status];
+  $("dbody").innerHTML = `<h2>${d.boss}</h2><div style="text-align:center">${svg(BOSS, { X: "#2a2140", r: c }, 140)}</div>
+    <p class="small">Guards: <b>${d.title}</b> (${d.course})</p><p class="small">Arrives ${d.due}, in ${d.days} days · <span style="color:${c}">${lbl}</span></p>
+    <div class="small muted">Boss HP (work left)</div><div class="bar"><i style="width:${100 - d.progress * 100}%;background:${c}"></i></div>
+    <p class="small muted">Bosses grow on the horizon as their deadline nears.</p>`;
+  $("drawer").classList.add("open");
+}));
+$("close").onclick = () => $("drawer").classList.remove("open");
+</script>
+</body>
+</html>

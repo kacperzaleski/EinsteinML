@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mockup C · The Road</title>
+<link rel="stylesheet" href="./kit.css" />
+<style>
+  body { overflow: hidden; }
+  .top { display: flex; gap: 14px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 4px solid var(--deep); }
+  .top .legend { margin-left: auto; display: flex; gap: 12px; font-size: 9px; color: var(--muted); align-items: center; }
+  .top .legend i { display: inline-block; width: 12px; height: 12px; vertical-align: middle; margin-right: 4px; }
+  .road { position: relative; height: calc(100vh - 34px - 62px - 210px); min-height: 380px; overflow-x: auto; overflow-y: hidden; cursor: grab; background: #1d3826; }
+  .road:active { cursor: grabbing; }
+  .road svg.world { display: block; }
+  .day text { font-family: inherit; }
+  .stone { cursor: pointer; }
+  .stone:hover rect.s { stroke: #fff; stroke-width: 2; }
+  .sel rect.s { stroke: var(--accent) !important; stroke-width: 3 !important; }
+  .panel-bottom { height: 210px; display: grid; grid-template-columns: 300px 1fr 360px; gap: 14px; padding: 12px 16px; background: var(--panel); border-top: 4px solid var(--deep); }
+  .panel-bottom h3 { margin: 0 0 10px; font-size: 11px; color: var(--accent); }
+  .blk { display: flex; gap: 8px; align-items: center; font-size: 10px; padding: 6px 8px; margin-bottom: 6px; color: #1b1b2f; }
+  .blk .m { margin-left: auto; }
+  .K-review { background: #9be7ff; } .K-learn { background: #f2c14e; } .K-work { background: #f78154; } .K-rest { background: #9a98c3; }
+  .mini { display: flex; gap: 2px; align-items: flex-end; height: 120px; }
+  .mini div { flex: 1; display: flex; flex-direction: column-reverse; }
+  .mini span { display: block; }
+  .mini .dl { outline: 2px solid var(--gap); }
+</style>
+</head>
+<body>
+<div class="top">
+  <span id="who"></span>
+  <span class="small">Drag or scroll →  The road from today to your last deadline. Each stone is a study day.</span>
+  <div class="legend"><span><i class="K-learn"></i>learn</span><span><i class="K-work"></i>assignment</span><span><i class="K-review"></i>review</span><span><i style="background:#f2c14e55;border:2px dashed #f2c14e"></i>buffer</span><span>⛺ rest</span></div>
+</div>
+<div style="position:relative"><div class="road" id="road"></div><div id="next" class="px-panel small" style="position:absolute;right:12px;top:12px;padding:8px 10px;cursor:pointer"></div></div>
+<div class="panel-bottom">
+  <div><h3 id="dtitle">TODAY</h3><div id="dblocks"></div></div>
+  <div><h3>LOAD AHEAD <span class="muted">· minutes per day, bosses in red</span></h3><div class="mini" id="mini"></div></div>
+  <div><h3>EINSTEIN</h3><div style="display:flex;gap:10px;align-items:flex-end"><div id="gm"></div><div class="bubble small" id="say" style="flex:1"></div></div></div>
+</div>
+<script type="module">
+import { chrome, svg, tile, hero, einstein, DEMO, REGIONS, STATUS } from "./kit.js";
+chrome("C · The Road", "time as a journey: every study day is a stone, every deadline a boss at the roadside");
+const $ = (id) => document.getElementById(id), D = DEMO;
+$("who").innerHTML = `${hero(D.hero.cls, 28)}`;
+
+// ---- a demo schedule shaped like planner.py output: EDF work, <=2 new concepts/day, Sundays off, 2 buffer days ----
+const start = new Date("2026-12-15"), TODAY = 3, N = 41;
+const ASG = [
+  { id: "a1", title: "Linear regression from scratch", due: 26, work: 300, boss: "The Least-Squares Golem", status: "on_track" },
+  { id: "d1", title: "CNN from scratch", due: 30, work: 360, boss: "The Kernel Hydra", status: "uses_buffer" },
+  { id: "a2", title: "Bias-variance & regularization", due: 33, work: 300, boss: "The Overfit Ogre", status: "on_track" },
+  { id: "a3", title: "SVMs & trees", due: 40, work: 360, boss: "The Margin Wraith", status: "at_risk" },
+];
+const QUEUE = [["Linear Algebra", "math"], ["Probability", "math"], ["Gradient Descent", "math"], ["Cross-Validation", "classical"], ["Regularization", "classical"], ["Bias-Variance", "classical"], ["Linear Regression", "classical"],
+  ["Chain Rule", "math"], ["Backpropagation", "deep-learning"], ["Convolutions", "deep-learning"], ["CNNs", "deep-learning"], ["Pooling & Strides", "deep-learning"],
+  ["Logistic Regression", "classical"], ["Kernels", "math"], ["SVMs", "classical"], ["Decision Trees", "classical"], ["Ensembles", "classical"], ["PCA", "classical"], ["Clustering", "classical"],
+  ["MDPs", "rl"], ["Q-Learning", "rl"], ["Policy Gradient", "rl"], ["Control Theory", "physical-ai"], ["State Estimation", "physical-ai"], ["Imitation Learning", "physical-ai"]];
+const color = Object.fromEntries(REGIONS.map((r) => [r.id, r.color]));
+const days = []; let q = 0; const left = Object.fromEntries(ASG.map((a) => [a.id, a.work]));
+for (let i = 0; i < N; i++) {
+  const date = new Date(start); date.setDate(start.getDate() + i);
+  const dow = date.getDay(), blocks = [];
+  if (dow === 0) { days.push({ i, date, rest: true, blocks: [{ k: "rest", t: "Rest day", m: 0 }] }); continue; }
+  let budget = 90; blocks.push({ k: "review", t: "Daily quiz", m: 10 }); budget -= 10;
+  const region = QUEUE[Math.min(q, QUEUE.length - 1)][1];
+  for (let n = 0; n < 2 && q < QUEUE.length && budget >= 30 && i % 3 !== 2; n++) { blocks.push({ k: "learn", t: QUEUE[q][0], m: 30, r: QUEUE[q][1] }); q++; budget -= 30; }
+  const a = ASG.find((a) => left[a.id] > 0 && i <= a.due - 2);
+  if (a && budget >= 30) { const m = Math.min(budget, 60, left[a.id]); left[a.id] -= m; blocks.push({ k: "work", t: a.title, m }); }
+  days.push({ i, date, blocks, region, buffer: ASG.some((a) => i > a.due - 3 && i < a.due), boss: ASG.find((a) => a.due === i) });
+}
+
+// ---- draw the world ----
+const STEP = 96, W = N * STEP + 200, Hh = $("road").clientHeight || 420, mid = Hh / 2 + 10;
+const yAt = (i) => mid + Math.sin(i * 0.55) * (Hh * 0.22);
+let g = "";
+// terrain bands colored by the region being learned that day
+days.forEach((d) => { if (!d.rest) g += `<rect x="${100 + d.i * STEP - STEP / 2}" y="0" width="${STEP + 1}" height="${Hh}" fill="${color[d.region] ?? "#1d3826"}" opacity=".18"/>`; });
+// scattered deco
+const rnd = (s) => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
+for (let k = 0; k < N * 3; k++) {
+  const x = 100 + rnd(k) * N * STEP, dI = Math.round((x - 100) / STEP), yy = rnd(k + 7) * Hh;
+  if (Math.abs(yy - yAt(dI)) < 60) continue;
+  const name = ["tree", "pine", "mushroom", "tree", "mountain"][k % 5];
+  g += `<g transform="translate(${x},${yy})" opacity=".85">${tile(name, 26)}</g>`;
+}
+// the path
+let path = `M 40 ${yAt(-0.6)}`; for (let i = 0; i < N; i += 0.25) path += ` L ${100 + i * STEP} ${yAt(i)}`;
+g += `<path d="${path}" stroke="#0b0b1c" stroke-width="30" fill="none" stroke-linejoin="round"/>`;
+g += `<path d="${path}" stroke="#c9a46b" stroke-width="22" fill="none" stroke-dasharray="14 6" stroke-linejoin="round"/>`;
+// buffer zones
+days.filter((d) => d.buffer).forEach((d) => { g += `<rect x="${100 + d.i * STEP - 40}" y="${yAt(d.i) - 52}" width="80" height="104" fill="#f2c14e22" stroke="#f2c14e" stroke-dasharray="6 4" stroke-width="2"/>`; });
+// stones
+days.forEach((d) => {
+  const x = 100 + d.i * STEP, y = yAt(d.i), mins = d.blocks.reduce((a, b) => a + b.m, 0), past = d.i < TODAY;
+  const label = d.date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  let st = `<g class="stone" data-i="${d.i}" opacity="${past ? 0.45 : 1}">`;
+  if (d.rest) st += `<g transform="translate(${x - 22},${y - 30})">${tile("tent", 44)}</g>`;
+  else {
+    st += `<rect class="s" x="${x - 26}" y="${y - 16}" width="52" height="32" fill="#2a2a48" stroke="#0b0b1c" stroke-width="3"/>`;
+    let ox = x - 22; d.blocks.forEach((b) => { const w = (b.m / 90) * 44; st += `<rect x="${ox}" y="${y - 10}" width="${w}" height="20" class="K-${b.k}" fill="${{ review: "#9be7ff", learn: "#f2c14e", work: "#f78154" }[b.k]}"/>`; ox += w; });
+  }
+  st += `<text x="${x}" y="${y + 34}" fill="${d.i === TODAY ? "#f2c14e" : "#f4f1de"}" font-size="9" text-anchor="middle">${d.i === TODAY ? "TODAY" : label}</text>`;
+  if (!d.rest) st += `<text x="${x}" y="${y - 22}" fill="#9a98c3" font-size="8" text-anchor="middle">${mins}m</text>`;
+  st += `</g>`; g += st;
+  if (past) g += `<text x="${x}" y="${y + 4}" fill="#5fd068" font-size="14" text-anchor="middle">✔</text>`;
+});
+// bosses at the roadside
+const BOSS = ["....XXXX....", "...XXXXXX...", "..XXrXXrXX..", "..XXXXXXXX..", ".XXXXXXXXXX.", "XX.XXXXXX.XX", "X..XXXXXX..X", "...XXXXXX...", "...XX..XX...", "...XX..XX...", "..XXX..XXX.."];
+ASG.forEach((a, n) => {
+  const x = 100 + a.due * STEP, up = n % 2 === 0, y = yAt(a.due) + (up ? -150 : 60), c = STATUS[a.status][0];
+  g += `<line x1="${x}" y1="${yAt(a.due)}" x2="${x}" y2="${y + (up ? 90 : 0)}" stroke="${c}" stroke-width="3" stroke-dasharray="4 4"/>`;
+  g += `<g transform="translate(${x - 40},${y})">${svg(BOSS, { X: "#3a2a55", r: c }, 80)}</g>`;
+  g += `<text x="${x}" y="${up ? y - 8 : y + 104}" fill="${c}" font-size="9" text-anchor="middle">${a.boss}</text>`;
+  g += `<text x="${x}" y="${up ? y - 22 : y + 118}" fill="#f4f1de" font-size="8" text-anchor="middle">${a.title}</text>`;
+});
+// hero + Einstein
+g += `<g transform="translate(${100 + TODAY * STEP - 30},${yAt(TODAY) - 96})"><g class="bob">${hero(D.hero.cls, 60)}</g></g>`;
+g += `<g transform="translate(${100 + (TODAY + 1) * STEP - 18},${yAt(TODAY + 1) + 26})">${einstein("wise", 44)}</g>`;
+$("road").innerHTML = `<svg class="world" width="${W}" height="${Hh}">${g}</svg>`;
+
+// drag to scroll
+const road = $("road"); let drag = null;
+road.addEventListener("mousedown", (e) => (drag = { x: e.clientX, s: road.scrollLeft }));
+addEventListener("mouseup", () => (drag = null));
+addEventListener("mousemove", (e) => drag && (road.scrollLeft = drag.s - (e.clientX - drag.x)));
+road.addEventListener("wheel", (e) => { road.scrollLeft += e.deltaY; e.preventDefault(); }, { passive: false });
+road.scrollLeft = TODAY * STEP - 120;
+const nb = ASG[0], [nc] = STATUS[nb.status];
+$("next").innerHTML = `Next boss: <b style="color:${nc}">${nb.boss}</b> in ${nb.due - TODAY} days →`;
+$("next").onclick = () => road.scrollTo({ left: nb.due * STEP - road.clientWidth / 2, behavior: "smooth" });
+
+// details
+const show = (i) => {
+  const d = days[i];
+  document.querySelectorAll(".stone").forEach((s) => s.classList.toggle("sel", +s.dataset.i === i));
+  $("dtitle").textContent = (i === TODAY ? "TODAY · " : "") + d.date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+  $("dblocks").innerHTML = d.blocks.map((b) => `<div class="blk K-${b.k}"><span>${{ review: "♻", learn: "✦", work: "⚒", rest: "⛺" }[b.k]}</span>${b.t}<span class="m">${b.m ? b.m + "m" : ""}</span></div>`).join("") +
+    (d.buffer ? `<div class="small" style="color:var(--accent)">Buffer day: kept light so a slip doesn't hit the deadline.</div>` : "");
+  $("say").textContent = d.rest ? "A rest day, apprentice. The weights settle when you sleep." :
+    d.buffer ? "A buffer day. If you're on track, polish; if not, this is where you catch up." :
+    i === TODAY ? D.einstein : `${d.blocks.filter((b) => b.k === "learn").map((b) => b.t).join(" and ") || "Assignment work"} on this day. One stone at a time.`;
+};
+document.querySelectorAll(".stone").forEach((s) => s.addEventListener("click", () => show(+s.dataset.i)));
+show(TODAY);
+$("gm").innerHTML = einstein("happy", 64);
+$("mini").innerHTML = days.map((d) => `<div class="${d.boss ? "dl" : ""}" title="${d.date.toDateString()}">${d.blocks.map((b) => `<span class="K-${b.k}" style="height:${b.m}px"></span>`).join("")}</div>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mockup B · The War Table</title>
+<link rel="stylesheet" href="./kit.css" />
+<style>
+  body { background: #15152a radial-gradient(circle at 50% 0, #2a2550 0, transparent 60%); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 16px; display: grid; gap: 16px;
+    grid-template-columns: 290px 1fr 340px; grid-template-areas: "hero today bosses" "realm realm bosses" "realm realm week"; }
+  h3 { margin: 0 0 12px; font-size: 11px; color: var(--accent); letter-spacing: 1px; }
+  h3 .muted { letter-spacing: 0; }
+  .hero { grid-area: hero; } .today { grid-area: today; } .bosses { grid-area: bosses; } .realm { grid-area: realm; } .week { grid-area: week; }
+
+  .ped { display: grid; place-items: center; height: 130px; background: radial-gradient(circle at 50% 80%, #3b3b6a 0, #26264a 60%); position: relative; }
+  .ped::after { content: ""; position: absolute; bottom: 14px; width: 90px; height: 10px; background: #11112a; }
+  .ped > div { position: relative; z-index: 1; }
+  .lv { position: absolute; right: 8px; top: 8px; background: var(--accent); color: var(--bg); padding: 6px; font-size: 11px; box-shadow: 0 3px 0 #b08a2e; }
+  .stat { display: grid; grid-template-columns: 34px 1fr 20px; gap: 8px; align-items: center; font-size: 9px; margin: 5px 0; }
+  .stat .bar { height: 8px; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+  .slot { aspect-ratio: 1; background: var(--deep); border: 3px solid; display: grid; place-items: center; font-size: 18px; position: relative; cursor: help; }
+  .talents { display: flex; gap: 6px; margin-top: 10px; font-size: 9px; flex-wrap: wrap; }
+  .talents span { padding: 3px 5px; border: 2px solid #34346a; } .talents .on { border-color: var(--accent); color: var(--accent); }
+
+  .advice { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
+  .advice .bubble { flex: 1; font-size: 10px; }
+  .budget { display: flex; height: 26px; border: 3px solid var(--deep); margin: 6px 0 4px; }
+  .budget > div { display: grid; place-items: center; font-size: 8px; color: #1b1b2f; border-right: 3px solid var(--deep); overflow: hidden; white-space: nowrap; }
+  .budget > div.done { background-image: repeating-linear-gradient(45deg, #0003 0 4px, transparent 4px 8px); opacity: .6; }
+  .budget .free { background: transparent; color: var(--muted); flex: 1; }
+  .K-review { background: #9be7ff; } .K-learn { background: #f2c14e; } .K-work { background: #f78154; }
+  .steps { margin-top: 12px; }
+  .step { display: grid; grid-template-columns: 26px 1fr auto auto; gap: 10px; align-items: center; padding: 8px; border: 2px solid #34346a; margin-bottom: 6px; font-size: 10px; }
+  .step.now { border-color: var(--accent); background: #f2c14e14; }
+  .step.done { opacity: .5; } .step.done .t { text-decoration: line-through; }
+  .step .d { font-size: 8px; color: var(--muted); margin-top: 3px; }
+  .ico { width: 22px; height: 22px; display: grid; place-items: center; color: #1b1b2f; font-size: 11px; }
+
+  .boss { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 10px 0; border-bottom: 2px solid #34346a; }
+  .boss:last-child { border: 0; }
+  .boss .n { font-size: 10px; } .boss .s { font-size: 8px; color: var(--muted); margin: 4px 0 6px; line-height: 1.5; }
+  .hp { height: 10px; background: #3a1420; border: 2px solid #0b0b1c; position: relative; }
+  .hp i { position: absolute; inset: 0 auto 0 0; background: var(--gap); }
+  .days { float: right; font-size: 9px; }
+
+  .regions { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .reg { position: relative; padding: 10px; min-height: 92px; border: 3px solid var(--deep); overflow: hidden; cursor: pointer; }
+  .reg:hover { outline: 3px solid var(--accent); }
+  .reg .nm { font-size: 9px; color: #fff; text-shadow: 2px 2px 0 #0008; position: relative; z-index: 1; line-height: 1.5; }
+  .reg .deco { position: absolute; right: 4px; bottom: 4px; opacity: .9; }
+  .reg .pc { position: absolute; left: 10px; bottom: 10px; font-size: 14px; color: #fff; text-shadow: 2px 2px 0 #0008; z-index: 1; }
+  .reg .meter { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #0006; }
+  .reg .meter i { display: block; height: 100%; background: #fff; }
+  .reg.fog { filter: grayscale(.8) brightness(.45); }
+  .reg.fog::after { content: "???"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 16px; color: #fff8; }
+  .reg .home { position: absolute; right: 6px; top: 6px; font-size: 8px; background: var(--accent); color: var(--bg); padding: 2px 4px; z-index: 1; }
+  .reg .gap { position: absolute; right: 6px; top: 22px; font-size: 8px; background: var(--gap); color: #fff; padding: 2px 4px; z-index: 1; }
+  .alert { display: flex; gap: 10px; align-items: center; margin-top: 12px; padding: 10px; border: 2px dashed var(--gap); font-size: 10px; }
+
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 110px; position: relative; padding-top: 8px; }
+  .chart .col { flex: 1; text-align: center; font-size: 8px; color: var(--muted); }
+  .chart .col i { display: block; background: var(--learn); margin-bottom: 4px; }
+  .chart .col.today i { background: var(--accent); }
+  .chart .target { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--warn); font-size: 8px; color: var(--warn); }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; text-align: center; }
+  .kpi { background: var(--deep); padding: 8px 4px; } .kpi b { display: block; font-size: 16px; color: var(--accent); margin-bottom: 4px; } .kpi span { font-size: 8px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="px-panel hero" id="hero"></section>
+  <section class="px-panel today" id="today"></section>
+  <section class="px-panel bosses" id="bosses"></section>
+  <section class="px-panel realm" id="realm"></section>
+  <section class="px-panel week" id="week"></section>
+</div>
+<script type="module">
+import { chrome, svg, tile, hero, einstein, DEMO, REGIONS, RARITY, KIND, STATUS, pct } from "./kit.js";
+chrome("B · The War Table", "a dense one-screen dashboard: hero, today, deadlines, realm, rhythm");
+const D = DEMO, H = D.hero, $ = (id) => document.getElementById(id);
+
+$("hero").innerHTML = `
+  <div class="ped"><span class="lv">Lv ${H.level}</span><div class="bob">${hero(H.cls, 100)}</div></div>
+  <div style="margin:10px 0 4px"><b>${H.name}</b></div>
+  <div class="small muted">${H.clsName} · ${H.spec}</div>
+  <div class="small muted" style="margin:10px 0 4px">XP ${H.into}/${H.need}</div><div class="bar"><i style="width:${pct(H.into, H.need)}%"></i></div>
+  <div style="margin-top:10px">${Object.entries(D.stats).map(([k, v]) => `<div class="stat"><span>${k}</span><div class="bar"><i style="width:${v * 8}%;background:${k === "CRF" ? "var(--warn)" : "var(--learn)"}"></i></div><span>${v}</span></div>`).join("")}</div>
+  <div class="slots">${D.items.slice(0, 4).map((it) => `<div class="slot" style="border-color:${RARITY[it.rarity]};color:${RARITY[it.rarity]}" title="${it.name} · ${it.rarity} · +${it.stat}\n${it.flavor}">${KIND[it.kind]}</div>`).join("")}</div>
+  <div class="talents">${D.talents.map((t) => `<span class="${t.on ? "on" : ""}" title="Lv ${t.lv}">${t.on ? "◆" : "◇"} ${t.name}</span>`).join("")}</div>`;
+
+const total = D.plan.reduce((a, p) => a + p.min, 0);
+$("today").innerHTML = `
+  <h3>TODAY <span class="muted">· ${D.today}</span></h3>
+  <div class="advice"><div>${einstein("wise", 72)}</div><div class="bubble"><span class="who">Einstein</span><div>${D.einstein}</div></div></div>
+  <div class="small muted">Time budget · ${total} of ${D.budget} min planned</div>
+  <div class="budget">${D.plan.map((p) => `<div class="K-${p.kind} ${p.done ? "done" : ""}" style="width:${(p.min / D.budget) * 100}%">${p.min}m</div>`).join("")}<div class="free">${D.budget - total}m free</div></div>
+  <div class="small muted">♻ review · ✦ learn · ⚒ assignment work · hatched = done</div>
+  <div class="steps">${D.plan.map((p) => `<div class="step ${p.done ? "done" : ""} ${p.now ? "now" : ""}">
+    <span class="ico K-${p.kind}">${{ review: "♻", learn: "✦", work: "⚒" }[p.kind]}</span>
+    <div><div class="t">${p.title}</div><div class="d">${p.detail}</div></div><span class="small muted">${p.min}m</span>
+    ${p.done ? "<span>✔</span>" : `<button class="px-btn ${p.now ? "" : "ghost"}" style="padding:6px 10px">${p.now ? "▶ Start" : "Start"}</button>`}</div>`).join("")}</div>`;
+
+const BOSS = ["....XXXX....", "...XXXXXX...", "..XXrXXrXX..", "..XXXXXXXX..", ".XXXXXXXXXX.", "XX.XXXXXX.XX", "X..XXXXXX..X", "...XXXXXX...", "...XX..XX...", "...XX..XX...", "..XXX..XXX.."];
+$("bosses").innerHTML = `<h3>DEADLINE BOSSES <span class="muted">· HP = work left</span></h3>` + D.deadlines.map((d) => {
+  const [c, lbl] = STATUS[d.status];
+  return `<div class="boss">${svg(BOSS, { X: "#4a3a6a", r: c }, 56)}<div>
+    <div class="n">${d.boss}<span class="days" style="color:${c}">${d.days}d</span></div>
+    <div class="s">${d.title} · ${d.course}<br>due ${d.due} · <span style="color:${c}">${lbl}</span></div>
+    <div class="hp"><i style="width:${100 - d.progress * 100}%"></i></div></div></div>`;
+}).join("");
+
+$("realm").innerHTML = `<h3>THE REALM <span class="muted">· ${REGIONS.reduce((a, r) => a + r.mastered, 0)} of ${REGIONS.reduce((a, r) => a + r.total, 0)} concepts mastered</span></h3>
+  <div class="regions">${REGIONS.map((r) => `<div class="reg ${r.fog ? "fog" : ""}" style="background:${r.color}">
+    ${r.home ? '<span class="home">HOME</span>' : ""}${r.gaps ? `<span class="gap">${r.gaps} GAP</span>` : ""}
+    <div class="nm">${r.name}</div><div class="deco">${tile(r.deco, 40)}</div>
+    ${r.fog ? "" : `<div class="pc">${pct(r.mastered, r.total)}%</div>`}<div class="meter"><i style="width:${pct(r.mastered, r.total)}%"></i></div></div>`).join("")}</div>
+  <div class="alert"><span style="color:var(--gap)">⚠</span><span style="flex:1">Your last interview found a gap: <b>${D.gaps[0]}</b>. It blocks "Bias-variance &amp; regularization".</span><button class="px-btn" style="padding:6px 10px">Fix it</button></div>`;
+
+const max = Math.max(...D.week.map((w) => w.m), 90);
+$("week").innerHTML = `<h3>RHYTHM <span class="muted">· last 7 days</span></h3>
+  <div class="chart"><div class="target" style="bottom:${(90 / max) * 90 + 14}px">90m goal</div>
+  ${D.week.map((w, i) => `<div class="col ${i === 6 ? "today" : ""}"><i style="height:${(w.m / max) * 90}px"></i>${w.d}</div>`).join("")}</div>
+  <div class="kpis"><div class="kpi"><b>🔥${D.streak}</b><span>day streak</span></div><div class="kpi"><b>5</b><span>cards due</span></div><div class="kpi"><b>${D.items.length}</b><span>treasures</span></div></div>`;
+</script>
+</body>
+</html>
