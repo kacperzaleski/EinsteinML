@@ -1,18 +1,33 @@
-"""The only place that talks to Claude. Use complete() for text, structured() for typed JSON.
+"""The only place that talks to an LLM. Use complete() for text, structured() for typed JSON.
+
+Two providers:
+- "anthropic" (default): Claude. Credentials: `ant auth login` once, or ANTHROPIC_API_KEY in .env.
+- "grok": xAI Grok over its REST Responses API. Credentials: XAI_API_KEY in .env.
+
+Pick the default with EINSTEIN_PROVIDER, or per call with provider="grok" (good for bulk, cheap work
+such as ingest summaries or quiz generation). If the chosen provider has no credentials, the other
+one is used when it has some, so one key is enough to get a live demo.
 
 Works without credentials: check available() and fall back to fixture/mock data.
-Credentials: `ant auth login` once, or ANTHROPIC_API_KEY in .env.
 """
 import os
 from functools import lru_cache
-from typing import TypeVar
+from typing import Literal, TypeVar
 
 import anthropic
+import httpx
 from pydantic import BaseModel
 
+Provider = Literal["anthropic", "grok"]
+
 MODEL = os.getenv("EINSTEIN_MODEL", "claude-opus-5-5")
+GROK_MODEL = os.getenv("GROK_MODEL", "grok-4.3")
+GROK_BASE_URL = os.getenv("GROK_BASE_URL", "https://api.grok.com/v1")
+PROVIDER: Provider = "grok" if os.getenv("EINSTEIN_PROVIDER", "anthropic").lower() == "grok" else "anthropic"
 # On a safety decline the API re-runs the request on a fallback model inside the same call.
 _FALLBACK = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
+# Our effort levels -> Grok's reasoning.effort. "xhigh" exists only on grok-4.6+, so cap at "high".
+_GROK_EFFORT = {"low": "low", "medium": "medium", "high": "high", "xhigh": "high", "max": "high"}
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -26,10 +41,42 @@ def _client() -> anthropic.Anthropic:
     return anthropic.Anthropic()
 
 
-def available() -> bool:
-    """True if some credential resolved (API key, auth token, or an `ant auth login` profile)."""
+def _anthropic_ok() -> bool:
     c = _client()
     return any(getattr(c, k, None) for k in ("api_key", "auth_token", "credentials"))
+
+
+def _grok_key() -> str:
+    return os.getenv("XAI_API_KEY", "").strip()
+
+
+def _resolve(provider: Provider | None) -> Provider:
+    """The provider to use: the requested (or default) one, else the other if only it has credentials."""
+    want = provider or PROVIDER
+    has = {"anthropic": _anthropic_ok(), "grok": bool(_grok_key())}
+    if has[want]:
+        return want
+    other: Provider = "grok" if want == "anthropic" else "anthropic"
+    if has[other]:
+        return other
+    raise LLMUnavailable("no LLM credentials (set ANTHROPIC_API_KEY or XAI_API_KEY)")
+
+
+def available(provider: Provider | None = None) -> bool:
+    """True if some provider can serve a call (the requested one, or the other as a fallback)."""
+    try:
+        _resolve(provider)
+        return True
+    except LLMUnavailable:
+        return False
+
+
+def active_model(provider: Provider | None = None) -> str:
+    """Model id a call would use right now, e.g. for /api/health."""
+    try:
+        return GROK_MODEL if _resolve(provider) == "grok" else MODEL
+    except LLMUnavailable:
+        return MODEL
 
 
 def _check(resp) -> None:
@@ -37,8 +84,51 @@ def _check(resp) -> None:
         raise LLMUnavailable("model declined the request")
 
 
-def complete(system: str, messages: list[dict], effort: str = "medium", max_tokens: int = 16000) -> str:
+# --- Grok ---------------------------------------------------------------------------------------
+
+def _grok(system: str, messages: list[dict], effort: str, max_tokens: int, schema: type[BaseModel] | None) -> str:
+    body: dict = {
+        "model": GROK_MODEL,
+        "instructions": system,
+        "input": [{"role": m["role"], "content": m["content"]} for m in messages],
+        "max_output_tokens": max_tokens,
+        "reasoning": {"effort": _GROK_EFFORT.get(effort, "medium")},
+        "store": False,
+    }
+    if schema is not None:
+        body["text"] = {"format": {"type": "json_schema", "name": schema.__name__,
+                                   "schema": schema.model_json_schema()}}
+    try:
+        r = httpx.post(f"{GROK_BASE_URL}/responses", json=body, timeout=300,
+                       headers={"Authorization": f"Bearer {_grok_key()}"})
+    except httpx.HTTPError as e:
+        raise LLMUnavailable(f"grok request failed: {e}") from e
+    if r.status_code in (401, 402, 403, 429):  # bad key, out of credits, forbidden, rate limited
+        raise LLMUnavailable(f"grok unavailable ({r.status_code}): {r.text[:200]}")
+    r.raise_for_status()
+    return _grok_text(r.json())
+
+
+def _grok_text(data: dict) -> str:
+    """Join the output_text parts of a Responses API result."""
+    parts = [c.get("text", "")
+             for item in data.get("output", []) if item.get("type") == "message"
+             for c in item.get("content", []) if c.get("type") == "output_text"]
+    refusals = [c.get("refusal", "")
+                for item in data.get("output", []) if item.get("type") == "message"
+                for c in item.get("content", []) if c.get("type") == "refusal"]
+    if not parts and refusals:
+        raise LLMUnavailable("model declined the request")
+    return "".join(parts)
+
+
+# --- Public API ---------------------------------------------------------------------------------
+
+def complete(system: str, messages: list[dict], effort: str = "medium", max_tokens: int = 16000,
+             provider: Provider | None = None) -> str:
     """messages: [{"role": "user"|"assistant", "content": str}, ...]"""
+    if _resolve(provider) == "grok":
+        return _grok(system, messages, effort, max_tokens, schema=None)
     try:
         resp = _client().beta.messages.create(
             model=MODEL, max_tokens=max_tokens, system=system, messages=messages,
@@ -50,8 +140,12 @@ def complete(system: str, messages: list[dict], effort: str = "medium", max_toke
     return "".join(b.text for b in resp.content if b.type == "text")
 
 
-def structured(system: str, prompt: str, schema: type[T], effort: str = "medium", max_tokens: int = 16000) -> T:
+def structured(system: str, prompt: str, schema: type[T], effort: str = "medium", max_tokens: int = 16000,
+               provider: Provider | None = None) -> T:
     """One user prompt in, a validated `schema` instance out."""
+    if _resolve(provider) == "grok":
+        text = _grok(system, [{"role": "user", "content": prompt}], effort, max_tokens, schema=schema)
+        return schema.model_validate_json(text)
     try:
         resp = _client().beta.messages.parse(
             model=MODEL, max_tokens=max_tokens, system=system,
