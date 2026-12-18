@@ -1,4 +1,5 @@
 """Owner: B."""
+import logging
 import uuid
 
 from pydantic import BaseModel as _BaseModel
@@ -11,6 +12,7 @@ from app.shared import llm, mastery, store
 from app.shared.schemas import (Card, InterviewAnswer, InterviewQuestion, InterviewResult,
                                 MasteryEvent, Review, TutorReply, TutorRequest)
 
+log = logging.getLogger(__name__)
 router = APIRouter(tags=["learning"])
 
 
@@ -74,7 +76,8 @@ def quiz_grade_answer(card_id: str, body: quiz_grade.QuizAnswer):
         raise HTTPException(404, "card not found")
     try:
         return quiz_grade.grade(card, body.answer)
-    except llm.LLMUnavailable:
+    except Exception as e:  # no key, provider error, bad JSON: the quiz must keep working
+        log.warning("quiz grade: LLM failed (%s), using keyword guess", e)
         return quiz_grade.keyword_grade(card, body.answer)
 
 

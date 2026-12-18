@@ -5,6 +5,7 @@ Each card gets 1 correct + 3 plausible wrong options, generated once and cached 
 With an LLM (Grok preferred, the other provider as fallback), options are written for the card. Without one, the
 demo cards use hand-written distractors and any other card borrows other cards' answers.
 """
+import logging
 import random
 
 from pydantic import BaseModel, Field
@@ -12,6 +13,8 @@ from pydantic import BaseModel, Field
 from app.learning import persona
 from app.shared import llm, store
 from app.shared.schemas import Card
+
+log = logging.getLogger(__name__)
 
 CHOICES_TASK = """Write a 4-option multiple-choice version of one flashcard.
 correct = the reference answer, shortened to at most ~20 words, meaning unchanged.
@@ -93,8 +96,9 @@ def get(card: Card, all_cards: list[Card]) -> Choices:
     if llm.available():
         try:
             ch = _generate(card)
-        except (llm.LLMUnavailable, ValueError):
-            ch = None  # bad/failed generation: fall back, try again next time
+        except Exception as e:  # no key, provider error, bad JSON: fall back, try again next time
+            log.warning("quiz choices: LLM failed for %s (%s), using offline options", card.id, e)
+            ch = None
     if ch is None:
         return _fallback(card, all_cards)  # cheap and deterministic: not cached, so an LLM can replace it later
     cache[card.id] = ch.model_dump()
