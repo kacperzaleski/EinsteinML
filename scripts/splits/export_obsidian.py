@@ -533,6 +533,8 @@ class VaultBuilder:
         ]
         probe = topic.get("probe")
         answer = topic.get("answer")
+        if isinstance(probe, dict):
+            probe, answer = probe.get("question"), probe.get("answer", answer)
         if probe:
             body_parts.extend(
                 [

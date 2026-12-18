@@ -105,7 +105,7 @@ function attachSplit(slug) {
   const build = (base, c) => c.parts.map(p => ({id: `${base}/${p.type}`, kind: "part", name: p.type === "VL" ? "VL · lecture"
       : p.type === "UE" ? "UE · exercise" : p.type, url: p.moodle_url, children: [
     ...p.sessions.map(se => ({...topic(se, "session"), source: se.source})),
-    ...(p.assignments ?? []).map(a => ({...a, id: `a:${a.id}`, kind: "assignment", children: []}))]}));
+    ...(p.assignments ?? []).map((a, i) => ({...a, id: `a:${base}/${p.type}/${a.id ?? i}#${i}`, kind: "assignment", children: []}))]}));
   const walk = n => {
     if (n.kind === "course") {
       const c = byName.get(norm(n.name));
@@ -313,7 +313,8 @@ function show(id) {
       ${n.summary ? `<p>${esc(n.summary)}</p>` : ""}
       ${n.source?.deck || n.pages ? `<p class="muted">${esc(n.source?.deck ?? "")} ${n.source?.pages || n.pages ? `p. ${esc(n.source?.pages ?? n.pages)}` : ""}</p>` : ""}
       ${n.url ? `<p><a href="${esc(n.url)}" target="_blank">open in Moodle ↗</a></p>` : ""}
-      ${n.probe ? `<h3>Probe question</h3><p>${esc(n.probe)}</p><details><summary>model answer</summary><p>${esc(n.answer)}</p></details>` : ""}
+      ${n.probe ? `<h3>Probe question</h3><p>${esc(n.probe.question ?? n.probe)}</p>
+        <details><summary>model answer</summary><p>${esc(n.probe.answer ?? n.answer)}</p></details>` : ""}
       ${all.length ? `<p><b>${all.filter(x => x.kind === "topic").length}</b> topics inside, <b>${all.filter(x => !x.children?.length && x.kind === "topic").length}</b> leaves.</p>
         <div class="row"><button data-subtree="${esc(id)}">expand everything inside</button></div>` : ""}
       ${n.prereqs?.length ? `<h3>Needs first</h3>${topicLinks(n.prereqs)}` : ""}

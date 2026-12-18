@@ -253,8 +253,6 @@ def bind_assignment(spec, activities):
         "status": status_text(act.get("status")),
         "url": url,
         "summary": spec["summary"],
-        "tasks": spec["tasks"],
-        "requires": spec["requires"],
         "_keys_tasks": spec["tasks"],
         "_keys_requires": spec["requires_keys"],
     }
@@ -331,6 +329,7 @@ def build():
             for a in assignments:
                 a.pop("_keys_requires", None)
                 a.pop("_keys_tasks", None)
+                a["id"] = f"{slugify(course['name'])}/{part['type'].lower()}/assignment/{slugify(a['name'])}"
             parts.append({
                 "type": part["type"],
                 "moodle_url": urls[part["course_id"]],
