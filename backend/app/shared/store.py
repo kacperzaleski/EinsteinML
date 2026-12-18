@@ -4,6 +4,7 @@ Each role owns its own files: A -> courses.json, graph.json; B -> cards.json.
 mastery.json is shared: B appends events, A reads them.
 """
 import json
+import shutil
 import threading
 from pathlib import Path
 
@@ -47,14 +48,16 @@ KEEP_BACKUPS = 5
 
 
 def reset() -> Path | None:
-    """Start the game fresh from fixtures/: move everything in data/ to data/.backups/<time>/.
+    """Start the game fresh from fixtures/: move the game-state files in data/ to data/.backups/<time>/.
 
-    Nothing is deleted except backups beyond the newest KEEP_BACKUPS. Returns the backup folder, if any.
+    Only top-level files move. Folders (scrape caches such as data/moodle/, data/jku_pages/) are not game
+    state and stay put. Nothing is deleted except backups beyond the newest KEEP_BACKUPS.
+    Returns the backup folder, if any.
     """
     if not DATA.exists():
         return None
     with _lock:
-        items = [p for p in DATA.iterdir() if p.name != BACKUPS]
+        items = [p for p in DATA.iterdir() if p.is_file()]
         if not items:
             return None
         from datetime import datetime
@@ -64,7 +67,5 @@ def reset() -> Path | None:
             p.replace(dest / p.name)
         olds = sorted((DATA / BACKUPS).iterdir())
         for old in olds[:-KEEP_BACKUPS]:
-            for f in old.iterdir():
-                f.unlink()
-            old.rmdir()
+            shutil.rmtree(old)
     return dest
