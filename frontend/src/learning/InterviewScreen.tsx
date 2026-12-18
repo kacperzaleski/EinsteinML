@@ -1,5 +1,5 @@
 // Owner: B. User explains a concept; LLM judge scores it. TODO(B): voice input (Web Speech API), follow-up questions.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../shared/api";
 import type { ConceptState, GraphView, InterviewQuestion, InterviewResult } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
@@ -40,9 +40,16 @@ export default function InterviewScreen({ params, navigate }: ScreenProps) {
   );
 
   // One question request per concept the user actually picks (a <select> changes only on a real choice).
+  // A quest checkpoint arrives with its own question (params.question): use it once, for that concept.
+  const given = useRef(params.question);
   const loadQuestion = (id: string) => {
     setQ(null); setQErr(""); setRes(null); setText("");
     if (!id) return;
+    if (given.current && id === params.conceptId) {
+      setQ({ concept_id: id, question: given.current });
+      given.current = undefined; // "New question" generates a fresh one
+      return;
+    }
     api.interviewQuestion(id).then(setQ).catch((e) => setQErr(String(e)));
   };
   useEffect(() => loadQuestion(conceptId), [conceptId]);

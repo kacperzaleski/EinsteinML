@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.knowledge.routes import get_assignment
 from app.learning import interview, quiz_choices, quiz_grade, rpg, srs, tutor
-from app.shared import llm, mastery, store
+from app.shared import mastery, store
 from app.shared.schemas import (Card, InterviewAnswer, InterviewQuestion, InterviewResult,
                                 MasteryEvent, Review, TutorReply, TutorRequest)
 
