@@ -167,6 +167,9 @@ def clean(t, ids, alias):
 DUE_KEYS = ["Due", "Fällig", "Closes", "Closed", "Geschlossen"]
 
 
+SEEN_ACT = set()
+
+
 def moodle_assignments(part, course, ids, alias, moodle, details, session_by_key):
     cj = next((c for c in moodle["courses"] if c["id"] == part["moodle_id"]), None)
     if cj is None:
@@ -178,6 +181,9 @@ def moodle_assignments(part, course, ids, alias, moodle, details, session_by_key
         for a in sec["activities"]:
             if a["type"] not in ("assign", "quiz", "checkmark"):
                 continue
+            if (course["slug"], a["url"]) in SEEN_ACT:
+                continue
+            SEEN_ACT.add((course["slug"], a["url"]))
             n += 1
             d = details.get(a["url"], {})
             dates = d.get("dates", {})
@@ -197,12 +203,14 @@ def moodle_assignments(part, course, ids, alias, moodle, details, session_by_key
             kind = a["type"]
             if mp:
                 ue_s = session_by_key.get(("UE", mp["ue"])) if ("UE", mp["ue"]) in session_by_key else session_by_key.get((part["type"], mp["ue"]))
-                vl_s = session_by_key.get(("VL", mp["vl"])) if mp["vl"] else None
+                vl_keys = mp["vl"].split(",") if mp["vl"] else []
+                vl_all = [session_by_key[("VL", k.strip())] for k in vl_keys if ("VL", k.strip()) in session_by_key]
+                vl_s = vl_all[0] if vl_all else None
                 top_ue = [t["id"] for t in ue_s["topics"]] if ue_s else []
-                top_vl = [t["id"] for t in vl_s["topics"]] if vl_s else []
+                top_vl = [t["id"] for s_ in vl_all for t in s_["topics"]]
                 if kind == "quiz":
                     requires = top_vl or top_ue
-                    summary = f"Moodle quiz on the lecture '{vl_s['name'] if vl_s else (ue_s['name'] if ue_s else sec['name'])}'."
+                    summary = f"Moodle quiz on: {'; '.join(s_['name'] for s_ in vl_all) if vl_all else (ue_s['name'] if ue_s else sec['name'])}."
                 elif kind == "assign":
                     tk = [t for t in part["tasks"] if t["ue"] == mp["ue"]]
                     tasks = [{"name": t["name"], "requires": sorted({resolve(r, ids, alias, f'task {t["name"]}') for r in t["req"]})} for t in tk]
@@ -342,7 +350,7 @@ def main():
         for p in co["parts"]:
             for s in p["sessions"]:
                 for t in s["topics"]:
-                    if t["name"].lower().startswith("attention") and "lstm" in s["id"]:
+                    if s["id"].startswith("lstm/vl-c5"):
                         print("\nATTENTION SUBTREE (" + s["name"] + ")")
                         show([t])
 
