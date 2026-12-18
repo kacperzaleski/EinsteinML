@@ -1,6 +1,7 @@
 // Joint: only register screens here. Screens live in knowledge/ (A) and learning/ (B).
 import { useEffect, useState } from "react";
 import { api } from "./shared/api";
+import type { ScreenParams } from "./shared/screen";
 import GraphView from "./knowledge/GraphView";
 import GameMap from "./learning/GameMap";
 import QuizScreen from "./learning/QuizScreen";
@@ -18,6 +19,8 @@ export type ScreenId = keyof typeof SCREENS;
 
 export default function App() {
   const [screen, setScreen] = useState<ScreenId>("map");
+  const [params, setParams] = useState<ScreenParams>({});
+  const navigate = (s: ScreenId, p: ScreenParams = {}) => { setParams(p); setScreen(s); };
   const [llm, setLlm] = useState<boolean | null>(null);
   useEffect(() => { api.health().then((h) => setLlm(h.llm)).catch(() => setLlm(null)); }, []);
   const Screen = SCREENS[screen].el;
@@ -26,7 +29,7 @@ export default function App() {
       <h1>EinsteinML</h1>
       <nav className="tabs">
         {(Object.keys(SCREENS) as ScreenId[]).map((id) => (
-          <button key={id} className={id === screen ? "" : "ghost"} onClick={() => setScreen(id)}>
+          <button key={id} className={id === screen ? "" : "ghost"} onClick={() => navigate(id)}>
             {SCREENS[id].label}
           </button>
         ))}
@@ -34,7 +37,8 @@ export default function App() {
           {llm === null ? "backend offline" : llm ? "LLM on" : "LLM off (mock mode)"}
         </span>
       </nav>
-      <Screen navigate={setScreen} />
+      {/* key: re-mount on every navigation so screens pick up new params */}
+      <Screen key={`${screen}:${JSON.stringify(params)}`} navigate={navigate} params={params} />
     </div>
   );
 }

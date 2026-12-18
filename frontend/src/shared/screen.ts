@@ -1,2 +1,9 @@
 import type { ScreenId } from "../App";
-export interface ScreenProps { navigate: (s: ScreenId) => void }
+
+/** Optional context passed when opening a screen, e.g. navigate("interview", { conceptId: "pca" }). */
+export interface ScreenParams { conceptId?: string; assignmentId?: string }
+
+export interface ScreenProps {
+  navigate: (s: ScreenId, params?: ScreenParams) => void;
+  params: ScreenParams;
+}
