@@ -151,6 +151,20 @@ def _grok_text(data: dict) -> str:
 
 # --- OpenAI -------------------------------------------------------------------------------------
 
+def _strict_schema(node):
+    """OpenAI strict mode: every object needs additionalProperties=false and all properties required."""
+    if isinstance(node, dict):
+        node = {k: ({n: _strict_schema(sub) for n, sub in v.items()} if k in ("properties", "$defs") and isinstance(v, dict)
+                    else _strict_schema(v)) for k, v in node.items() if k not in ("default", "title")}
+        if node.get("type") == "object" or "properties" in node:
+            node["additionalProperties"] = False
+            node["required"] = list(node.get("properties", {}))
+        return node
+    if isinstance(node, list):
+        return [_strict_schema(v) for v in node]
+    return node
+
+
 def _openai(system: str, messages: list[dict], max_tokens: int,
             schema: type[BaseModel] | None = None) -> dict:
     body: dict = {
@@ -161,8 +175,8 @@ def _openai(system: str, messages: list[dict], max_tokens: int,
         "store": False,
     }
     if schema is not None:
-        body["text"] = {"format": {"type": "json_schema", "name": schema.__name__,
-                                    "schema": schema.model_json_schema()}}
+        body["text"] = {"format": {"type": "json_schema", "name": schema.__name__.strip("_") or "out",
+                                    "schema": _strict_schema(schema.model_json_schema()), "strict": True}}
     try:
         r = httpx.post("https://api.openai.com/v1/responses", json=body, timeout=300,
                        headers={"Authorization": f"Bearer {_openai_key()}"})
@@ -273,7 +287,10 @@ def structured(system: str, prompt: str, schema: type[T], effort: str = "medium"
         return schema.model_validate_json(text)
     if active == "openai":
         text = _openai_text(_openai(system, [{"role": "user", "content": prompt}], max_tokens, schema=schema))
-        return schema.model_validate_json(text)
+        try:
+            return schema.model_validate_json(text)
+        except ValueError as e:  # runaway or truncated JSON: let callers use their offline fallback
+            raise LLMUnavailable(f"openai returned invalid JSON: {str(e)[:120]}") from e
     try:
         resp = _client().beta.messages.parse(
             model=MODEL, max_tokens=max_tokens, system=system,
