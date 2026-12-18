@@ -278,7 +278,10 @@ def profile() -> Profile:
     frontier = [c.id for c in g.concepts
                 if c.domain in focus and state.get(c.id) in ("unknown", "in_course")
                 and all(state.get(p) == "mastered" for p in parents.get(c.id, []))]
-    quests = sorted(gaps, key=lambda c: (domain.get(c) not in focus, d.get(c, 0))) + sorted(frontier, key=lambda c: d.get(c, 0))
+    from app.learning import planner  # local import: planner doesn't depend on rpg, keep it that way
+    quests = (planner.todays_concepts()  # what today's study plan schedules comes first
+              + sorted(gaps, key=lambda c: (domain.get(c) not in focus, d.get(c, 0)))
+              + sorted(frontier, key=lambda c: d.get(c, 0)))
 
     return Profile(character=ch, hero_class=cls, level=level, xp=xp, xp_into_level=into, xp_for_next=need,
                    stats=stats, items=items, position=events[-1].concept_id if events else None,

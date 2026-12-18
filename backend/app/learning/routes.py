@@ -94,3 +94,45 @@ def rpg_loot_table():
     from app.knowledge.graph import get_graph
     g = get_graph()
     return [rpg.item_for(c.id, g) for c in g.concepts]
+
+
+# ---------- planner ----------
+
+from datetime import date as _date  # noqa: E402
+
+from pydantic import BaseModel as _BaseModel  # noqa: E402
+
+from app.learning import planner  # noqa: E402
+
+
+class ProgressUpdate(_BaseModel):
+    done: bool | None = None
+    estimate_minutes: int | None = None
+    spent_minutes: int | None = None
+    add_minutes: int | None = None  # convenience: log time spent
+
+
+@router.get("/plan", response_model=planner.Plan)
+def get_plan(today: _date | None = None):
+    """`today` is overridable for demos and tests."""
+    return planner.current_plan(today)
+
+
+@router.get("/plan/settings", response_model=planner.PlanSettings)
+def get_plan_settings():
+    return planner.get_settings()
+
+
+@router.put("/plan/settings", response_model=planner.PlanSettings)
+def put_plan_settings(s: planner.PlanSettings):
+    planner.save_settings(s)
+    return s
+
+
+@router.put("/plan/assignments/{assignment_id}", response_model=planner.AssignmentProgress)
+def put_assignment_progress(assignment_id: str, u: ProgressUpdate):
+    get_assignment(assignment_id)  # 404 if unknown
+    spent = u.spent_minutes
+    if u.add_minutes:
+        spent = planner.get_progress().get(assignment_id, planner.AssignmentProgress()).spent_minutes + u.add_minutes
+    return planner.update_progress(assignment_id, done=u.done, estimate_minutes=u.estimate_minutes, spent_minutes=spent)
