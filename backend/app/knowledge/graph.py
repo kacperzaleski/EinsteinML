@@ -1,13 +1,31 @@
 """Concept graph + gap detection. Owner: A."""
 from app.shared import mastery, store
-from app.shared.schemas import ConceptStatus, Course, Graph, GraphView
+from app.shared.schemas import Concept, ConceptStatus, Course, Edge, Graph, GraphView
 
 MASTERED = 0.7
 WEAK = 0.4  # assessed below this = gap, e.g. an interview's missing_concepts (B records score 0)
 
 
 def get_graph() -> Graph:
-    return Graph(**store.load("ontology"))
+    """The shared ontology plus this student's side-quest branches (concepts with domain "side-quest")."""
+    g = Graph(**store.load("ontology"))
+    ids = {c.id for c in g.concepts}
+    edges = {(e.prereq, e.concept) for e in g.edges}
+    for q in store.load("quests", []):
+        for c in q.get("new_concepts", []):
+            if c["id"] not in ids:
+                g.concepts.append(Concept(**c))
+                ids.add(c["id"])
+        for e in q.get("new_edges", []):
+            if (e["prereq"], e["concept"]) not in edges and e["prereq"] in ids and e["concept"] in ids:
+                g.edges.append(Edge(**e))
+                edges.add((e["prereq"], e["concept"]))
+    return g
+
+
+def quest_concepts() -> set[str]:
+    """Concepts on the student's side-quest paths: treated like course concepts, so their prereqs can be gaps."""
+    return {s["concept_id"] for q in store.load("quests", []) for s in q.get("steps", [])}
 
 
 def get_courses() -> list[Course]:
@@ -37,7 +55,7 @@ def view(courses: list[Course] | None = None) -> GraphView:
     graph = get_graph()
     courses = get_courses() if courses is None else courses
     scores = mastery.scores()
-    in_course = {cid for c in courses for cid in c.concept_ids}
+    in_course = {cid for c in courses for cid in c.concept_ids} | quest_concepts()
 
     needed_for: dict[str, list[str]] = {}
     for cid in in_course:

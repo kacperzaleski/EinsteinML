@@ -23,6 +23,8 @@ Provider = Literal["anthropic", "grok"]
 MODEL = os.getenv("EINSTEIN_MODEL", "claude-opus-5-5")
 GROK_MODEL = os.getenv("GROK_MODEL", "grok-4.3")
 GROK_BASE_URL = os.getenv("GROK_BASE_URL", "https://api.grok.com/v1")
+# Server-side web search: xAI's docs show it on grok-4.7; override if a cheaper model supports it.
+GROK_SEARCH_MODEL = os.getenv("GROK_SEARCH_MODEL", "grok-4.7")
 PROVIDER: Provider = "grok" if os.getenv("EINSTEIN_PROVIDER", "anthropic").lower() == "grok" else "anthropic"
 # On a safety decline the API re-runs the request on a fallback model inside the same call.
 _FALLBACK = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
@@ -86,15 +88,19 @@ def _check(resp) -> None:
 
 # --- Grok ---------------------------------------------------------------------------------------
 
-def _grok(system: str, messages: list[dict], effort: str, max_tokens: int, schema: type[BaseModel] | None) -> str:
+def _grok(system: str, messages: list[dict], effort: str, max_tokens: int, schema: type[BaseModel] | None,
+          tools: list[dict] | None = None, model: str | None = None) -> dict:
     body: dict = {
-        "model": GROK_MODEL,
+        "model": model or GROK_MODEL,
         "instructions": system,
         "input": [{"role": m["role"], "content": m["content"]} for m in messages],
         "max_output_tokens": max_tokens,
         "reasoning": {"effort": _GROK_EFFORT.get(effort, "medium")},
         "store": False,
     }
+    if tools:
+        body["tools"] = tools
+        body["include"] = ["no_inline_citations"]
     if schema is not None:
         body["text"] = {"format": {"type": "json_schema", "name": schema.__name__,
                                    "schema": schema.model_json_schema()}}
@@ -106,7 +112,7 @@ def _grok(system: str, messages: list[dict], effort: str, max_tokens: int, schem
     if r.status_code in (401, 402, 403, 429):  # bad key, out of credits, forbidden, rate limited
         raise LLMUnavailable(f"grok unavailable ({r.status_code}): {r.text[:200]}")
     r.raise_for_status()
-    return _grok_text(r.json())
+    return r.json()
 
 
 def _grok_text(data: dict) -> str:
@@ -128,7 +134,7 @@ def complete(system: str, messages: list[dict], effort: str = "medium", max_toke
              provider: Provider | None = None) -> str:
     """messages: [{"role": "user"|"assistant", "content": str}, ...]"""
     if _resolve(provider) == "grok":
-        return _grok(system, messages, effort, max_tokens, schema=None)
+        return _grok_text(_grok(system, messages, effort, max_tokens, schema=None))
     try:
         resp = _client().beta.messages.create(
             model=MODEL, max_tokens=max_tokens, system=system, messages=messages,
@@ -144,7 +150,7 @@ def structured(system: str, prompt: str, schema: type[T], effort: str = "medium"
                provider: Provider | None = None) -> T:
     """One user prompt in, a validated `schema` instance out."""
     if _resolve(provider) == "grok":
-        text = _grok(system, [{"role": "user", "content": prompt}], effort, max_tokens, schema=schema)
+        text = _grok_text(_grok(system, [{"role": "user", "content": prompt}], effort, max_tokens, schema=schema))
         return schema.model_validate_json(text)
     try:
         resp = _client().beta.messages.parse(
@@ -156,3 +162,24 @@ def structured(system: str, prompt: str, schema: type[T], effort: str = "medium"
         raise LLMUnavailable("no valid Anthropic credentials") from e
     _check(resp)
     return resp.parsed_output
+
+
+def web_search(system: str, prompt: str, schema: type[T], allowed_domains: list[str] | None = None,
+               effort: str = "low", max_tokens: int = 8000) -> tuple[T, set[str]]:
+    """Grok with server-side web search. Returns (parsed answer, every URL the search actually visited).
+
+    Callers must keep only URLs in that set: the model may still write a plausible URL it never saw.
+    Needs XAI_API_KEY (no Claude fallback: this is Grok's server-side tool).
+    """
+    if not _grok_key():
+        raise LLMUnavailable("web search needs XAI_API_KEY")
+    tool: dict = {"type": "web_search"}
+    if allowed_domains:
+        tool["allowed_domains"] = allowed_domains[:5]
+    data = _grok(system, [{"role": "user", "content": prompt}], effort, max_tokens, schema=schema,
+                 tools=[tool], model=GROK_SEARCH_MODEL)
+    seen = set(data.get("citations") or [])
+    for item in data.get("output", []):
+        for c in item.get("content", []) if item.get("type") == "message" else []:
+            seen |= {a["url"] for a in c.get("annotations", []) if a.get("type") == "url_citation" and a.get("url")}
+    return schema.model_validate_json(_grok_text(data)), seen

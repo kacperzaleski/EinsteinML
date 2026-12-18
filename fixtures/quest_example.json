@@ -1,0 +1,49 @@
+{
+  "id": "example",
+  "title": "From explainable AI to AI safety",
+  "goal": "I just had the explainable-AI lecture and want to go deeper, toward AI safety",
+  "from_concept": "supervised-learning",
+  "level": "bachelor",
+  "mock": true,
+  "steps": [
+    {"concept_id": "explainable-ai", "title": "What it means to explain a model",
+     "summary": "Before any method, pin down what a good explanation is: who it is for, what it should let them do, and how you would test that it works.",
+     "checkpoint": "Why can a model with high test accuracy still need an explanation before we deploy it?",
+     "resources": [{"kind": "paper", "title": "Towards A Rigorous Science of Interpretable Machine Learning", "url": "https://arxiv.org/abs/1702.08608", "source": "arxiv", "year": 2017, "why": "Short, readable framing of what interpretability should mean and how to evaluate it."}]},
+    {"concept_id": "feature-attribution", "title": "Feature attribution: LIME and SHAP",
+     "summary": "Explain single predictions by asking which input features pushed the output up or down. LIME fits a simple local model; SHAP uses Shapley values from game theory.",
+     "checkpoint": "Explain how SHAP decides how much credit each feature gets for one prediction.",
+     "resources": [{"kind": "paper", "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier (LIME)", "url": "https://arxiv.org/abs/1602.04938", "source": "arxiv", "year": 2016, "why": "The LIME paper; the intuition section is very accessible."},
+                   {"kind": "paper", "title": "A Unified Approach to Interpreting Model Predictions (SHAP)", "url": "https://arxiv.org/abs/1705.07874", "source": "arxiv", "year": 2017, "why": "Shows LIME and others as special cases of Shapley values."}]},
+    {"concept_id": "mechanistic-interpretability", "title": "Looking inside the network",
+     "summary": "Instead of explaining inputs and outputs, reverse-engineer what neurons and circuits inside a network compute, and why features get squeezed into superposition.",
+     "checkpoint": "What is a 'circuit' in a neural network, and why is superposition a problem for finding them?",
+     "resources": [{"kind": "article", "title": "Zoom In: An Introduction to Circuits", "url": "https://distill.pub/2020/circuits/zoom-in/", "source": "web", "year": 2020, "why": "Beautifully illustrated entry point to circuits."},
+                   {"kind": "article", "title": "Toy Models of Superposition", "url": "https://transformer-circuits.pub/2022/toy_model/index.html", "source": "web", "year": 2022, "why": "Why one neuron can mean many things, shown on tiny models."}]},
+    {"concept_id": "rlhf", "title": "Teaching models what we want: RLHF",
+     "summary": "Learn how human preference comparisons train a reward model, and how that reward steers a policy. This is the main alignment technique used for today's language models.",
+     "checkpoint": "Why train a reward model from human comparisons instead of asking humans for numeric scores?",
+     "resources": [{"kind": "paper", "title": "Deep Reinforcement Learning from Human Preferences", "url": "https://arxiv.org/abs/1706.03741", "source": "arxiv", "year": 2017, "why": "The original preference-learning paper."},
+                   {"kind": "paper", "title": "Training language models to follow instructions with human feedback", "url": "https://arxiv.org/abs/2203.02155", "source": "arxiv", "year": 2022, "why": "RLHF applied to language models (InstructGPT)."}]},
+    {"concept_id": "ai-safety", "title": "The AI safety problem map",
+     "summary": "Put it together: reward hacking, side effects, safe exploration, distribution shift and scalable oversight, and where interpretability and RLHF help.",
+     "checkpoint": "Pick one concrete AI safety problem and explain how interpretability could help detect it.",
+     "resources": [{"kind": "paper", "title": "Concrete Problems in AI Safety", "url": "https://arxiv.org/abs/1606.06565", "source": "arxiv", "year": 2016, "why": "The classic map of practical safety problems."}]}
+  ],
+  "new_concepts": [
+    {"id": "explainable-ai", "name": "Explainable AI", "domain": "side-quest", "description": "Making model decisions understandable to people."},
+    {"id": "feature-attribution", "name": "Feature Attribution (LIME, SHAP)", "domain": "side-quest", "description": "Crediting input features for a single prediction."},
+    {"id": "mechanistic-interpretability", "name": "Mechanistic Interpretability", "domain": "side-quest", "description": "Reverse-engineering the circuits inside a network."},
+    {"id": "ai-safety", "name": "AI Safety", "domain": "side-quest", "description": "Making AI systems do what we intend, reliably."}
+  ],
+  "new_edges": [
+    {"prereq": "supervised-learning", "concept": "explainable-ai"},
+    {"prereq": "eval-metrics", "concept": "explainable-ai"},
+    {"prereq": "explainable-ai", "concept": "feature-attribution"},
+    {"prereq": "feature-attribution", "concept": "mechanistic-interpretability"},
+    {"prereq": "transformers", "concept": "mechanistic-interpretability"},
+    {"prereq": "mechanistic-interpretability", "concept": "ai-safety"},
+    {"prereq": "rlhf", "concept": "ai-safety"}
+  ],
+  "created": "2026-12-18T14:00:00"
+}
