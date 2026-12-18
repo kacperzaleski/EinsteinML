@@ -8,6 +8,16 @@ echo A > .agent-role      # or B: see AGENTS.md
 scripts/dev.sh            # http://localhost:5173  (API on :8000/api, docs at :8000/docs)
 ```
 
+## Screenshots
+
+**The path: one map from where you stand to your next deadlines.** Worlds run left to right per course. As a master's student, your bachelor foundations are already cleared on the left, and your hero starts at the first real course topic. Boss towers on the right are your actual Moodle assignments with their due dates.
+
+![Path map](docs/screenshots/path-map.png)
+
+**Drill-down check on an assignment sub-task.** Einstein asks one hard question first. If you can answer it, we don't go deeper. If you can't, it drills into the prerequisites until it finds where to start explaining.
+
+![Drill-down on a sub-task](docs/screenshots/path-drill.png)
+
 LLM credentials: set `EINSTEIN_PROVIDER` and the matching `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `XAI_API_KEY` in `.env`. Without credentials, the app uses offline fallbacks where available.
 
 - **Working with coding agents:** [AGENTS.md](AGENTS.md) (also loaded via CLAUDE.md)
