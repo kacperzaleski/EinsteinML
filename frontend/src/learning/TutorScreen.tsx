@@ -33,7 +33,7 @@ export default function TutorScreen({ params, navigate }: ScreenProps) {
         m.role === "user"
           ? <p key={i} style={{ whiteSpace: "pre-wrap" }}><b>You:</b> {m.content}</p>
           : <div key={i} className="chat-line"><Sprite grid={grandmasterGrid} palette={grandmasterPalette("wise")} size={32} />
-              <p style={{ whiteSpace: "pre-wrap", margin: 0 }}><b>Grandmaster:</b> {m.content}</p></div>
+              <p style={{ whiteSpace: "pre-wrap", margin: 0 }}><b>Einstein:</b> {m.content}</p></div>
       ))}
       <textarea rows={3} style={{ width: "100%" }} value={msg} onChange={(e) => setMsg(e.target.value)} />
       <button disabled={!msg || !aid} onClick={send}>Send</button>

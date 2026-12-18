@@ -41,8 +41,142 @@ const S: Record<string, [Grid, Palette]> = {
     { b: "#8a5a2b", g: "#c48a3f", y: "#f2c14e" }],
 };
 
-export const heroGrid: Grid = ["...hh...", "..hssh..", "...ss...", "..cccc..", ".cccccc.", "..cccc..", "..c..c..", "..b..b.."];
-export const heroPalette = (robe: string): Palette => ({ h: "#4a2e1a", s: "#f1c27d", c: robe, b: "#2a2a2a" });
+// Class heroes, 16x16 like Einstein: chibi proportions, class headgear and signature weapon.
+// Shared letters: S/s skin, E/e eyes, m mouth, K/C/c clothes, b belt, P/p legs, O boots.
+const HERO_COMMON: Palette = {"S": "#f1c27d", "s": "#d9a066", "E": "#1b1b2f", "e": "#ffffff", "m": "#b5654a", "P": "#4a3b2a", "p": "#2a2118", "O": "#3b2a1a", "b": "#6b4226"};
+const HERO_SPRITES: Record<string, { grid: Grid; palette: Palette }> = {
+  sage: {
+    grid: [
+      ".......A......w.",
+      "......AAa....wGw",
+      ".....AAAAa....w.",
+      "....LAAAAAa...W.",
+      "...LAAAAAAAa..W.",
+      "...ASSSSSSSSa.W.",
+      "...ASeESSeESa.W.",
+      "...asSSmmSSsa.W.",
+      "....assssssa..W.",
+      "....KCCCCCCc..W.",
+      "...SKCCCCCCcSSW.",
+      "...sCCCbbCCcs.W.",
+      "....CCCCCCCc..W.",
+      "....CCCCCCCc..W.",
+      "....CCCCCCcc..W.",
+      "...OOO...OOO..W.",
+    ],
+    palette: {"A": "#f2c14e", "a": "#b08a2e", "L": "#fff3c4", "C": "#e8c15a", "c": "#b08a2e", "K": "#fff3c4", "W": "#8a5a2b", "w": "#4ea8de", "G": "#e0faff"},
+  },
+  neuromancer: {
+    grid: [
+      "......aAAa......",
+      ".....aAAAAa.....",
+      "....aAAAAAAa....",
+      "...aAALAAAAAa...",
+      "...AAAAAAAAAA.w.",
+      "...AssssssssAwGw",
+      "...AsgGssgGsA.w.",
+      "...AssssssssA...",
+      "....AssssssA....",
+      "....KCCCCCCc....",
+      "...SKCCCCCCcSS..",
+      "...sCCCbbCCcss..",
+      "....CCCCCCCc....",
+      "....PPPp.PPp....",
+      "....PPp..PPp....",
+      "...OOO...OOO....",
+    ],
+    palette: {"A": "#3b2f5a", "a": "#251d3a", "L": "#6d5a8c", "s": "#7a5a6a", "g": "#b46ef0", "G": "#f0d8ff", "C": "#6d3fa0", "c": "#4a2a70", "K": "#b46ef0", "b": "#f2c14e", "w": "#b46ef0"},
+  },
+  seer: {
+    grid: [
+      "....hHHHHHHh..w.",
+      "...hHHHHHHHHhwGw",
+      "...HHHHHHHHHH.w.",
+      "...AAAAgAAAAA.W.",
+      "...HSSSSSSSSH.W.",
+      "...HSeESSeESH.W.",
+      "...HsSSmmSSsH.W.",
+      "...hHssssssHh.W.",
+      "....h......h..W.",
+      "....KCCCCCCc..W.",
+      "...SKCCCCCCcSSW.",
+      "...sCCCbbCCcs.W.",
+      "....CCCCCCCc..W.",
+      "....CCCCCCCc..W.",
+      "....CCCCCCcc..W.",
+      "...OOO...OOO..W.",
+    ],
+    palette: {"H": "#e8e4d8", "h": "#b9b3a3", "A": "#f2c14e", "g": "#4ea8de", "C": "#4ea8de", "c": "#2f7bb0", "K": "#9be7ff", "b": "#f2c14e", "W": "#c9c9d6", "w": "#9be7ff", "G": "#ffffff"},
+  },
+  summoner: {
+    grid: [
+      "..L.........L...",
+      "..LL.aAAa..LL...",
+      "...LaAAAAAaL....",
+      "...AAAAAAAAAA...",
+      "..aAAAAAAAAAAa..",
+      "...hSSSSSSSSh...",
+      "...hSeESSeESh...",
+      "...hsSSmmSSsh...",
+      "....ssssssss....",
+      "....KCCCCCCc....",
+      "...SKCCCCCCcWWW.",
+      "...sCCCbbCCcWwW.",
+      "....CCCCCCCcWWW.",
+      "....PPPp.PPp....",
+      "....PPp..PPp....",
+      "...OOO...OOO....",
+    ],
+    palette: {"L": "#f4f1de", "A": "#e84a5f", "a": "#a83242", "h": "#2a2a2a", "C": "#e84a5f", "c": "#a83242", "K": "#f4f1de", "b": "#f2c14e", "W": "#4a2e1a", "w": "#f2c14e"},
+  },
+  alchemist: {
+    grid: [
+      "....h.hh.h......",
+      "...hHHHHHHHh....",
+      "...HHHHHHHHHH...",
+      "...AgGAAAAgGA...",
+      "...HSSSSSSSSH...",
+      "...HSeESSeESH...",
+      "...HsSSmmSSsH...",
+      "....ssssssss....",
+      "......SS........",
+      "....KCCCCCCc.W..",
+      "...SKCCCCCCcSwq.",
+      "...sCCCbbCCcsqQ.",
+      "....CCCCCCCc.qq.",
+      "....PPPp.PPp....",
+      "....PPp..PPp....",
+      "...OOO...OOO....",
+    ],
+    palette: {"H": "#6b4226", "h": "#4a2e1a", "A": "#4a2e1a", "g": "#9be7ff", "G": "#e0faff", "C": "#5fd068", "c": "#3e8e41", "K": "#f4f1de", "W": "#c9a06b", "w": "#e0faff", "q": "#5fd068", "Q": "#b8ffb8"},
+  },
+  artificer: {
+    grid: [
+      ".....LAAAa......",
+      "....LAAAAAAa....",
+      "...LAAAAAAAAaWWW",
+      "...aaaaaaaaaaWWW",
+      "...aSSSSSSSSaWWW",
+      "...aSeESSeESa.w.",
+      "...asSSmmSSsa.w.",
+      "....ssssssss..w.",
+      "......SS......w.",
+      "....KCCCCCCc..w.",
+      "...SKCCCCCCcSSw.",
+      "...sCCCbbCCcs.w.",
+      "....CCCCCCCc..w.",
+      "....PPPp.PPp....",
+      "....PPp..PPp....",
+      "...OOO...OOO....",
+    ],
+    palette: {"L": "#d6d6e0", "A": "#9a9aa8", "a": "#6e6e7e", "C": "#f78154", "c": "#c45a32", "K": "#f4c09a", "b": "#4a2e1a", "W": "#8d8d9b", "w": "#8a5a2b"},
+  },
+};
+/** The hero sprite for a class id (falls back to the Rune Sage for unknown ids). */
+export function heroSprite(classId: string | undefined): { grid: Grid; palette: Palette } {
+  const h = HERO_SPRITES[classId ?? ""] ?? HERO_SPRITES.sage;
+  return { grid: h.grid, palette: { ...HERO_COMMON, ...h.palette } };
+}
 
 /** Pixel rects for one grid; runs of same-colored pixels in a row merge into one rect. */
 export function SpriteRects({ grid, palette }: { grid: Grid; palette: Palette }) {
@@ -60,7 +194,8 @@ export function SpriteRects({ grid, palette }: { grid: Grid; palette: Palette })
   return <>{rects}</>;
 }
 
-export function SpriteDefs({ heroColor }: { heroColor: string }) {
+export function SpriteDefs({ heroClass }: { heroClass?: string }) {
+  const hero = heroSprite(heroClass);
   return (
     <defs>
       {Object.entries(S).map(([id, [grid, pal]]) => (
@@ -68,8 +203,8 @@ export function SpriteDefs({ heroColor }: { heroColor: string }) {
           <SpriteRects grid={grid} palette={pal} />
         </symbol>
       ))}
-      <symbol id="spr-hero" viewBox="0 0 8 8" shapeRendering="crispEdges">
-        <SpriteRects grid={heroGrid} palette={heroPalette(heroColor)} />
+      <symbol id="spr-hero" viewBox="0 0 16 16" shapeRendering="crispEdges">
+        <SpriteRects grid={hero.grid} palette={hero.palette} />
       </symbol>
     </defs>
   );

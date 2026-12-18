@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function Mentor({ screen, navigate, event }: Props) {
-  const [name, setName] = useState("Grandmaster Gradien");
+  const [name, setName] = useState("Einstein");
   const [queue, setQueue] = useState<MentorLine[]>([]);
   const [idx, setIdx] = useState(0);
   const [open, setOpen] = useState(false);

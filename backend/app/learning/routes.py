@@ -1,6 +1,8 @@
 """Owner: B."""
 import uuid
 
+from pydantic import BaseModel as _BaseModel
+
 from fastapi import APIRouter, HTTPException
 
 from app.knowledge.routes import get_assignment
@@ -88,6 +90,20 @@ def rpg_create_character(new: rpg.NewCharacter):
     return rpg.profile()
 
 
+class _SpecChange(_BaseModel):
+    spec_id: str
+
+
+@router.put("/rpg/spec", response_model=rpg.Profile)
+def rpg_set_spec(body: _SpecChange):
+    """The Academy: switch specialization any time; progress is kept."""
+    try:
+        rpg.set_spec(body.spec_id)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return rpg.profile()
+
+
 @router.get("/rpg/items", response_model=list[rpg.Item])
 def rpg_loot_table():
     """The item each concept drops when mastered (for map previews)."""
@@ -100,7 +116,7 @@ def rpg_loot_table():
 
 from datetime import date as _date  # noqa: E402
 
-from pydantic import BaseModel as _BaseModel  # noqa: E402
+
 
 from app.learning import planner  # noqa: E402
 

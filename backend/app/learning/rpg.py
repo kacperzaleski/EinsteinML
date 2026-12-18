@@ -26,6 +26,26 @@ ItemKind = Literal["weapon", "armor", "trinket", "tome", "potion"]
 
 # ---------- classes ----------
 
+TalentEffect = Literal["xp_class", "xp_spec", "reveal", "rarity_up"]
+
+
+class Specialization(BaseModel):
+    """Like a sub-class: a sub-track of the class's field. Switch freely at the Academy."""
+    id: str
+    name: str
+    focus: str  # one line: what you get good at
+    concept_ids: list[str]
+    perk: str
+
+
+class Talent(BaseModel):
+    id: str
+    name: str
+    level: int  # unlocks at this hero level
+    effect: TalentEffect
+    description: str
+
+
 class HeroClass(BaseModel):
     id: str
     name: str
@@ -34,6 +54,10 @@ class HeroClass(BaseModel):
     focus_domains: list[str]
     main_stat: Stat
     color: str  # hex, used for the hero sprite
+    role: str = ""  # how this class plays (studies)
+    weapon: str = ""  # signature weapon
+    specs: list[Specialization] = []
+    talents: list[Talent] = []
 
 
 CLASSES = [
@@ -56,8 +80,89 @@ CLASSES = [
               description="Builds golems that sense, plan and move. Their worst enemy: the sim-to-real gap.",
               focus_domains=["physical-ai", "rl"]),
 ]
-CLASS_BY_ID = {c.id: c for c in CLASSES}
 FOCUS_XP_MULT = 1.5
+SPEC_XP_MULT = 2.0
+TALENT_LEVELS: dict[TalentEffect, int] = {"xp_class": 1, "xp_spec": 2, "reveal": 4, "rarity_up": 6}
+
+
+def _spec(id, name, focus, concepts, perk):
+    return Specialization(id=id, name=name, focus=focus, concept_ids=concepts, perk=perk)
+
+
+CLASS_DETAILS: dict[str, dict] = {
+    "sage": dict(
+        role="Patient and precise. Wins with baselines, proofs and honest error bars.", weapon="Rune Staff",
+        talents=["Old Runes", "Discipline", "Ancient Maps", "Runeforged Relics"],
+        specs=[_spec("oracle", "Oracle of Inference", "Probability, estimation and knowing how sure you are.",
+                     ["probability", "statistics", "mle", "bayesian-inference", "cross-validation", "eval-metrics",
+                      "em-algorithm", "linear-regression", "logistic-regression"],
+                     "Sees through noise: every estimate comes with its uncertainty."),
+               _spec("warden", "Forest Warden", "Trees, margins and tabular data that just works.",
+                     ["decision-trees", "ensembles", "knn", "svm", "clustering", "pca", "regularization", "bias-variance"],
+                     "Commands the random forest: many weak learners, one strong verdict.")]),
+    "neuromancer": dict(
+        role="Goes deep. Builds and trains networks, layer by layer, until they learn.", weapon="Neural Orb",
+        talents=["Layered Mind", "Discipline", "Night Vision", "Neural Forging"],
+        specs=[_spec("architect", "Architect", "Network designs: convolutions, recurrence, attention.",
+                     ["mlp", "cnn", "rnn", "attention", "transformers", "autoencoders", "embeddings", "graph-neural-networks"],
+                     "Designs the shape of thought: knows which architecture fits which beast."),
+               _spec("tuner", "Gradient Tuner", "Training itself: losses, gradients and optimizers.",
+                     ["optimization", "gradient-descent", "sgd-optimizers", "backpropagation", "loss-functions",
+                      "regularization", "multivariable-calculus"],
+                     "Feels the loss landscape: never overshoots a valley.")]),
+    "seer": dict(
+        role="Observant. Turns pixels into meaning, and meaning back into pictures.", weapon="Crystal Lens",
+        talents=["Clear Sight", "Discipline", "Far Sight", "Prismatic Gems"],
+        specs=[_spec("lensmaster", "Lensmaster", "Seeing: detection, segmentation, vision transformers.",
+                     ["image-processing", "cnn", "object-detection", "segmentation", "vision-transformers", "clip"],
+                     "Nothing in the frame escapes: every object boxed, every pixel labeled."),
+               _spec("dreamweaver", "Dreamweaver", "Generating: VAEs, GANs and diffusion.",
+                     ["autoencoders", "vae", "gans", "diffusion", "clip"],
+                     "Paints from noise: conjures images that never existed.")]),
+    "summoner": dict(
+        role="A strategist. Binds language spirits to tools and sends them off to act.", weapon="Pact Grimoire",
+        talents=["Pact of Words", "Discipline", "Scrying Familiar", "Bound Artifacts"],
+        specs=[_spec("spiritbinder", "Spiritbinder", "Agents: tools, planning, many agents, evaluation.",
+                     ["tool-use-agents", "agent-planning", "multi-agent-systems", "agent-evals", "mdp", "q-learning"],
+                     "Spirits obey: agents that plan, use tools and check their own work."),
+               _spec("wordsmith", "Wordsmith", "Language models: prompting, retrieval, preference tuning.",
+                     ["language-models", "prompting", "rag", "rlhf", "embeddings", "transformers", "attention"],
+                     "Every word lands: prompts, retrieval and tuning that make oracles truthful.")]),
+    "alchemist": dict(
+        role="An experimenter. Brews models from sequences, cells and molecules.", weapon="Alembic Flask",
+        talents=["Living Reagents", "Discipline", "Field Notes", "Philosopher's Touch"],
+        specs=[_spec("geneweaver", "Geneweaver", "Sequences and proteins: the language of life.",
+                     ["bioinformatics", "biological-sequence-models", "protein-structure", "transformers", "attention"],
+                     "Reads the code of life: folds proteins in the mind's eye."),
+               _spec("cellwright", "Cellwright", "Cells and molecules: single-cell maps, molecular graphs.",
+                     ["single-cell", "molecular-ml", "graph-neural-networks", "clustering", "pca", "statistics"],
+                     "Sorts ten thousand cells before breakfast, then designs a molecule.")]),
+    "artificer": dict(
+        role="A builder. Makes golems that sense, plan and move in the real world.", weapon="Clockwork Hammer",
+        talents=["Steady Hands", "Discipline", "Survey Drone", "Masterwork Gears"],
+        specs=[_spec("golemsmith", "Golemsmith", "Robots: control, state estimation, imitation.",
+                     ["control-theory", "state-estimation", "imitation-learning", "vla-models", "bayesian-inference"],
+                     "Golems that stay upright: steady control, honest state estimates."),
+               _spec("simwalker", "Simwalker", "Learning by doing: RL, world models, sim-to-real.",
+                     ["mdp", "policy-gradient", "q-learning", "world-models", "sim2real"],
+                     "Trains in dreams, wins in reality: crosses the sim-to-real gap.")]),
+}
+
+for _c in CLASSES:
+    _d = CLASS_DETAILS[_c.id]
+    _c.role, _c.weapon, _c.specs = _d["role"], _d["weapon"], _d["specs"]
+    n0, _, n2, n3 = _d["talents"]
+    _c.talents = [
+        Talent(id="xp_class", name=n0, level=1, effect="xp_class",
+               description=f"+50% XP in your home regions."),
+        Talent(id="xp_spec", name="Discipline", level=2, effect="xp_spec",
+               description="Double XP on your specialization's concepts."),
+        Talent(id="reveal", name=n2, level=4, effect="reveal",
+               description="Lifts the fog over every region your specialization needs."),
+        Talent(id="rarity_up", name=n3, level=6, effect="rarity_up",
+               description="Treasures from your specialization drop one rarity tier higher."),
+    ]
+CLASS_BY_ID = {c.id: c for c in CLASSES}
 
 
 class QuizAnswer(BaseModel):
@@ -204,12 +309,14 @@ def item_for(concept_id: str, g: Graph) -> Item:
 class Character(BaseModel):
     name: str = Field(min_length=1, max_length=24)
     class_id: str
+    spec_id: str | None = None
     created: datetime = Field(default_factory=datetime.now)
 
 
 class NewCharacter(BaseModel):
     name: str = Field(min_length=1, max_length=24)
     class_id: str
+    spec_id: str | None = None  # default: the class's first specialization
 
 
 class Profile(BaseModel):
@@ -220,6 +327,9 @@ class Profile(BaseModel):
     xp_into_level: int
     xp_for_next: int
     stats: dict[Stat, int]
+    spec: Specialization | None = None
+    talents_unlocked: list[str] = []  # talent ids
+    revealed_domains: list[str] = []  # fog lifted here by the "reveal" talent
     items: list[Item]
     position: str | None  # concept id the hero stands on (latest activity)
     quests: list[str]  # concept ids worth doing next, best first
@@ -231,9 +341,25 @@ def get_character() -> Character | None:
 
 
 def create_character(new: NewCharacter) -> Character:
-    if new.class_id not in CLASS_BY_ID:
+    cls = CLASS_BY_ID.get(new.class_id)
+    if not cls:
         raise ValueError(f"unknown class {new.class_id}")
-    ch = Character(name=new.name.strip(), class_id=new.class_id)
+    spec_ids = [sp.id for sp in cls.specs]
+    if new.spec_id and new.spec_id not in spec_ids:
+        raise ValueError(f"{cls.name} has no specialization {new.spec_id}")
+    ch = Character(name=new.name.strip(), class_id=new.class_id, spec_id=new.spec_id or spec_ids[0])
+    store.save("character", ch)
+    return ch
+
+
+def set_spec(spec_id: str) -> Character:
+    """Switch specialization at the Academy: free, any time, progress is kept."""
+    ch = get_character()
+    if not ch:
+        raise ValueError("create a character first")
+    if spec_id not in [sp.id for sp in CLASS_BY_ID[ch.class_id].specs]:
+        raise ValueError(f"{CLASS_BY_ID[ch.class_id].name} has no specialization {spec_id}")
+    ch.spec_id = spec_id
     store.save("character", ch)
     return ch
 
@@ -253,10 +379,25 @@ def profile() -> Profile:
     ch = get_character()
     cls = CLASS_BY_ID.get(ch.class_id) if ch else None
     focus = set(cls.focus_domains) if cls else set()
+    spec = next((sp for sp in cls.specs if sp.id == ch.spec_id), cls.specs[0] if cls.specs else None) if cls and ch else None
+    spec_concepts = set(spec.concept_ids) if spec else set()
 
+    # XP in time order: talents unlock as you level, and only boost XP earned after they unlock.
     events = sorted(mastery.events(), key=lambda e: e.at)
-    xp = sum(round(e.score * 50 * (FOCUS_XP_MULT if domain.get(e.concept_id) in focus else 1)) for e in events)
+    xp = 0
+    for e in events:
+        lvl = level_for(xp)[0]
+        mult = 1.0
+        if cls and domain.get(e.concept_id) in focus and lvl >= TALENT_LEVELS["xp_class"]:
+            mult = FOCUS_XP_MULT
+        if e.concept_id in spec_concepts and lvl >= TALENT_LEVELS["xp_spec"]:
+            mult = SPEC_XP_MULT
+        xp += round(e.score * 50 * mult)
     level, into, need = level_for(xp)
+    unlocked = [t.id for t in (cls.talents if cls else []) if level >= t.level]
+    revealed = sorted({domain[c] for c in spec_concepts if c in domain}
+                      | {domain[a] for c in spec_concepts if c in domain for a in kgraph.ancestors(g, c)}) \
+        if "reveal" in unlocked else []
 
     scores = mastery.scores()
     stats = {s: 1 for s in STATS}
@@ -268,7 +409,11 @@ def profile() -> Profile:
 
     mastered = [cid for cid, s in scores.items() if s >= kgraph.MASTERED and cid in domain]
     d = depths(g)
-    items = sorted((item_for(cid, g) for cid in mastered), key=lambda i: -d.get(i.concept_id, 0))
+    items = [item_for(cid, g) for cid in mastered]
+    if "rarity_up" in unlocked:
+        items = [i.model_copy(update={"rarity": RARITIES[min(4, RARITIES.index(i.rarity) + 1)]})
+                 if i.concept_id in spec_concepts else i for i in items]
+    items.sort(key=lambda i: (-RARITIES.index(i.rarity), -d.get(i.concept_id, 0)))
 
     view = kgraph.view()
     state = {s.concept_id: s.state for s in view.statuses}
@@ -285,5 +430,5 @@ def profile() -> Profile:
               + sorted(frontier, key=lambda c: d.get(c, 0)))
 
     return Profile(character=ch, hero_class=cls, level=level, xp=xp, xp_into_level=into, xp_for_next=need,
-                   stats=stats, items=items, position=events[-1].concept_id if events else None,
+                   stats=stats, spec=spec, talents_unlocked=unlocked, revealed_domains=revealed, items=items, position=events[-1].concept_id if events else None,
                    quests=list(dict.fromkeys(quests))[:8])

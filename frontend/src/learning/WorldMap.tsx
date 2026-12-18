@@ -30,7 +30,7 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
 
   // A region is discovered once anything in it is known, or it's the hero's class focus / the start.
   const discovered = useMemo(() => {
-    const s = new Set<string>(["foundations", ...focusDomains]);
+    const s = new Set<string>(["foundations", ...focusDomains, ...profile.revealed_domains]);
     for (const c of view.graph.concepts) if (state[c.id] !== "unknown") s.add(c.domain);
     return s;
   }, [view, state, profile.hero_class]);
@@ -144,7 +144,7 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
           if (d.moved) setT((p) => ({ ...p, x: d.tx + e.clientX - d.x, y: d.ty + e.clientY - d.y }));
         }}
         onPointerUp={() => { window.setTimeout(() => { drag.current = null; }, 0); }}>
-        <SpriteDefs heroColor={profile.hero_class?.color ?? "#f2c14e"} />
+        <SpriteDefs heroClass={profile.hero_class?.id} />
         <rect width="100%" height="100%" fill="#2b4c7e" />
         <g style={{ transform: `translate(${t.x}px, ${t.y}px) scale(${t.k})`, transformOrigin: "0 0", transition: anim ? "transform .5s ease" : "none" }}
           shapeRendering="crispEdges">

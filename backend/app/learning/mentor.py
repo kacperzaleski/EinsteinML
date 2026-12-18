@@ -1,4 +1,4 @@
-"""What Grandmaster Gradien says, and when. Owner: B.
+"""What Einstein, the grandmaster, says, and when. Owner: B.
 
 Rule-based on purpose: it runs on every screen visit, so it must be instant, free and consistent.
 (The LLM roles speak through persona.py.) Each rule fires at most once per trigger (state in the

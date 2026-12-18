@@ -4,7 +4,7 @@ import { api } from "../shared/api";
 import type { Course, GraphView } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
 import { rpgApi, RARITY_COLOR, KIND_ICON, type Item, type Profile, type Stat } from "./rpg";
-import { Sprite, heroGrid, heroPalette } from "./sprites";
+import { Sprite, heroSprite } from "./sprites";
 import WorldMap from "./WorldMap";
 import HeroCreate from "./HeroCreate";
 import { theme } from "./world";
@@ -53,9 +53,9 @@ export default function GameMap({ navigate }: ScreenProps) {
     <div className="game">
       <Mentor key={profile.character.name} screen="map" navigate={navigate} />
       <div className="hud panel">
-        <Sprite grid={heroGrid} palette={heroPalette(cls.color)} size={40} />
+        <Sprite {...heroSprite(cls.id)} size={48} />
         <div>
-          <b>{profile.character.name}</b> <span className="muted">Lv {profile.level} {cls.name}</span>
+          <b>{profile.character.name}</b> <span className="muted">Lv {profile.level} {cls.name}{profile.spec ? ` · ${profile.spec.name}` : ""}</span>
           <div className="xpbar" title={`${profile.xp_into_level} / ${profile.xp_for_next} XP`}>
             <div style={{ width: `${(100 * profile.xp_into_level) / profile.xp_for_next}%` }} />
           </div>
@@ -65,8 +65,14 @@ export default function GameMap({ navigate }: ScreenProps) {
             <span key={s} className={s === cls.main_stat ? "main" : ""}>{s} {profile.stats[s]}</span>
           ))}
         </div>
+        <div className="talent-pips">
+          {cls.talents.map((t) => {
+            const on = profile.talents_unlocked.includes(t.id);
+            return <span key={t.id} className={on ? "on" : ""} title={`${t.name} (Lv ${t.level}): ${t.description}${on ? "" : " · locked"}`}>{on ? "◆" : "◇"}</span>;
+          })}
+        </div>
         <button onClick={() => setBag(true)}>Bag ({profile.items.length})</button>
-        <button className="ghost" onClick={() => setEditHero(true)}>Class</button>
+        <button className="ghost" onClick={() => setEditHero(true)}>Academy</button>
       </div>
 
       <div className="game-body">
