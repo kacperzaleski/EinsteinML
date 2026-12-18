@@ -60,6 +60,7 @@ class MentorState(BaseModel):
     greeted_on: date | None = None
     warned_on: date | None = None
     rested_on: date | None = None
+    onboarded_on: date | None = None  # the 'new face' welcome: once a day, not on every screen
     screens_seen: list[str] = []
 
 
@@ -141,6 +142,10 @@ def speak(req: MentorRequest) -> MentorReply:
 
     profile = rpg.profile()
     if not profile.character:
+        if st.onboarded_on == today:
+            return MentorReply(lines=lines[:MAX_LINES])  # welcomed already today: only event reactions
+        st.onboarded_on = today
+        store.save("mentor", st)
         lines.append(MentorLine(mood="wise", text=f"Ah, a new face. Welcome, apprentice. I am {NAME}, keeper of this realm "
                                                   "of Machine Learning. I'll guide your training, test you, and tell you the truth."))
         lines.append(MentorLine(mood="idle", text="First, tell me where you are with AI and what you want to learn or build. "

@@ -1,5 +1,5 @@
-// Owner: B. Grandmaster Gradien's RPG dialog box. Pops up when he has something new to say on this
-// screen (or reacts to an event); otherwise he waits, minimized, in the corner: click him to ask.
+// Owner: B. Einstein's RPG dialog box. Pops up above the "Ask Einstein" launcher (AgentPanel) when he has
+// something new to say on this screen, or reacts to an event; otherwise it stays hidden. One Einstein, one corner.
 import { useEffect, useRef, useState } from "react";
 import type { ScreenId } from "../App";
 import type { ScreenProps } from "../shared/screen";
@@ -25,7 +25,7 @@ export default function Mentor({ screen, navigate, event }: Props) {
     if (!lines.length) return; // nothing new: stay quiet
     setQueue(lines); setIdx(0); setShown(0); setOpen(true);
   };
-  const ask = (extra: { event?: MentorEvent; ask?: boolean } = {}) =>
+  const ask = (extra: { event?: MentorEvent } = {}) =>
     askMentor(screen, extra).then((r) => { setName(r.name); show(r.lines); }).catch(() => {});
 
   useEffect(() => { ask(event ? { event } : {}); }, [screen, event]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -38,13 +38,7 @@ export default function Mentor({ screen, navigate, event }: Props) {
     return () => window.clearInterval(timer.current);
   }, [open, line]);
 
-  if (!open || !line) {
-    return (
-      <button className="mentor-mini" title={`Ask ${name}`} onClick={() => ask({ ask: true })}>
-        <Sprite grid={grandmasterGrid} palette={grandmasterPalette("idle")} size={48} />
-      </button>
-    );
-  }
+  if (!open || !line) return null; // asking happens through the "Ask Einstein" launcher
 
   const typing = shown < line.text.length;
   const next = () => {

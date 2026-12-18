@@ -60,3 +60,9 @@ def test_deadline_warning_once_per_day():
     assert any(l["mood"] == "worried" and "due in" in l["text"] for l in late)
     again = client.post("/api/mentor", json={"screen": "planner", "today": "2027-01-08"}).json()["lines"]
     assert not any("due in" in l["text"] for l in again)
+
+
+def test_onboarding_welcome_once_a_day_not_on_every_screen():
+    first = client.post("/api/mentor", json={"screen": "map", "today": "2026-12-18"}).json()["lines"]
+    again = client.post("/api/mentor", json={"screen": "planner", "today": "2026-12-18"}).json()["lines"]
+    assert first and "new face" in first[0]["text"] and again == []

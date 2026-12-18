@@ -4,6 +4,7 @@
 finishing the local course setup wizard and preserving parallel Codex changes
 
 ## Done
+- Polish: one Einstein (pop-ups sit above the Ask Einstein launcher, no second portrait, hidden during the tour), welcome once a day, header brand + nav bar aligned with the wide Path screen
 - Quiz v2: multiple choice by default (GET /quiz/{id}/choices: LLM/Grok-generated + cached, demo distractors or borrowed answers offline); typed mode kept as a toggle
 - Quiz: typed answers + "I don't know"; POST /quiz/{id}/grade suggests a rating (LLM, else keyword guess), student confirms Again/Hard/Good/Easy
 - Onboarding: asks current AI experience, learning direction, and an optional personal goal; saves answers to the study profile and uses them in tutor/judge prompts
