@@ -38,10 +38,30 @@
 .bag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
 
 /* planner */
-.planner .settings { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 10px; }
-.planner .settings label { display: flex; align-items: center; gap: 6px; }
+.app-shell { min-height: 100vh; }
+.app-nav { align-items: center; }
+.app-nav select { min-height: 40px; max-width: 190px; cursor: pointer; }
+.app-nav .llm-status { margin-left: auto; align-self: center; font-size: 9px; }
+.next-step-button { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 150px; }
+.next-step-button small { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; opacity: .8; }
+.tour-replay { white-space: nowrap; }
+
+.planner .settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; font-size: 10px; }
+.planner .daily-goal { grid-column: 1 / -1; padding: 14px; background: #1b1b2f; border: 2px solid #11112a; }
+.planner .goal-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.planner .goal-heading h3 { margin: 8px 0 12px; color: var(--accent); }
+.planner .setting-kicker { color: var(--muted); font-size: 9px; letter-spacing: 1px; }
+.planner .goal-stepper, .planner .setting-stepper { display: flex; align-items: center; gap: 8px; }
+.planner .goal-stepper button, .planner .setting-stepper button { min-width: 38px; min-height: 36px; font-size: 15px; }
+.planner .goal-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.planner .goal-presets button { min-width: 78px; }
+.planner .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; background: #1b1b2f; border: 2px solid #11112a; }
+.planner .setting-stepper strong { min-width: 30px; text-align: center; color: var(--accent); }
+.planner .study-days { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.planner .study-days .muted { margin-right: 4px; }
 .planner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 900px) { .planner-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .planner .settings { grid-template-columns: 1fr; } .planner .study-days { grid-column: auto; } }
 .planner-grid .panel { margin: 0; }
 .quest-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 2px dashed #11112a; }
 .quest-row button { margin-left: 4px; padding: 6px 8px; }
@@ -71,6 +91,57 @@
 .caret { animation: pulse .6s steps(2) infinite; }
 .bob-slow { animation: bob 1.6s steps(2) infinite; }
 .chat-line { display: flex; gap: 10px; align-items: flex-start; }
+
+/* Blocking first-run walk-through */
+.tour-shade { position: fixed; z-index: 1000; background: rgba(8, 9, 28, .78); }
+.tour-lock { position: fixed; z-index: 1001; background: transparent; }
+.tour-spotlight { position: fixed; z-index: 1002; border: 3px solid var(--accent); box-shadow: 0 0 0 4px #f2c14e66; border-radius: 4px; pointer-events: none; }
+.tour-card { position: fixed; z-index: 1003; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(700px, calc(100vw - 24px)); max-height: min(42vh, 360px); overflow: auto; display: flex; align-items: center; gap: 16px; padding: 16px; background: #fff8e1; color: #1b1b2f; border: 4px solid #1b1b2f; box-shadow: inset 0 0 0 3px #f2c14e, 0 6px 0 #11112a; }
+.tour-portrait { flex: 0 0 104px; filter: drop-shadow(0 3px 0 #11112a); }
+.tour-copy { flex: 1; min-width: 0; }
+.tour-progress { color: #6d6a8c; font-size: 9px; letter-spacing: 1px; }
+.tour-copy h2 { color: #2e3a87; font-size: 14px; line-height: 1.6; margin: 8px 0; }
+.tour-copy p { font-size: 10px; line-height: 1.9; margin: 6px 0 14px; }
+.tour-controls { display: flex; justify-content: space-between; gap: 8px; }
+.tour-controls button { min-width: 110px; }
+@media (max-width: 600px) {
+  .app-nav { gap: 6px; }
+  .app-nav select { max-width: 130px; }
+  .next-step-button { min-width: 120px; }
+  .next-step-button small { max-width: 150px; }
+  .app-nav .llm-status { display: none; }
+  .tour-card { gap: 8px; padding: 10px; max-height: 38vh; }
+  .tour-portrait { flex-basis: 64px; }
+  .tour-portrait svg { width: 64px; height: 64px; }
+  .tour-copy h2 { font-size: 11px; }
+  .tour-copy p { font-size: 9px; line-height: 1.6; }
+  .tour-controls button { min-width: 82px; }
+}
+
+/* In-game guide chat */
+.game-agent { position: fixed; right: 16px; bottom: 16px; z-index: 25; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.app:has(.game-agent.open) .mentor { display: none; }
+.game-agent-launcher { display: flex; align-items: center; gap: 8px; border: 3px solid #11112a; box-shadow: 0 5px 0 #11112a; }
+.game-agent-window { width: min(390px, calc(100vw - 24px)); height: min(520px, calc(100vh - 110px)); background: #fff8e1; color: #1b1b2f; border: 4px solid #11112a; box-shadow: inset 0 0 0 3px #f2c14e, 0 6px 0 #11112a; display: flex; flex-direction: column; }
+.game-agent-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 3px solid #1b1b2f; }
+.game-agent-head .muted { font-size: 9px; }
+.game-agent-head button { margin-left: auto; padding: 4px 10px; }
+.game-agent-face { display: grid; place-items: center; width: 42px; height: 42px; background: #2e3a87; }
+.game-agent-log { flex: 1; overflow: auto; padding: 10px; font-size: 10px; line-height: 1.7; }
+.game-agent-welcome { display: flex; flex-direction: column; gap: 8px; }
+.game-agent-welcome p { line-height: 1.8; }
+.game-agent-welcome button { text-align: left; font-size: 9px; }
+.game-agent-message { margin: 8px 0; padding: 8px; background: #f2edda; border: 2px solid #c5bfa9; }
+.game-agent-message.user { margin-left: 28px; background: #dcecff; border-color: #8ab4dc; }
+.game-agent-message b { color: #2e3a87; }
+.game-agent-message p { margin: 5px 0 0; white-space: pre-wrap; }
+.game-agent-thinking, .game-agent-offline { color: #6d6a8c; font-size: 9px; padding: 4px 8px; }
+.game-agent-error { color: #8a2f3c; padding: 6px; }
+.game-agent-form { display: flex; align-items: stretch; gap: 6px; padding: 8px; border-top: 3px solid #1b1b2f; }
+.game-agent-form textarea { flex: 1; min-width: 0; resize: vertical; font-size: 10px; color: #1b1b2f; background: white; border-color: #9a98c3; }
+.game-agent-form button { align-self: flex-end; padding: 8px; font-size: 9px; }
+.game-agent-form button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 600px) { .game-agent { right: 8px; bottom: 8px; } .game-agent-window { width: calc(100vw - 16px); } }
 
 /* class sheet (Academy) */
 .class-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0; }
@@ -105,3 +176,16 @@
 /* room under every screen so the fixed Einstein dialog never hides the last controls */
 .app:has(.mentor) { padding-bottom: 200px; }
 .app:has(.mentor-mini) { padding-bottom: 80px; }
+
+/* Course setup review */
+.course-setup { max-width: 980px; margin: 18px auto; }
+.course-setup > p > label, .course-assignment label { display: block; }
+.course-setup input:not([type="checkbox"]), .course-setup textarea { width: 100%; box-sizing: border-box; }
+.course-setup textarea { resize: vertical; }
+.course-setup details { margin: 12px 0; }
+.course-concept-picker { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; max-width: 600px; }
+.course-concept-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 4px 8px; max-height: 170px; overflow: auto; padding: 8px; background: #1b1b2f; border: 2px solid #3a3a5a; }
+.course-assignment { margin: 10px 0; padding: 14px; }
+.course-assignment-head { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(150px, 220px) auto; align-items: end; gap: 10px; }
+.course-card-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 12px; margin: 10px 0; }
+@media (max-width: 680px) { .course-assignment-head { grid-template-columns: 1fr; } }

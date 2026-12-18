@@ -37,7 +37,7 @@ export default function GameMap({ navigate }: ScreenProps) {
   if (!profile.character || editHero)
     return (
       <>
-        <HeroCreate current={profile} onCreated={(p) => { setProfile(p); setEditHero(false); }} />
+        <HeroCreate current={profile} onMoodleImported={() => { void load(); }} onCreated={(p) => { setProfile(p); setEditHero(false); }} />
         <Mentor screen="map" navigate={navigate} />
       </>
     );
@@ -56,6 +56,7 @@ export default function GameMap({ navigate }: ScreenProps) {
         <Sprite {...heroSprite(cls.id)} size={48} />
         <div>
           <b>{profile.character.name}</b> <span className="muted">Lv {profile.level} {cls.name}{profile.spec ? ` · ${profile.spec.name}` : ""}</span>
+          <div className="small muted">🔥 {profile.streak_days}-day study streak</div>
           <div className="xpbar" title={`${profile.xp_into_level} / ${profile.xp_for_next} XP`}>
             <div style={{ width: `${(100 * profile.xp_into_level) / profile.xp_for_next}%` }} />
           </div>

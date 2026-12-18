@@ -13,8 +13,10 @@ export const api = {
   // knowledge (A)
   courses: () => req<T.Course[]>("/courses"),
   graphView: () => req<T.GraphView>("/graph/view"),
+  moodleSync: () => req<{ connected_as: string; imported_courses: number; imported_assignments: number; courses: T.Course[]; notice: string }>("/moodle/sync", { method: "POST" }),
   // learning (B)
   tutor: (body: T.TutorRequest) => post<T.TutorReply>("/tutor", body),
+  gameAgent: (body: T.AgentRequest) => post<T.AgentReply>("/agent", body),
   interviewQuestion: (conceptId: string) => req<T.InterviewQuestion>(`/interview/${conceptId}`),
   interviewJudge: (body: T.InterviewAnswer) => post<T.InterviewResult>("/interview/judge", body),
   quizToday: () => req<T.Card[]>("/quiz/today"),

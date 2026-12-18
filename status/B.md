@@ -1,15 +1,22 @@
 # Status: B (Learning)
 
 ## Doing
-next up: B3 judge calibration
+finishing the local course setup wizard and preserving parallel Codex changes
 
 ## Done
 - Quiz v2: multiple choice by default (GET /quiz/{id}/choices: LLM/Grok-generated + cached, demo distractors or borrowed answers offline); typed mode kept as a toggle
 - Quiz: typed answers + "I don't know"; POST /quiz/{id}/grade suggests a rating (LLM, else keyword guess), student confirms Again/Hard/Good/Easy
+- Onboarding: asks current AI experience, learning direction, and an optional personal goal; saves answers to the study profile and uses them in tutor/judge prompts
+- Course setup: upload syllabus/PDF/HTML/Moodle .mbz, review and edit topics/assignments/due dates, confirm graph mappings, then build the plan and up to 12 starter cards
+- B3: judge rubric has shared 0–5 anchors and the overall score is derived from rubric dimensions; live sample-answer calibration remains unverified
+- B4: POST /api/cards/generate creates 3–5 cards for a concept or linked assignment; missing concepts from interviews get offline-safe cards automatically
+- B5: quiz mastery evidence ramps over three concept reviews; one Good review stays below the mastered threshold
+- B6: solution mode requires two stored teach/hint attempts per assignment; tutor responses stream from the configured LLM provider with an offline fallback
+- B9/B10: RPG profile reports a consecutive study-day streak; interview supports optional browser speech recognition
 - Classes v2: 2 specializations per class (Academy, switch any time), 4 talents at Lv 1/2/4/6 (XP boosts, fog reveal, rarity up), 16x16 class heroes; mentor renamed Einstein (no fake real-person quotes)
 - Grandmaster Gradien: mentor character (persona for tutor/interviewer/judge in learning/persona.py; rule-based guide POST /api/mentor; RPG dialog box on every B screen; reacts to interviews and quizzes; bachelor/master picker in hero creation). World map has a 'side-quest' region (The Wandering Isles).
 - Planner tab (B11): daily minute budget + max new concepts/day, buffer days before each deadline, EDF urgency order, learn prereq gaps before assignment work, rescue hint; map ★ quests come from today's plan. /api/plan*
-- RPG: 6 hero classes (one per track) + personality quiz, item per mastered concept (rarity by prereq depth), XP/levels (1.5x on class focus), stats, quest log; /api/rpg/*
+- RPG: 6 AI learning tracks, item per mastered concept (rarity by prereq depth), XP/levels (1.5x on class focus), stats, study streak, quest log; /api/rpg/*
 - World map (Map tab): one themed region per domain, landmark per concept, roads = prereq edges, fog on undiscovered regions, semantic zoom, click -> interview/tutor via navigate params
 - B2 judge missing_concepts -> MasteryEvent(score=0) -> gap on the graph
 - contract: navigate(screen, params?) (0086b39); ontology +25 concepts in new domains agents/vision/life-science/physical-ai (07f1f89)
@@ -17,12 +24,9 @@ next up: B3 judge calibration
 - scaffold: tutor, interview + judge, SM-2 quiz, placeholder screens
 
 ## Next
-3. B3 judge calibration: 3 sample answers per concept, @llm test that bad < ok < great
-4. B4 POST /api/cards/generate (concept or assignment -> 3-5 cards, provider="grok"); auto-run for missing concepts
-5. B5 quiz mastery weighting: one "Good" must not mark a concept mastered
-6. B6 tutor: solution mode unlocked only after attempts; streaming replies
-7. B9 streaks, B10 voice input for interviews
-8. planner: real per-assignment estimates (A: optional Assignment.estimate_minutes from ingest would help)
+1. Planner: real per-assignment estimates (A: optional Assignment.estimate_minutes from ingest would help)
+2. Select an overview direction from the Camp / War Table / Road mockups and wire it to live data
+3. Optional live-LLM calibration run for the anchored interview judge rubric
 
 ## Blocked
 

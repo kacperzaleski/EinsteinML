@@ -87,6 +87,19 @@ class TutorReply(BaseModel):
     reply: str
 
 
+class AgentRequest(BaseModel):
+    screen: str
+    question: str = Field(min_length=1, max_length=2000)
+    history: list[ChatMessage] = Field(default_factory=list, max_length=12)
+    concept_id: str | None = None
+    assignment_id: str | None = None
+
+
+class AgentReply(BaseModel):
+    reply: str
+    live: bool = True
+
+
 class InterviewQuestion(BaseModel):
     concept_id: str
     question: str

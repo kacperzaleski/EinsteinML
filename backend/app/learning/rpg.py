@@ -3,7 +3,7 @@
 Everything except the chosen character is *derived* from mastery events and the graph, so
 progress can never drift out of sync with what the user actually learned.
 """
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -333,6 +333,7 @@ class Profile(BaseModel):
     items: list[Item]
     position: str | None  # concept id the hero stands on (latest activity)
     quests: list[str]  # concept ids worth doing next, best first
+    streak_days: int = 0
 
 
 def get_character() -> Character | None:
@@ -384,6 +385,14 @@ def profile() -> Profile:
 
     # XP in time order: talents unlock as you level, and only boost XP earned after they unlock.
     events = sorted(mastery.events(), key=lambda e: e.at)
+    active_days = {e.at.date() for e in events}
+    streak_cursor = date.today()
+    if streak_cursor not in active_days:
+        streak_cursor -= timedelta(days=1)  # today's streak remains visible before today's first study session
+    streak_days = 0
+    while streak_cursor in active_days:
+        streak_days += 1
+        streak_cursor -= timedelta(days=1)
     xp = 0
     for e in events:
         lvl = level_for(xp)[0]
@@ -431,4 +440,4 @@ def profile() -> Profile:
 
     return Profile(character=ch, hero_class=cls, level=level, xp=xp, xp_into_level=into, xp_for_next=need,
                    stats=stats, spec=spec, talents_unlocked=unlocked, revealed_domains=revealed, items=items, position=events[-1].concept_id if events else None,
-                   quests=list(dict.fromkeys(quests))[:8])
+                   quests=list(dict.fromkeys(quests))[:8], streak_days=streak_days)

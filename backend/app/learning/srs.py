@@ -20,3 +20,13 @@ def review(card: Card, quality: int, today: date | None = None) -> Card:
 def due(cards: list[Card], today: date | None = None, limit: int = 20) -> list[Card]:
     today = today or date.today()
     return sorted((c for c in cards if c.due <= today), key=lambda c: c.due)[:limit]
+
+
+def mastery_score(quality: int, review_count: int) -> float:
+    """Turn an SRS rating into mastery evidence, requiring repeated reviews to reach mastery.
+
+    A first "Good" (quality 4) scores 0.6, below the graph's 0.7 mastered threshold.
+    Evidence ramps up over three reviews of cards for the same concept.
+    """
+    evidence = min(max(review_count, 1), 3) / 3
+    return 0.5 + (quality / 5 - 0.5) * evidence

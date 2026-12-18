@@ -21,6 +21,11 @@ export interface MasteryEvent { concept_id: string; score: number; source: "quiz
 export interface ChatMessage { role: "user" | "assistant"; content: string }
 export interface TutorRequest { assignment_id: string; message: string; history: ChatMessage[]; mode: "teach" | "hint" | "solution" }
 export interface TutorReply { reply: string }
+export interface AgentRequest {
+  screen: string; question: string; history: ChatMessage[];
+  concept_id?: string; assignment_id?: string;
+}
+export interface AgentReply { reply: string; live: boolean }
 
 export interface InterviewQuestion { concept_id: string; question: string }
 export interface InterviewAnswer { concept_id: string; question: string; explanation: string }

@@ -1,31 +1,35 @@
 """The only place that talks to an LLM. Use complete() for text, structured() for typed JSON.
 
-Two providers:
+Three providers:
 - "anthropic" (default): Claude. Credentials: `ant auth login` once, or ANTHROPIC_API_KEY in .env.
 - "grok": xAI Grok over its REST Responses API. Credentials: XAI_API_KEY in .env.
+- "openai": OpenAI over its REST Responses API. Credentials: OPENAI_API_KEY in .env.
 
-Pick the default with EINSTEIN_PROVIDER, or per call with provider="grok" (good for bulk, cheap work
-such as ingest summaries or quiz generation). If the chosen provider has no credentials, the other
-one is used when it has some, so one key is enough to get a live demo.
+Pick the default with EINSTEIN_PROVIDER, or select a provider per call. If the chosen provider has no
+credentials, another configured provider is used, so one key is enough to get a live demo.
 
 Works without credentials: check available() and fall back to fixture/mock data.
 """
+import json
 import os
 from functools import lru_cache
+from collections.abc import Iterator
 from typing import Literal, TypeVar
 
 import anthropic
 import httpx
 from pydantic import BaseModel
 
-Provider = Literal["anthropic", "grok"]
+Provider = Literal["anthropic", "grok", "openai"]
 
 MODEL = os.getenv("EINSTEIN_MODEL", "claude-opus-5-5")
 GROK_MODEL = os.getenv("GROK_MODEL", "grok-4.3")
 GROK_BASE_URL = os.getenv("GROK_BASE_URL", "https://api.grok.com/v1")
 # Server-side web search: xAI's docs show it on grok-4.7; override if a cheaper model supports it.
 GROK_SEARCH_MODEL = os.getenv("GROK_SEARCH_MODEL", "grok-4.7")
-PROVIDER: Provider = "grok" if os.getenv("EINSTEIN_PROVIDER", "anthropic").lower() == "grok" else "anthropic"
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+_provider = os.getenv("EINSTEIN_PROVIDER", "anthropic").lower()
+PROVIDER: Provider = _provider if _provider in ("anthropic", "grok", "openai") else "anthropic"
 # On a safety decline the API re-runs the request on a fallback model inside the same call.
 _FALLBACK = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
 # Our effort levels -> Grok's reasoning.effort. "xhigh" exists only on grok-4.6+, so cap at "high".
@@ -44,8 +48,15 @@ def _client() -> anthropic.Anthropic:
 
 
 def _anthropic_ok() -> bool:
-    c = _client()
+    try:
+        c = _client()
+    except TypeError:  # no Anthropic API key or CLI credentials configured
+        return False
     return any(getattr(c, k, None) for k in ("api_key", "auth_token", "credentials"))
+
+
+def _openai_key() -> str:
+    return os.getenv("OPENAI_API_KEY", "").strip().strip("\"'")
 
 
 _warned_bad_key = False
@@ -64,15 +75,14 @@ def _grok_key() -> str:
 
 
 def _resolve(provider: Provider | None) -> Provider:
-    """The provider to use: the requested (or default) one, else the other if only it has credentials."""
+    """Use the requested provider, falling back through the other configured providers."""
     want = provider or PROVIDER
-    has = {"anthropic": _anthropic_ok(), "grok": bool(_grok_key())}
-    if has[want]:
-        return want
-    other: Provider = "grok" if want == "anthropic" else "anthropic"
-    if has[other]:
-        return other
-    raise LLMUnavailable("no LLM credentials (set ANTHROPIC_API_KEY or XAI_API_KEY)")
+    has = {"anthropic": _anthropic_ok(), "grok": bool(_grok_key()), "openai": bool(_openai_key())}
+    order = [want, *(p for p in ("anthropic", "grok", "openai") if p != want)]
+    for candidate in order:
+        if has[candidate]:
+            return candidate
+    raise LLMUnavailable("no LLM credentials (set ANTHROPIC_API_KEY, XAI_API_KEY, or OPENAI_API_KEY)")
 
 
 def available(provider: Provider | None = None) -> bool:
@@ -87,7 +97,8 @@ def available(provider: Provider | None = None) -> bool:
 def active_model(provider: Provider | None = None) -> str:
     """Model id a call would use right now, e.g. for /api/health."""
     try:
-        return GROK_MODEL if _resolve(provider) == "grok" else MODEL
+        active = _resolve(provider)
+        return {"grok": GROK_MODEL, "openai": OPENAI_MODEL, "anthropic": MODEL}[active]
     except LLMUnavailable:
         return MODEL
 
@@ -138,13 +149,52 @@ def _grok_text(data: dict) -> str:
     return "".join(parts)
 
 
+# --- OpenAI -------------------------------------------------------------------------------------
+
+def _openai(system: str, messages: list[dict], max_tokens: int,
+            schema: type[BaseModel] | None = None) -> dict:
+    body: dict = {
+        "model": OPENAI_MODEL,
+        "instructions": system,
+        "input": [{"role": m["role"], "content": m["content"]} for m in messages],
+        "max_output_tokens": max_tokens,
+        "store": False,
+    }
+    if schema is not None:
+        body["text"] = {"format": {"type": "json_schema", "name": schema.__name__,
+                                    "schema": schema.model_json_schema()}}
+    try:
+        r = httpx.post("https://api.openai.com/v1/responses", json=body, timeout=300,
+                       headers={"Authorization": f"Bearer {_openai_key()}"})
+    except httpx.HTTPError as e:
+        raise LLMUnavailable(f"openai request failed: {e}") from e
+    if r.status_code >= 400:
+        raise LLMUnavailable(f"openai error {r.status_code}: {r.text[:300]}")
+    return r.json()
+
+
+def _openai_text(data: dict) -> str:
+    parts = [c.get("text", "")
+             for item in data.get("output", []) if item.get("type") == "message"
+             for c in item.get("content", []) if c.get("type") == "output_text"]
+    refusals = [c.get("refusal", "")
+                for item in data.get("output", []) if item.get("type") == "message"
+                for c in item.get("content", []) if c.get("type") == "refusal"]
+    if not parts and refusals:
+        raise LLMUnavailable("model declined the request")
+    return "".join(parts)
+
+
 # --- Public API ---------------------------------------------------------------------------------
 
 def complete(system: str, messages: list[dict], effort: str = "medium", max_tokens: int = 16000,
              provider: Provider | None = None) -> str:
     """messages: [{"role": "user"|"assistant", "content": str}, ...]"""
-    if _resolve(provider) == "grok":
+    active = _resolve(provider)
+    if active == "grok":
         return _grok_text(_grok(system, messages, effort, max_tokens, schema=None))
+    if active == "openai":
+        return _openai_text(_openai(system, messages, max_tokens))
     try:
         resp = _client().beta.messages.create(
             model=MODEL, max_tokens=max_tokens, system=system, messages=messages,
@@ -156,11 +206,73 @@ def complete(system: str, messages: list[dict], effort: str = "medium", max_toke
     return "".join(b.text for b in resp.content if b.type == "text")
 
 
+def _responses_stream(url: str, key: str, body: dict) -> Iterator[str]:
+    body["stream"] = True
+    try:
+        with httpx.stream("POST", url, json=body, timeout=300,
+                          headers={"Authorization": f"Bearer {key}"}) as response:
+            if response.status_code >= 400:
+                detail = response.read().decode(errors="replace")[:300]
+                raise LLMUnavailable(f"stream request failed {response.status_code}: {detail}")
+            for line in response.iter_lines():
+                if not line.startswith("data:"):
+                    continue
+                raw = line[5:].strip()
+                if not raw or raw == "[DONE]":
+                    continue
+                try:
+                    event = json.loads(raw)
+                except json.JSONDecodeError:
+                    continue
+                event_type = event.get("type", "")
+                if event_type in ("response.output_text.delta", "output_text.delta"):
+                    delta = event.get("delta", "")
+                    if delta:
+                        yield delta
+                elif event_type in ("response.failed", "error"):
+                    raise LLMUnavailable("model stream failed")
+    except httpx.HTTPError as e:
+        raise LLMUnavailable(f"stream request failed: {e}") from e
+
+
+def stream_complete(system: str, messages: list[dict], effort: str = "medium", max_tokens: int = 16000,
+                    provider: Provider | None = None) -> Iterator[str]:
+    """Yield generated text deltas from the selected provider."""
+    active = _resolve(provider)
+    if active == "anthropic":
+        try:
+            with _client().beta.messages.stream(
+                model=MODEL, max_tokens=max_tokens, system=system, messages=messages,
+                output_config={"effort": effort}, **_FALLBACK,
+            ) as response:
+                yield from response.text_stream
+        except (anthropic.AuthenticationError, TypeError) as e:
+            raise LLMUnavailable("no valid Anthropic credentials") from e
+        return
+
+    request = {
+        "model": GROK_MODEL if active == "grok" else OPENAI_MODEL,
+        "instructions": system,
+        "input": [{"role": m["role"], "content": m["content"]} for m in messages],
+        "max_output_tokens": max_tokens,
+        "store": False,
+    }
+    if active == "grok":
+        request["reasoning"] = {"effort": _GROK_EFFORT.get(effort, "medium")}
+        yield from _responses_stream(f"{GROK_BASE_URL}/responses", _grok_key(), request)
+    else:
+        yield from _responses_stream("https://api.openai.com/v1/responses", _openai_key(), request)
+
+
 def structured(system: str, prompt: str, schema: type[T], effort: str = "medium", max_tokens: int = 16000,
                provider: Provider | None = None) -> T:
     """One user prompt in, a validated `schema` instance out."""
-    if _resolve(provider) == "grok":
+    active = _resolve(provider)
+    if active == "grok":
         text = _grok_text(_grok(system, [{"role": "user", "content": prompt}], effort, max_tokens, schema=schema))
+        return schema.model_validate_json(text)
+    if active == "openai":
+        text = _openai_text(_openai(system, [{"role": "user", "content": prompt}], max_tokens, schema=schema))
         return schema.model_validate_json(text)
     try:
         resp = _client().beta.messages.parse(

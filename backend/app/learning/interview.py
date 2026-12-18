@@ -6,11 +6,21 @@ from app.learning import persona
 from app.shared import llm
 from app.shared.schemas import InterviewAnswer, InterviewQuestion, InterviewResult, Rubric
 
-JUDGE_TASK = """Grade the apprentice's spoken explanation of one concept.
-Score each rubric dimension 0-5: correctness, completeness, clarity, terminology.
-score = overall 0..1. feedback = 2-4 sentences, concrete, addressed to the apprentice in your voice.
-missing_concepts = ids of prerequisite or related concepts the explanation shows they don't understand,
-chosen ONLY from this list: {ids}"""
+JUDGE_TASK = """Grade the apprentice's explanation of one concept using the same evidence standard every time.
+
+Score each rubric dimension from 0 to 5 using these anchors:
+0 = no relevant understanding shown, or answer is absent.
+1 = mostly incorrect; isolated relevant words do not count as understanding.
+2 = some correct pieces, but a major misconception or missing core idea remains.
+3 = basically correct explanation of the central idea, with limited detail or a small omission.
+4 = correct, clear explanation with useful detail; only a minor omission or imprecision.
+5 = accurate, complete for the question, and precise, including important assumptions or nuance.
+
+Judge the substance, not answer length, confidence, writing polish, or use of Einstein's voice. A short answer can earn 5
+when it fully answers the question. Use the same anchors for every concept and study level.
+Set score to the arithmetic mean of the four rubric dimensions divided by 5 (a value from 0 to 1).
+feedback = 2-4 concrete sentences addressed to the apprentice in your voice; explain the strongest point and the main next step.
+missing_concepts = prerequisite or related concept ids the explanation shows they don't understand, chosen ONLY from this list: {ids}."""
 
 
 class _Q(BaseModel):
@@ -42,4 +52,8 @@ def judge(ans: InterviewAnswer) -> InterviewResult:
         schema=InterviewResult,
     )
     res.concept_id = ans.concept_id
+    # Keep the displayed overall score consistent with the rubric even if the model's
+    # independently generated score drifts from its dimension ratings.
+    res.score = sum((res.rubric.correctness, res.rubric.completeness,
+                     res.rubric.clarity, res.rubric.terminology)) / 20
     return res

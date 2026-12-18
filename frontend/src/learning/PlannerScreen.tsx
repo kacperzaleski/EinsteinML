@@ -9,12 +9,17 @@ import Mentor from "./Mentor";
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const KIND_ICON = { review: "🔁", learn: "📖", work: "⚒" };
+const DAILY_GOALS = [30, 60, 90, 120];
 
 export default function PlannerScreen({ navigate }: ScreenProps) {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [names, setNames] = useState<Record<string, string>>({});
   const [err, setErr] = useState("");
-  const load = useCallback(() => { planApi.plan().then(setPlan).catch((e) => setErr(String(e))); }, []);
+  const [settingsErr, setSettingsErr] = useState("");
+  const [savingSettings, setSavingSettings] = useState(false);
+  const load = useCallback(async () => {
+    try { setPlan(await planApi.plan()); } catch (e) { setErr(String(e)); }
+  }, []);
   useEffect(() => {
     load();
     api.graphView().then((v) => setNames(Object.fromEntries(v.graph.concepts.map((c) => [c.id, c.name]))));
@@ -23,7 +28,12 @@ export default function PlannerScreen({ navigate }: ScreenProps) {
   if (!plan) return <div className="panel">planning…</div>;
 
   const s = plan.settings;
-  const save = async (patch: Partial<PlanSettings>) => { await planApi.saveSettings({ ...s, ...patch }); load(); };
+  const save = async (patch: Partial<PlanSettings>) => {
+    setSavingSettings(true); setSettingsErr("");
+    try { await planApi.saveSettings({ ...s, ...patch }); await load(); }
+    catch (e) { setSettingsErr(String(e)); }
+    finally { setSavingSettings(false); }
+  };
   const act = (i: PlanItem) => {
     if (i.kind === "review") navigate("quiz");
     else if (i.kind === "learn") navigate("interview", { conceptId: i.concept_id ?? undefined });
@@ -38,21 +48,65 @@ export default function PlannerScreen({ navigate }: ScreenProps) {
     <div className="planner">
       <Mentor screen="planner" navigate={navigate} />
       <div className="panel settings">
-        <label>Time per day <input type="range" min={15} max={300} step={15} value={s.daily_minutes}
-          onChange={(e) => save({ daily_minutes: +e.target.value })} /> <b>{fmtMin(s.daily_minutes)}</b></label>
-        <label>Buffer before deadlines <input type="range" min={0} max={7} value={s.buffer_days}
-          onChange={(e) => save({ buffer_days: +e.target.value })} /> <b>{s.buffer_days}d</b></label>
-        <label>New concepts / day <input type="range" min={1} max={6} value={s.max_new_concepts}
-          onChange={(e) => save({ max_new_concepts: +e.target.value })} /> <b>{s.max_new_concepts}</b></label>
-        <span>
+        <section className="daily-goal">
+          <div className="goal-heading">
+            <div><span className="setting-kicker">DAILY LEARNING GOAL</span><h3>{fmtMin(s.daily_minutes)} a day</h3></div>
+            <div className="goal-stepper" aria-label="Adjust daily study time">
+              <button className="ghost" disabled={savingSettings || s.daily_minutes <= 15}
+                aria-label="Decrease daily study time by 15 minutes"
+                onClick={() => save({ daily_minutes: Math.max(15, s.daily_minutes - 15) })}>−</button>
+              <button className="ghost" disabled={savingSettings || s.daily_minutes >= 600}
+                aria-label="Increase daily study time by 15 minutes"
+                onClick={() => save({ daily_minutes: Math.min(600, s.daily_minutes + 15) })}>+</button>
+            </div>
+          </div>
+          <div className="goal-presets" aria-label="Daily study time presets">
+            {DAILY_GOALS.map((minutes) => (
+              <button key={minutes} className={s.daily_minutes === minutes ? "" : "ghost"}
+                disabled={savingSettings} aria-pressed={s.daily_minutes === minutes}
+                onClick={() => save({ daily_minutes: minutes })}>{fmtMin(minutes)}</button>
+            ))}
+          </div>
+        </section>
+
+        <div className="setting-row">
+          <div><b>New concepts</b><div className="small muted">Maximum each day</div></div>
+          <div className="setting-stepper">
+            <button className="ghost" disabled={savingSettings || s.max_new_concepts <= 1}
+              aria-label="Fewer new concepts per day"
+              onClick={() => save({ max_new_concepts: Math.max(1, s.max_new_concepts - 1) })}>−</button>
+            <strong>{s.max_new_concepts}</strong>
+            <button className="ghost" disabled={savingSettings || s.max_new_concepts >= 8}
+              aria-label="More new concepts per day"
+              onClick={() => save({ max_new_concepts: Math.min(8, s.max_new_concepts + 1) })}>+</button>
+          </div>
+        </div>
+
+        <div className="setting-row">
+          <div><b>Deadline buffer</b><div className="small muted">Days before each deadline</div></div>
+          <div className="setting-stepper">
+            <button className="ghost" disabled={savingSettings || s.buffer_days <= 0}
+              aria-label="Decrease deadline buffer"
+              onClick={() => save({ buffer_days: Math.max(0, s.buffer_days - 1) })}>−</button>
+            <strong>{s.buffer_days}d</strong>
+            <button className="ghost" disabled={savingSettings || s.buffer_days >= 14}
+              aria-label="Increase deadline buffer"
+              onClick={() => save({ buffer_days: Math.min(14, s.buffer_days + 1) })}>+</button>
+          </div>
+        </div>
+
+        <div className="study-days">
+          <span className="small muted">Study days</span>
           {WEEKDAYS.map((w, i) => (
-            <button key={w} className={s.study_weekdays.includes(i) ? "" : "ghost"} style={{ padding: "4px 6px", marginRight: 2 }}
+            <button key={w} className={s.study_weekdays.includes(i) ? "" : "ghost"} disabled={savingSettings}
+              aria-pressed={s.study_weekdays.includes(i)}
               onClick={() => save({ study_weekdays: s.study_weekdays.includes(i) ? s.study_weekdays.filter((d) => d !== i) : [...s.study_weekdays, i].sort() })}>
               {w}
             </button>
           ))}
-        </span>
+        </div>
       </div>
+      {settingsErr && <p className="small" style={{ color: "var(--warn)" }}>{settingsErr}</p>}
 
       {(plan.warnings.length > 0 || plan.rescue) && (
         <div className="panel" style={{ borderColor: "var(--gap)" }}>

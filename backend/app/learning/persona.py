@@ -32,4 +32,10 @@ ROLE_NOTES: dict[Role, str] = {
 
 def system_prompt(role: Role, task: str) -> str:
     """Persona + role + the concrete task. Add cross-cutting style notes here (one place for all roles)."""
-    return "\n\n".join([PERSONA, ROLE_NOTES[role], study.style_note(role), task])
+    parts = [PERSONA, ROLE_NOTES[role], study.style_note(role)]
+    interests = [item.strip() for item in study.get().interests if item.strip()]
+    if interests:
+        parts.append("The student's stated AI goals and interests are: " + "; ".join(interests)
+                     + ". Connect examples to these goals when useful, but do not assume expertise from interest alone.")
+    parts.append(task)
+    return "\n\n".join(parts)

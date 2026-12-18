@@ -23,7 +23,7 @@ export interface Profile {
   character: Character | null; hero_class: HeroClass | null;
   level: number; xp: number; xp_into_level: number; xp_for_next: number;
   stats: Record<Stat, number>; items: Item[]; position: string | null; quests: string[];
-  spec: Specialization | null; talents_unlocked: string[]; revealed_domains: string[];
+  spec: Specialization | null; talents_unlocked: string[]; revealed_domains: string[]; streak_days: number;
 }
 
 export const RARITY_COLOR: Record<Rarity, string> = {

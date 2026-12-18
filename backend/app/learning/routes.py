@@ -5,15 +5,24 @@ import uuid
 from pydantic import BaseModel as _BaseModel
 
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import StreamingResponse
 
+from app.knowledge.graph import get_graph
 from app.knowledge.routes import get_assignment
-from app.learning import interview, quiz_choices, quiz_grade, rpg, srs, tutor
+from app.learning import cards as learning_cards, interview, moodle, quiz_choices, quiz_grade, rpg, srs, tutor
 from app.shared import mastery, store
-from app.shared.schemas import (Card, InterviewAnswer, InterviewQuestion, InterviewResult,
-                                MasteryEvent, Review, TutorReply, TutorRequest)
+from app.shared.schemas import (AgentReply, AgentRequest, Card, InterviewAnswer, InterviewQuestion,
+                                InterviewResult, MasteryEvent, Review, TutorReply, TutorRequest)
 
 log = logging.getLogger(__name__)
 router = APIRouter(tags=["learning"])
+router.include_router(moodle.router)
+
+
+@router.post("/agent", response_model=AgentReply)
+def ask_game_agent(req: AgentRequest):
+    from app.learning import game_agent
+    return game_agent.reply(req)
 
 
 def _cards() -> list[Card]:
@@ -22,7 +31,33 @@ def _cards() -> list[Card]:
 
 @router.post("/tutor", response_model=TutorReply)
 def tutor_reply(req: TutorRequest):
-    return tutor.reply(req, get_assignment(req.assignment_id))
+    assignment = _prepare_tutor_request(req)
+    return tutor.reply(req, assignment)
+
+
+@router.post("/tutor/stream")
+def tutor_reply_stream(req: TutorRequest):
+    assignment = _prepare_tutor_request(req)
+    return StreamingResponse(tutor.reply_stream(req, assignment),
+                             media_type="text/plain; charset=utf-8")
+
+
+def _prepare_tutor_request(req: TutorRequest):
+    assignment = get_assignment(req.assignment_id)
+    attempts = tutor.attempt_count(req.assignment_id)
+    if req.mode == "solution":
+        if attempts < 2:
+            raise HTTPException(403, "Try at least two tutor prompts in teach or hint mode before unlocking the solution.")
+    elif req.message.strip():
+        tutor.record_attempt(req.assignment_id)
+    return assignment
+
+
+@router.get("/tutor/status/{assignment_id}")
+def tutor_status(assignment_id: str):
+    get_assignment(assignment_id)
+    attempts = tutor.attempt_count(assignment_id)
+    return {"attempts": attempts, "solution_unlocked": attempts >= 2}
 
 
 @router.get("/interview/{concept_id}", response_model=InterviewQuestion)
@@ -38,6 +73,12 @@ def interview_judge(ans: InterviewAnswer):
     for cid in res.missing_concepts:
         if cid != res.concept_id:
             mastery.record(MasteryEvent(concept_id=cid, score=0.0, source="interview"))
+            concept = next((c for c in get_graph().concepts if c.id == cid), None)
+            if concept:
+                try:
+                    learning_cards.ensure_concept_cards(concept)
+                except Exception as e:
+                    log.warning("auto card generation failed for %s (%s)", cid, e)
     return res
 
 
@@ -53,7 +94,10 @@ def quiz_review(card_id: str, review: Review):
         if c.id == card_id:
             cards[i] = srs.review(c, review.quality)
             store.save("cards", cards)
-            mastery.record(MasteryEvent(concept_id=c.concept_id, score=review.quality / 5, source="quiz"))
+            prior_reviews = sum(1 for e in mastery.events()
+                                if e.concept_id == c.concept_id and e.source == "quiz")
+            score = srs.mastery_score(review.quality, prior_reviews + 1)
+            mastery.record(MasteryEvent(concept_id=c.concept_id, score=score, source="quiz"))
             return cards[i]
     raise HTTPException(404, "card not found")
 
@@ -86,6 +130,22 @@ def add_card(card: Card):
     card.id = card.id or uuid.uuid4().hex[:8]
     store.append("cards", card)
     return card
+
+
+@router.post("/cards/generate", response_model=learning_cards.GeneratedCards)
+def generate_cards(req: learning_cards.GenerateRequest):
+    if req.concept_id:
+        concept = next((c for c in get_graph().concepts if c.id == req.concept_id), None)
+        if not concept:
+            raise HTTPException(404, "concept not found")
+        generated, source = learning_cards.for_concept(concept, req.count)
+    else:
+        assignment = get_assignment(req.assignment_id)
+        try:
+            generated, source = learning_cards.for_assignment(assignment, req.count)
+        except ValueError as e:
+            raise HTTPException(422, str(e)) from e
+    return learning_cards.GeneratedCards(cards=generated, source=source)
 
 
 @router.post("/mastery", response_model=MasteryEvent)

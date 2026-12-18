@@ -143,8 +143,8 @@ def speak(req: MentorRequest) -> MentorReply:
     if not profile.character:
         lines.append(MentorLine(mood="wise", text=f"Ah, a new face. Welcome, apprentice. I am {NAME}, keeper of this realm "
                                                   "of Machine Learning. I'll guide your training, test you, and tell you the truth."))
-        lines.append(MentorLine(mood="idle", text="First, who are you? Pick a class below, or take my little quiz and "
-                                                  "I'll read your nature."))
+        lines.append(MentorLine(mood="idle", text="First, tell me where you are with AI and what you want to learn or build. "
+                                                  "I'll suggest a track and tune my explanations to your starting point."))
         return MentorReply(lines=lines[:MAX_LINES])
 
     hero = profile.character.name
