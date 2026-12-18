@@ -7,6 +7,7 @@ from app.shared import llm
 
 def _client(monkeypatch):
     monkeypatch.setattr(llm, "available", lambda *a, **k: False)
+    monkeypatch.setattr(path, "MOODLE_DERIVED", path.store.FIXTURES / "no-such-file.json")  # tests use the demo fixture
     return TestClient(app)
 
 

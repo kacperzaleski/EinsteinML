@@ -21,8 +21,79 @@ PASS = 0.6
 _DRILLS: dict[str, dict] = {}
 
 
+MOODLE_DERIVED = store.DATA / "variants" / "v3_submit.json"  # from the earlier Moodle download, no login
+OPEN_DELIVERABLES = 4
+_cache: dict = {}
+
+
 def demo() -> dict:
+    """Real courses from the downloaded Moodle data when present, else the committed demo fixture."""
+    if MOODLE_DERIVED.exists():
+        mtime = MOODLE_DERIVED.stat().st_mtime
+        if _cache.get("mtime") != mtime:
+            try:
+                _cache.update(mtime=mtime, data=_from_moodle(json.loads(MOODLE_DERIVED.read_text(encoding="utf-8"))))
+            except (KeyError, TypeError, ValueError):
+                _cache.update(mtime=mtime, data=None)
+        if _cache.get("data"):
+            return _cache["data"]
     return json.loads((store.FIXTURES / "path_demo.json").read_text(encoding="utf-8"))
+
+
+def _words(text: str) -> list[str]:
+    stop = {"the", "and", "for", "with", "from", "that", "this", "into", "are", "its", "what", "how", "why"}
+    return [w for w in re.findall(r"[A-Za-z][A-Za-z-]{3,}", text.lower()) if w not in stop]
+
+
+def _from_moodle(v: dict) -> dict:
+    """View C data (courses, lectures, topics, assignments split into tasks, question bank) -> path shape."""
+    today = v.get("today") or ""
+    courses = {c["key"]: c for c in v["courses"]}
+    lectures = {lec["id"]: lec for lec in v["lectures"]}
+    raw = {t["id"]: t for t in v["topics"]}
+    qbank = v.get("questions") or {}
+
+    def open_(a):
+        return a.get("tasks") and a.get("due") and a["due"][:10] >= today and not a.get("submitted")
+    pick = sorted((a for a in v["assignments"] if open_(a)), key=lambda a: a["due"])[:OPEN_DELIVERABLES]
+    if not pick:  # nothing open: show the latest ones instead of an empty map
+        pick = sorted((a for a in v["assignments"] if a.get("tasks") and a.get("due")), key=lambda a: a["due"])[-OPEN_DELIVERABLES:]
+
+    deliverables, needed = [], set()
+    for a in pick:
+        course = courses.get(a["course"], {})
+        subs = []
+        for i, t in enumerate(a["tasks"]):
+            tids = [x for x in t.get("topics", []) if x in raw]
+            needed.update(tids)
+            subs.append({"id": f"{a['id']}-{i + 1}", "title": t["title"], "points": t.get("pts", ""), "topic_ids": tids})
+        kind = "exercise" if a.get("type") == "checkmark" else a.get("type") if a.get("type") in ("quiz", "presentation", "exam", "lab") else "assignment"
+        deliverables.append({"id": a["id"], "title": f"{course.get('title', a['course'])}: {a['name']}", "kind": kind,
+                             "due": a["due"][:10], "url": a.get("url"), "subtasks": subs})
+
+    keep, stack = set(), list(needed)  # only topics these deliverables reach
+    while stack:
+        tid = stack.pop()
+        if tid in keep or tid not in raw:
+            continue
+        keep.add(tid)
+        stack.extend(raw[tid].get("pre", []))
+
+    topics = []
+    for tid in sorted(keep):
+        t = raw[tid]
+        qs = qbank.get(tid) or []
+        q = next((x for x in qs if x.get("t") == "mc"), None) or (qs[0] if qs else None)
+        if q and q.get("t") == "mc":
+            hard, model = q["q"], q["o"][q["a"]] if isinstance(q.get("a"), int) and q["a"] < len(q.get("o", [])) else ""
+        elif q:
+            hard, model = q["q"], q.get("m", "")
+        else:
+            hard, model = f"Explain {t['name']}: what it is, how it works, and where it shows up in your assignment.", ""
+        lec = lectures.get(t.get("lec"), {})
+        topics.append({"id": tid, "name": t["name"], "lecture": lec.get("title"), "prereqs": [p for p in t.get("pre", []) if p in keep],
+                       "question_hard": hard, "keywords": (_words(model) or _words(t["name"]))[:5]})
+    return {"course": {"id": "moodle", "title": "Your Moodle courses"}, "deliverables": deliverables, "topics": topics}
 
 
 def _topics(d: dict) -> dict[str, dict]:
