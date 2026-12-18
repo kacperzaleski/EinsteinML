@@ -7,9 +7,11 @@ import GameMap from "./learning/GameMap";
 import QuizScreen from "./learning/QuizScreen";
 import InterviewScreen from "./learning/InterviewScreen";
 import TutorScreen from "./learning/TutorScreen";
+import PlannerScreen from "./learning/PlannerScreen";
 
 const SCREENS = {
   map: { label: "Map", el: GameMap },
+  planner: { label: "Planner", el: PlannerScreen },
   graph: { label: "Skill Tree", el: GraphView },
   quiz: { label: "Daily Quiz", el: QuizScreen },
   interview: { label: "Interview", el: InterviewScreen },
