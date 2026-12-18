@@ -1,0 +1,43 @@
+{
+  "course_id": "pm",
+  "course": "Probabilistic Models (demo)",
+  "deliverables": [
+    {"id": "a3", "title": "Assignment 3: EM for Gaussian mixtures", "kind": "assignment", "due": "2026-12-22",
+     "subtasks": [
+       {"id": "a3-1", "title": "Derive the E-step responsibilities", "points": 10, "topic_ids": ["em-algorithm", "latent-variables"]},
+       {"id": "a3-2", "title": "Show the EM lower bound never decreases", "points": 10, "topic_ids": ["elbo"]}
+     ]},
+    {"id": "ex4", "title": "Exercise 4: present task 2b", "kind": "exercise", "due": "2026-12-21",
+     "subtasks": [
+       {"id": "ex4-2b", "title": "Task 2b: MLE of a multivariate Gaussian", "points": 5, "topic_ids": ["mle-gaussian"]}
+     ]}
+  ],
+  "topics": [
+    {"id": "probability-basics", "name": "Probability basics", "lecture": "L1", "prereqs": [],
+     "question_hard": "State the sum and product rules and use them to derive Bayes' theorem.", "keywords": ["sum", "product", "bayes", "conditional", "marginal"]},
+    {"id": "variance", "name": "Variance", "lecture": "L1", "prereqs": ["probability-basics"],
+     "question_hard": "Show that Var[X] = E[X^2] - E[X]^2.", "keywords": ["expectation", "square", "mean", "linearity"]},
+    {"id": "covariance-matrix", "name": "Covariance matrix", "lecture": "L2", "prereqs": ["variance"],
+     "question_hard": "Why is a covariance matrix always symmetric positive semi-definite?", "keywords": ["symmetric", "positive", "semi-definite", "outer product", "variance"]},
+    {"id": "multivariate-gaussian", "name": "Multivariate Gaussian", "lecture": "L2", "prereqs": ["covariance-matrix"],
+     "question_hard": "Write the density of a multivariate Gaussian and explain the role of the precision matrix.", "keywords": ["determinant", "inverse", "covariance", "exponent", "mean"]},
+    {"id": "log-likelihood", "name": "Log-likelihood", "lecture": "L3", "prereqs": ["probability-basics"],
+     "question_hard": "Why do we maximise the log-likelihood instead of the likelihood for i.i.d. data?", "keywords": ["product", "sum", "monotonic", "logarithm", "independent"]},
+    {"id": "maximum-likelihood", "name": "Maximum likelihood", "lecture": "L3", "prereqs": ["log-likelihood"],
+     "question_hard": "Derive the maximum likelihood estimate of the mean of a univariate Gaussian.", "keywords": ["derivative", "zero", "sample mean", "log-likelihood"]},
+    {"id": "mle-gaussian", "name": "MLE for a multivariate Gaussian", "lecture": "L3", "prereqs": ["maximum-likelihood", "multivariate-gaussian"],
+     "question_hard": "Derive the ML estimate of the covariance matrix of a multivariate Gaussian. Is it biased?", "keywords": ["sample covariance", "biased", "n-1", "derivative", "trace"]},
+    {"id": "latent-variables", "name": "Latent variables", "lecture": "L5", "prereqs": ["probability-basics"],
+     "question_hard": "What is a latent variable model and why is its marginal likelihood hard to maximise?", "keywords": ["hidden", "marginal", "sum", "log", "unobserved"]},
+    {"id": "gaussian-mixture", "name": "Gaussian mixture model", "lecture": "L5", "prereqs": ["multivariate-gaussian", "latent-variables"],
+     "question_hard": "Write the GMM density and the posterior responsibility of component k for a point x.", "keywords": ["weights", "components", "responsibility", "posterior", "sum"]},
+    {"id": "jensens-inequality", "name": "Jensen's inequality", "lecture": "L6", "prereqs": ["variance"],
+     "question_hard": "State Jensen's inequality for the logarithm and when equality holds.", "keywords": ["concave", "expectation", "log", "equality", "constant"]},
+    {"id": "kl-divergence", "name": "KL divergence", "lecture": "L6", "prereqs": ["log-likelihood", "jensens-inequality"],
+     "question_hard": "Prove that the KL divergence is non-negative.", "keywords": ["jensen", "non-negative", "zero", "equal", "log"]},
+    {"id": "elbo", "name": "Evidence lower bound", "lecture": "L6", "prereqs": ["kl-divergence", "latent-variables"],
+     "question_hard": "Decompose the log marginal likelihood into the ELBO and a KL term.", "keywords": ["lower bound", "kl", "log", "posterior", "q"]},
+    {"id": "em-algorithm", "name": "EM algorithm", "lecture": "L7", "prereqs": ["gaussian-mixture", "maximum-likelihood", "elbo"],
+     "question_hard": "Explain the E- and M-steps of EM for a GMM and why the log-likelihood never decreases.", "keywords": ["e-step", "m-step", "responsibilities", "lower bound", "monotone"]}
+  ]
+}
