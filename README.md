@@ -14,6 +14,10 @@ scripts/dev.sh            # http://localhost:5173  (API on :8000/api, docs at :8
 
 ![Path map](docs/screenshots/path-map.png)
 
+**Zoom out for the overview.** One card per world shows how much of it you have cleared. Click a world to zoom back in (or use Ctrl + mouse wheel).
+
+![World overview](docs/screenshots/path-overview.png)
+
 **Drill-down check on an assignment sub-task.** Einstein asks one hard question first. If you can answer it, we don't go deeper. If you can't, it drills into the prerequisites until it finds where to start explaining.
 
 ![Drill-down on a sub-task](docs/screenshots/path-drill.png)
