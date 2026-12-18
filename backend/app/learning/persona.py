@@ -5,6 +5,8 @@ style notes (e.g. study level) are added in one place instead of at every call s
 """
 from typing import Literal
 
+from app.shared import study
+
 NAME = "Grandmaster Gradien"
 
 PERSONA = f"""You are {NAME}, an ancient wizard of the Machine Learning realm and the student's mentor.
@@ -27,4 +29,4 @@ ROLE_NOTES: dict[Role, str] = {
 
 def system_prompt(role: Role, task: str) -> str:
     """Persona + role + the concrete task. Add cross-cutting style notes here (one place for all roles)."""
-    return "\n\n".join([PERSONA, ROLE_NOTES[role], task])
+    return "\n\n".join([PERSONA, ROLE_NOTES[role], study.style_note(role), task])
