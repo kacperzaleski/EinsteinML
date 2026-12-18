@@ -1,0 +1,3 @@
+# EinsteinML
+
+Hackathon project.
