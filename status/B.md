@@ -4,6 +4,7 @@
 next up: B3 judge calibration
 
 ## Done
+- Grandmaster Gradien: mentor character (persona for tutor/interviewer/judge in learning/persona.py; rule-based guide POST /api/mentor; RPG dialog box on every B screen; reacts to interviews and quizzes; bachelor/master picker in hero creation). World map has a 'side-quest' region (The Wandering Isles).
 - Planner tab (B11): daily minute budget + max new concepts/day, buffer days before each deadline, EDF urgency order, learn prereq gaps before assignment work, rescue hint; map ★ quests come from today's plan. /api/plan*
 - RPG: 6 hero classes (one per track) + personality quiz, item per mastered concept (rarity by prereq depth), XP/levels (1.5x on class focus), stats, quest log; /api/rpg/*
 - World map (Map tab): one themed region per domain, landmark per concept, roads = prereq edges, fog on undiscovered regions, semantic zoom, click -> interview/tutor via navigate params

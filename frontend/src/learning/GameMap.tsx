@@ -9,6 +9,7 @@ import WorldMap from "./WorldMap";
 import HeroCreate from "./HeroCreate";
 import { theme } from "./world";
 import "./game.css";
+import Mentor from "./Mentor";
 
 const STATE_LABEL = { mastered: "Mastered", learning: "Learning", in_course: "In your courses", gap: "Knowledge gap", unknown: "Unexplored" };
 
@@ -34,7 +35,12 @@ export default function GameMap({ navigate }: ScreenProps) {
   if (err) return <div className="panel">{err}</div>;
   if (!view || !profile) return <div className="panel">loading the world…</div>;
   if (!profile.character || editHero)
-    return <HeroCreate current={profile} onCreated={(p) => { setProfile(p); setEditHero(false); }} />;
+    return (
+      <>
+        <HeroCreate current={profile} onCreated={(p) => { setProfile(p); setEditHero(false); }} />
+        <Mentor screen="map" navigate={navigate} />
+      </>
+    );
 
   const cls = profile.hero_class!;
   const status = selected ? view.statuses.find((s) => s.concept_id === selected) : null;
@@ -45,6 +51,7 @@ export default function GameMap({ navigate }: ScreenProps) {
 
   return (
     <div className="game">
+      <Mentor key={profile.character.name} screen="map" navigate={navigate} />
       <div className="hud panel">
         <Sprite grid={heroGrid} palette={heroPalette(cls.color)} size={40} />
         <div>

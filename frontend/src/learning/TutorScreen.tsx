@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import { api } from "../shared/api";
 import type { Assignment, ChatMessage, TutorRequest } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
+import Mentor from "./Mentor";
+import { Sprite, grandmasterGrid, grandmasterPalette } from "./sprites";
 
-export default function TutorScreen({ params }: ScreenProps) {
+export default function TutorScreen({ params, navigate }: ScreenProps) {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [aid, setAid] = useState("");
   const [history, setHistory] = useState<ChatMessage[]>([]);
@@ -19,6 +21,7 @@ export default function TutorScreen({ params }: ScreenProps) {
     setMsg("");
   };
   return (
+    <>
     <div className="panel">
       <select value={aid} onChange={(e) => { setAid(e.target.value); setHistory([]); }}>
         {assignments.map((a) => <option key={a.id} value={a.id}>{a.title}</option>)}
@@ -27,10 +30,15 @@ export default function TutorScreen({ params }: ScreenProps) {
         <option value="teach">teach</option><option value="hint">hint</option><option value="solution">solution</option>
       </select>
       {history.map((m, i) => (
-        <p key={i} style={{ whiteSpace: "pre-wrap" }}><b>{m.role === "user" ? "You" : "Tutor"}:</b> {m.content}</p>
+        m.role === "user"
+          ? <p key={i} style={{ whiteSpace: "pre-wrap" }}><b>You:</b> {m.content}</p>
+          : <div key={i} className="chat-line"><Sprite grid={grandmasterGrid} palette={grandmasterPalette("wise")} size={32} />
+              <p style={{ whiteSpace: "pre-wrap", margin: 0 }}><b>Grandmaster:</b> {m.content}</p></div>
       ))}
       <textarea rows={3} style={{ width: "100%" }} value={msg} onChange={(e) => setMsg(e.target.value)} />
       <button disabled={!msg || !aid} onClick={send}>Send</button>
     </div>
+    <Mentor screen="tutor" navigate={navigate} />
+    </>
   );
 }

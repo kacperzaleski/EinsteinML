@@ -55,3 +55,19 @@
 .seg { border-top: 1px solid #11112a; }
 .day .cap { position: absolute; left: -3px; right: -3px; height: 2px; background: var(--ink); }
 .dot { display: inline-block; width: 8px; height: 8px; margin: 0 2px 0 8px; }
+
+/* Grandmaster Gradien */
+.mentor { position: fixed; left: 16px; bottom: 16px; z-index: 20; display: flex; align-items: flex-end; gap: 8px; max-width: min(640px, 94vw); }
+.mentor-portrait { filter: drop-shadow(0 4px 0 #11112a); }
+.mentor-box { background: #fff8e1; color: #1b1b2f; border: 4px solid #1b1b2f; box-shadow: inset 0 0 0 3px #f2c14e, 0 6px 0 #11112a;
+  padding: 14px 16px 10px; cursor: pointer; line-height: 1.7; min-height: 110px; flex: 1; }
+.mentor-box p { margin: 6px 0; }
+.mentor-name { display: inline-block; background: #2e3a87; color: var(--accent); padding: 4px 8px; margin-top: -26px; font-size: 10px; }
+.mentor-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.mentor-foot { font-size: 9px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; color: #6d6a8c; }
+.mentor-x { padding: 2px 8px; }
+.mentor-mini { position: fixed; left: 16px; bottom: 16px; z-index: 20; padding: 6px; background: #fff8e1; box-shadow: 0 4px 0 #11112a;
+  border: 3px solid #1b1b2f; animation: bob 1.6s steps(2) infinite; }
+.caret { animation: pulse .6s steps(2) infinite; }
+.bob-slow { animation: bob 1.6s steps(2) infinite; }
+.chat-line { display: flex; gap: 10px; align-items: flex-start; }

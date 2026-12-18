@@ -78,8 +78,42 @@ export function SpriteDefs({ heroColor }: { heroColor: string }) {
 /** A standalone sprite as an inline <svg>, e.g. for the HUD portrait. */
 export function Sprite({ grid, palette, size = 32 }: { grid: Grid; palette: Palette; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 8 8" shapeRendering="crispEdges" style={{ display: "block" }}>
+    <svg width={size} height={size} viewBox={`0 0 ${grid[0].length} ${grid.length}`} shapeRendering="crispEdges" style={{ display: "block" }}>
       <SpriteRects grid={grid} palette={palette} />
     </svg>
   );
 }
+
+// Grandmaster Gradien, 16x16. H hat, S star, b brows, F face, E eyes, M mouth, W/w beard, R/r robe,
+// O/o staff orb, B staff, h hand. Moods only swap palette colors (eyes, mouth, orb glow).
+export const grandmasterGrid: Grid = [
+  "........HH......",
+  ".......HHH......",
+  "......HHSH....o.",
+  ".....HHHHHH..oOo",
+  "...HHHHHHHHHH.o.",
+  ".....bbFFbb...B.",
+  ".....FEFFEF...B.",
+  ".....FFFFFF...B.",
+  "....WWWMMWWW..B.",
+  "...RWWWWWWWWR.B.",
+  "..RRWWWwWWWWRRB.",
+  "..RRRWWWWwWRRRh.",
+  "..RRRRWWWWRRRRB.",
+  "..RRRRRWWRRRRRB.",
+  "..rRRRRRRRRRRrB.",
+  "..rrrrrrrrrrrrB.",
+];
+export type MentorMood = "idle" | "happy" | "proud" | "worried" | "wise";
+const GM_BASE: Palette = {
+  H: "#2e3a87", S: "#f2c14e", b: "#f4f1de", F: "#f1c27d", E: "#1b1b2f", M: "#8a5a3b",
+  W: "#f4f1de", w: "#c9c3b0", R: "#3b4bb0", r: "#2e3a87", B: "#6b4226", h: "#f1c27d", O: "#9be7ff", o: "#4ea8de",
+};
+const GM_MOOD: Record<MentorMood, Palette> = {
+  idle: {},
+  wise: { O: "#e0faff", o: "#9be7ff" },
+  happy: { M: "#d96b6b", O: "#fff3c4", o: "#f2c14e" },
+  proud: { M: "#d96b6b", E: "#f1c27d", O: "#f2c14e", o: "#f78154", S: "#fff3c4" }, // eyes closed in delight
+  worried: { b: "#9a98c3", M: "#5a3b2a", O: "#b46ef0", o: "#6d5a8c" },
+};
+export const grandmasterPalette = (mood: MentorMood): Palette => ({ ...GM_BASE, ...GM_MOOD[mood] });

@@ -1,5 +1,7 @@
 // Owner: B. Pick a class directly, or take a 3-question personality quiz that suggests one.
 import { useEffect, useState } from "react";
+import { api } from "../shared/api";
+import type { StudyLevel } from "../shared/types";
 import { rpgApi, type ClassesResponse, type HeroClass, type Profile } from "./rpg";
 import { Sprite, heroGrid, heroPalette } from "./sprites";
 import { theme } from "./world";
@@ -12,7 +14,9 @@ export default function HeroCreate({ onCreated, current }: { onCreated: (p: Prof
   const [chosen, setChosen] = useState<string>(current?.character?.class_id ?? "");
   const [name, setName] = useState(current?.character?.name ?? "");
   const [err, setErr] = useState("");
+  const [level, setLevel] = useState<StudyLevel>("master");
   useEffect(() => { rpgApi.classes().then(setData).catch((e) => setErr(String(e))); }, []);
+  useEffect(() => { api.studyProfile().then((p) => setLevel(p.level)).catch(() => {}); }, []);
   if (err) return <div className="panel">{err}</div>;
   if (!data) return <div className="panel">loading…</div>;
 
@@ -28,7 +32,10 @@ export default function HeroCreate({ onCreated, current }: { onCreated: (p: Prof
     }
   };
   const restartQuiz = () => { setTally({}); setStep(0); setMode("quiz"); };
-  const submit = async () => onCreated(await rpgApi.createCharacter(name, chosen));
+  const submit = async () => {
+    await api.setStudyProfile({ level, interests: [] }).catch(() => {}); // the Grandmaster teaches and grades at this level
+    onCreated(await rpgApi.createCharacter(name, chosen));
+  };
 
   return (
     <div className="panel hero-create">
@@ -62,6 +69,10 @@ export default function HeroCreate({ onCreated, current }: { onCreated: (p: Prof
           </div>
           <p>
             <input placeholder="Hero name" maxLength={24} value={name} onChange={(e) => setName(e.target.value)} />{" "}
+            <select value={level} onChange={(e) => setLevel(e.target.value as StudyLevel)} title="The Grandmaster adapts how he teaches and grades">
+              <option value="bachelor">Bachelor apprentice</option>
+              <option value="master">Master's apprentice</option>
+            </select>{" "}
             <button disabled={!chosen || !name.trim()} onClick={submit}>Begin the journey</button>
           </p>
         </>

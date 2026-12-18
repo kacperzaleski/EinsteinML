@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../shared/api";
 import type { ConceptState, GraphView, InterviewQuestion, InterviewResult } from "../shared/types";
 import type { ScreenProps } from "../shared/screen";
+import Mentor from "./Mentor";
+import type { MentorEvent } from "./mentor";
 
 // Picker groups, most useful first: gaps are the point of the interview.
 const GROUPS: { state: ConceptState; label: string }[] = [
@@ -13,7 +15,8 @@ const GROUPS: { state: ConceptState; label: string }[] = [
   { state: "unknown", label: "Other ML concepts" },
 ];
 
-export default function InterviewScreen({ params }: ScreenProps) {
+export default function InterviewScreen({ params, navigate }: ScreenProps) {
+  const [event, setEvent] = useState<MentorEvent | null>(null);
   const [view, setView] = useState<GraphView | null>(null);
   const [conceptId, setConceptId] = useState("");
   const [q, setQ] = useState<InterviewQuestion | null>(null);
@@ -47,7 +50,11 @@ export default function InterviewScreen({ params }: ScreenProps) {
   const submit = async () => {
     if (!q) return;
     setBusy(true);
-    try { setRes(await api.interviewJudge({ concept_id: conceptId, question: q.question, explanation: text })); }
+    try {
+      const r = await api.interviewJudge({ concept_id: conceptId, question: q.question, explanation: text });
+      setRes(r);
+      setEvent({ type: "interview_result", concept_id: r.concept_id, score: r.score, missing: r.missing_concepts });
+    }
     finally { setBusy(false); }
   };
 
@@ -55,6 +62,7 @@ export default function InterviewScreen({ params }: ScreenProps) {
   const status = view.statuses.find((s) => s.concept_id === conceptId);
 
   return (
+    <>
     <div className="panel">
       <select value={conceptId} onChange={(e) => setConceptId(e.target.value)} disabled={busy}>
         {GROUPS.map(({ state, label }) => {
@@ -87,5 +95,7 @@ export default function InterviewScreen({ params }: ScreenProps) {
         </div>
       )}
     </div>
+    <Mentor screen="interview" navigate={navigate} event={event} />
+    </>
   );
 }

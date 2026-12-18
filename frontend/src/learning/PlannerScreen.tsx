@@ -5,6 +5,7 @@ import { api } from "../shared/api";
 import type { ScreenProps } from "../shared/screen";
 import { STATUS, fmtMin, planApi, type Plan, type PlanItem, type PlanSettings } from "./plan";
 import "./game.css";
+import Mentor from "./Mentor";
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const KIND_ICON = { review: "🔁", learn: "📖", work: "⚒" };
@@ -35,6 +36,7 @@ export default function PlannerScreen({ navigate }: ScreenProps) {
 
   return (
     <div className="planner">
+      <Mentor screen="planner" navigate={navigate} />
       <div className="panel settings">
         <label>Time per day <input type="range" min={15} max={300} step={15} value={s.daily_minutes}
           onChange={(e) => save({ daily_minutes: +e.target.value })} /> <b>{fmtMin(s.daily_minutes)}</b></label>

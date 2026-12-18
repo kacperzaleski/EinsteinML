@@ -23,6 +23,7 @@ export const THEMES: Record<string, Theme> = {
   agents: { name: "Summoners' Spire", blurb: "Spirits that plan and act.", base: "#6d5a8c", alt: "#76629a", deco: ["tower", "crystal"], center: [65, 22] },
   vision: { name: "Crystal Lakes", blurb: "Everything here reflects light.", base: "#8fc7d9", alt: "#9fd1e0", deco: ["crystal"], center: [40, 41] },
   "life-science": { name: "Verdant Marsh", blurb: "Life, folded and sequenced.", base: "#4f8a6b", alt: "#5a9675", deco: ["mushroom", "tree"], center: [9, 28] },
+  "side-quest": { name: "The Wandering Isles", blurb: "Quests you chose for yourself.", base: "#c9a0dc", alt: "#d3ade4", deco: ["crystal", "tree"], center: [64, 41] },
   "physical-ai": { name: "Clockwork Peaks", blurb: "Golems learning to walk.", base: "#9a6b4f", alt: "#a5755a", deco: ["gear", "mountain"], center: [9, 11] },
 };
 const OCEAN = { base: "#2b4c7e", alt: "#2f5387" };
