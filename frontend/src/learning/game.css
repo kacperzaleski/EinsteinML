@@ -193,16 +193,28 @@
 /* path screen */
 .path-body { display: grid; grid-template-columns: 1fr 320px; gap: 12px; }
 @media (max-width: 900px) { .path-body { grid-template-columns: 1fr; } }
-.path-scroll { overflow-x: auto; overflow-y: auto; max-height: 72vh; border: 4px solid #11112a; background: #1b1b2f; }
-.path-svg { display: block; }
-.path-edge { fill: none; stroke: var(--muted); stroke-width: 2; opacity: .7; }
+.path-scroll { overflow-x: auto; overflow-y: hidden; height: 428px; border: 4px solid #11112a; background: #1b1b2f; image-rendering: pixelated; }
+.path-svg { display: block; image-rendering: pixelated; }
+.path-road { fill: none; stroke: #f4e3b0; stroke-width: 4; stroke-dasharray: 4 6; opacity: .9; }
+.path-road.behind { opacity: .4; }
+.path-node.behind { opacity: .55; }
+.path-world { fill: #f4e3b0; font-family: inherit; font-size: 11px; font-weight: bold; paint-order: stroke; stroke: #11112a; stroke-width: 3px; }
+.path-banner { fill: #fff; font-family: inherit; font-size: 8px; font-weight: bold; }
+.path-check { fill: #11112a; font-family: inherit; font-size: 12px; font-weight: bold; }
+.path-hero { animation: path-bob 0.8s steps(2) infinite; }
+@keyframes path-bob { 50% { transform: translateY(-2px); } }
+.path-hud { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.path-hud-btns { display: flex; gap: 6px; margin-left: auto; }
+.path-hud-btns button { padding: 4px 8px; font-size: 9px; }
+.path-bar { width: 160px; height: 10px; border: 2px solid #11112a; background: #1b1b2f; }
+.path-bar > div { height: 100%; background: #5fd068; }
 .path-node { cursor: pointer; }
 .path-box { stroke: #11112a; stroke-width: 3; }
 .path-node.sel .path-box { stroke: var(--ink); }
 .path-node.frontier .path-box { stroke: var(--accent); animation: path-glow 1.2s ease-in-out infinite; }
 .path-node.next .path-box { stroke: var(--accent); stroke-width: 4; }
 @keyframes path-glow { 0%, 100% { filter: drop-shadow(0 0 2px var(--accent)); } 50% { filter: drop-shadow(0 0 8px var(--accent)); } }
-.path-label { fill: #11112a; font-family: inherit; font-size: 10px; font-weight: bold; }
+.path-label { fill: #fff; font-family: inherit; font-size: 9px; font-weight: bold; paint-order: stroke; stroke: #11112a; stroke-width: 3px; }
 .path-due { fill: #11112a; font-family: inherit; font-size: 9px; }
 .path-nexttag { fill: var(--accent); font-family: inherit; font-size: 9px; paint-order: stroke; stroke: #11112a; stroke-width: 2px; }
 .path-side { margin: 0; max-height: 72vh; overflow: auto; }
