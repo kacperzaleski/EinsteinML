@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EinsteinML: JKU AI courses and concepts</title>
+<style>
+:root{--bg:#fff;--ink:#14161a;--mut:#5b636b;--rule:#d9dde1;--teal:#0b5d63;--tint:#e6f1f1;--card:#f6f7f8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule)}
+header h1{font-size:18px;margin:0 12px 0 0}
+button{font:inherit;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:6px;padding:5px 11px;cursor:pointer}
+button.ghost{background:#fff;color:var(--teal)}
+button.on{background:var(--teal);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+input[type=search]{font:inherit;padding:5px 9px;border:1px solid var(--rule);border-radius:6px;width:230px}
+.muted{color:var(--mut)}
+main{flex:1;display:flex;min-height:0}
+#cy{flex:1;min-width:0;background:#fbfcfc}
+aside{width:340px;border-left:1px solid var(--rule);padding:14px 16px;overflow:auto}
+aside h2{font-size:17px;margin:0 0 4px}
+aside .kind{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+aside ul{padding-left:18px;margin:6px 0}
+aside li{margin:3px 0}
+a{color:var(--teal)}
+.chip{display:inline-block;border:1px solid var(--rule);border-radius:12px;padding:1px 9px;margin:2px 3px 2px 0;cursor:pointer;font-size:13px;background:#fff}
+.chip:hover{border-color:var(--teal)}
+.link{background:none;border:0;color:var(--teal);padding:0;text-align:left;cursor:pointer;text-decoration:underline}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.legend{font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header>
+  <a href="system-design.html#contract">← system design</a>
+  <h1>JKU AI: courses → concepts</h1>
+  <span id="programs"></span>
+  <button id="mine" hidden>my Moodle courses</button>
+  <label id="splitBox" hidden>splitting <select id="split"></select></label>
+  <button class="ghost" id="expandAll">expand all</button>
+  <button class="ghost" id="collapseAll">collapse</button>
+  <button class="ghost" id="fit">fit</button>
+  <input type="search" id="q" placeholder="find a course or concept, Enter">
+  <span class="legend" id="legend"></span>
+</header>
+<main>
+  <div id="cy"></div>
+  <aside id="panel"></aside>
+</main>
+<script src="vendor/cytoscape.min.js"></script>
+<script src="jku-data.js"></script>
+<!-- Your own Moodle scrape and splittings, gitignored; each file is simply absent for anyone who hasn't generated it. -->
+<script src="../data/moodle/moodle-data.js"></script>
+<script src="../data/moodle/details.js"></script>
+<script src="../data/splits/slides.js"></script>
+<script src="../data/splits/atomic.js"></script>
+<script src="../data/splits/skills.js"></script>
+<script src="../data/splits/questions.js"></script>
+<script>
+const DATA = window.JKU;
+const MOODLE = window.MOODLE ?? {courses: []};
+const DETAILS = window.MOODLE_DETAILS?.activities ?? {};
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const ASSIGN = new Set(["assign", "quiz", "checkmark"]);
+
+/** Raw Moodle as a splitting: course -> VL/UE part -> section -> activity, assignments listed per part. */
+function rawSplit() {
+  const courses = new Map();
+  for (const m of MOODLE.courses) {
+    const k = norm(m.name);
+    if (!courses.has(k)) courses.set(k, {name: m.name, parts: []});
+    const acts = m.sections.flatMap(s => s.activities);
+    courses.get(k).parts.push({type: m.type || "course", moodle_url: m.url,
+      sessions: m.sections.map((s, i) => ({id: `raw/${m.url}/${i}`, name: s.name, summary: s.summary,
+        topics: s.activities.filter(a => !ASSIGN.has(a.type)).map((a, j) => ({id: `raw/${m.url}/${i}/${j}`,
+          name: a.type === "label" ? (a.description ?? a.name).slice(0, 80) : a.name, summary: a.description,
+          activity: a.type, url: a.url}))})),
+      assignments: acts.filter(a => ASSIGN.has(a.type)).map(a => {
+        const d = DETAILS[a.url] ?? {};
+        return {id: `raw/${a.url}`, name: a.name, kind: a.type, url: a.url, summary: d.intro,
+          due: d.dates?.Due ?? Object.values(d.dates ?? {})[0], status: d.status?.["Submission status"]};
+      })});
+  }
+  return {name: "Moodle sections (raw)", about: "Exactly what Moodle shows: sections and their activities.",
+          courses: [...courses.values()]};
+}
+const SPLITS = {...(MOODLE.courses.length ? {raw: rawSplit()} : {}), ...(window.SPLITS ?? {})};
+let split = null;
+let topicIndex = new Map(); // split topic id -> node, for prerequisite links
+
+/** Hang the chosen splitting under the handbook course with the same name; unmatched ones go to an extra module. */
+function attachSplit(slug) {
+  split = slug; topicIndex = new Map();
+  const s = SPLITS[slug];
+  const byName = new Map((s?.courses ?? []).map(c => [norm(c.name), c]));
+  const used = new Set();
+  const topic = (t, kind = "topic") => {
+    const n = {...t, id: `t:${t.id}`, tid: t.id, kind, children: (t.children ?? t.topics ?? []).map(c => topic(c))};
+    topicIndex.set(t.id, n);
+    return n;
+  };
+  const build = (base, c) => c.parts.map(p => ({id: `${base}/${p.type}`, kind: "part", name: p.type === "VL" ? "VL · lecture"
+      : p.type === "UE" ? "UE · exercise" : p.type, url: p.moodle_url, children: [
+    ...p.sessions.map(se => ({...topic(se, "session"), source: se.source})),
+    ...(p.assignments ?? []).map(a => ({...a, id: `a:${a.id}`, kind: "assignment", children: []}))]}));
+  const walk = n => {
+    if (n.kind === "course") {
+      const c = byName.get(norm(n.name));
+      n.split = !!c;
+      n.children = c ? build(n.id, c) : [];
+      if (c) used.add(norm(c.name));
+    }
+    for (const k of n.kind === "course" ? [] : n.children ?? []) walk(k);
+  };
+  for (const p of DATA.programs) {
+    p.children = p.children.filter(g => !g.extra);
+    walk(p);
+  }
+  const rest = (s?.courses ?? []).filter(c => !used.has(norm(c.name)));
+  if (rest.length) DATA.programs[DATA.programs.length - 1].children.push({id: "extra", kind: "group", extra: true,
+    name: "Not in handbook", children: rest.map(c => ({id: `extra/${norm(c.name)}`, kind: "course", name: c.name,
+      concept_ids: [], parts: [], split: true, children: build(`extra/${norm(c.name)}`, c)}))});
+}
+attachSplit(Object.keys(SPLITS).at(-1) ?? null);
+const DOMAIN = {math:"#7b5ea7", tools:"#8a6d1f", foundations:"#1f6fb2", classical:"#2e8b57",
+                "deep-learning":"#c0392b", rl:"#d35400"};
+const COL_W = 270, ROW_H = 46;
+
+let program = DATA.programs[0];
+let expanded = new Set([program.id]);
+let index = new Map();   // id -> {node, parent}
+let teaches = new Map(); // concept id -> course nodes in this program
+
+function indexProgram() {
+  index = new Map(); teaches = new Map();
+  const walk = (node, parent) => {
+    index.set(node.id, {node, parent});
+    for (const c of node.children ?? []) walk(c, node.id);
+    for (const cid of node.concept_ids ?? []) {
+      if (!teaches.has(cid)) teaches.set(cid, []);
+      if (!teaches.get(cid).some(x => x.name === node.name)) teaches.get(cid).push(node);
+    }
+  };
+  walk({...program, kind: "program"}, null);
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = e => e == null ? "" : typeof e === "number" ? `${+e.toFixed(2)} ECTS` : `${e} ECTS`;
+const hasKids = n => n.kind === "course" ? n.concept_ids.length > 0 || (n.children?.length ?? 0) > 0
+  : (n.children?.length ?? 0) > 0;
+const descendants = n => (n.children ?? []).flatMap(c => [c, ...descendants(c)]);
+const conceptName = cid => DATA.concepts[cid]?.name ?? cid;
+
+function courseCount(n) {
+  if (n.kind === "course") return [1, n.concept_ids.length ? 1 : 0];
+  return (n.children ?? []).reduce((a, c) => { const [t, m] = courseCount(c); return [a[0] + t, a[1] + m]; }, [0, 0]);
+}
+
+/** Visible nodes/edges plus preset positions: a left-to-right tree, concepts in a column on the right. */
+function visible() {
+  const nodes = [], edges = [], pos = {};
+  let row = 0, maxX = 0;
+  const place = (n, depth, parentId) => {
+    const open = expanded.has(n.id) && hasKids(n);
+    const sign = hasKids(n) ? (open ? "  −" : "  +") : "";
+    const label = n.kind === "program" ? n.name
+      : n.kind === "assignment" ? `${n.name}${n.due ? ` · ${String(n.due).replace(/^\w+, /, "").replace(/, \d+:\d+.*$/, "")}` : ""}`
+      : `${n.name}${n.ects != null && n.ects !== 0 ? ` · ${fmt(n.ects).replace(" ECTS", "")}` : ""}${sign}`;
+    nodes.push({data: {id: n.id, label, kind: n.kind, mapped: n.kind !== "course" || n.concept_ids.length > 0,
+      moodle: n.kind === "course" && !!n.split}});
+    if (parentId) edges.push({data: {id: `${parentId}>${n.id}`, source: parentId, target: n.id}});
+    const x = depth * COL_W;
+    maxX = Math.max(maxX, x);
+    let y;
+    const kids = open ? n.children ?? [] : [];
+    if (kids.length) {
+      const ys = kids.map(c => place(c, depth + 1, n.id));
+      y = (ys[0] + ys[ys.length - 1]) / 2;
+    } else y = row++ * ROW_H;
+    pos[n.id] = {x, y};
+    return y;
+  };
+  place(index.get(program.id).node, 0, null);
+
+  // Prerequisite / "requires" edges between topics that are both on screen.
+  const onScreen = new Set(nodes.map(n => n.data.id));
+  for (const nd of nodes) {
+    const n = index.get(nd.data.id).node;
+    const req = [...(n.prereqs ?? []), ...(n.requires ?? []), ...(n.tasks ?? []).flatMap(t => t.requires ?? [])];
+    for (const r of new Set(req)) {
+      const src = `t:${r}`;
+      if (onScreen.has(src)) edges.push({data: {id: `${src}~>${n.id}`, source: src, target: n.id}, classes: "pedge"});
+    }
+  }
+
+  // Concepts of expanded courses; a concept shared by several courses appears once.
+  const want = new Map();
+  for (const nd of nodes) {
+    const n = index.get(nd.data.id).node;
+    if (n.kind !== "course" || !expanded.has(n.id)) continue;
+    for (const cid of n.concept_ids) {
+      if (!want.has(cid)) want.set(cid, []);
+      want.get(cid).push(n.id);
+      edges.push({data: {id: `${n.id}>c:${cid}`, source: n.id, target: `c:${cid}`}, classes: "cedge"});
+    }
+  }
+  const cs = [...want.entries()].map(([cid, from]) => ({cid, y: from.reduce((a, id) => a + pos[id].y, 0) / from.length}))
+    .sort((a, b) => a.y - b.y);
+  let last = -Infinity;
+  for (const c of cs) {
+    const y = Math.max(c.y, last + ROW_H * 0.85); last = y;
+    const d = DATA.concepts[c.cid] ?? {name: c.cid, domain: ""};
+    nodes.push({data: {id: `c:${c.cid}`, label: d.name, kind: "concept", color: DOMAIN[d.domain] ?? "#555"}});
+    pos[`c:${c.cid}`] = {x: maxX + COL_W * 1.1, y};
+  }
+  return {nodes, edges, pos};
+}
+
+const cy = cytoscape({
+  container: document.getElementById("cy"),
+  minZoom: 0.1, maxZoom: 2.5,
+  style: [
+    {selector: "node", style: {
+      shape: "round-rectangle", width: 240, height: 36, label: "data(label)",
+      "font-size": 13, "text-valign": "center", "text-halign": "center",
+      "text-wrap": "ellipsis", "text-max-width": 224, color: "#14161a",
+      "background-color": "#fff", "border-width": 1.5, "border-color": "#c9cfd4"}},
+    {selector: "node[kind='program']", style: {"background-color": "#14161a", color: "#fff", "border-width": 0,
+      "font-weight": 600, width: 230}},
+    {selector: "node[kind='group']", style: {"background-color": "#e6f1f1", "border-color": "#0b5d63", "font-weight": 600}},
+    {selector: "node[kind='course'][?mapped]", style: {"border-color": "#0b5d63"}},
+    {selector: "node[kind='course'][!mapped]", style: {"border-style": "dashed", color: "#7b838b"}},
+    {selector: "node[kind='course'][?moodle]", style: {"background-color": "#fff4d6", "border-color": "#b7791f",
+      "border-style": "solid", color: "#14161a", "font-weight": 600}},
+    {selector: "node[kind='part']", style: {"background-color": "#14161a", color: "#fff", "border-width": 0,
+      "font-weight": 600, width: 160}},
+    {selector: "node[kind='session']", style: {"background-color": "#fffaf0", "border-color": "#e0c48a", "font-size": 12, height: 30}},
+    {selector: "node[kind='topic']", style: {"font-size": 12, height: 28, "border-color": "#9fb9bb"}},
+    {selector: "node[kind='assignment']", style: {"background-color": "#fde8d7", "border-color": "#d35400",
+      "font-size": 12, height: 30, shape: "tag"}},
+    {selector: "edge.pedge", style: {"curve-style": "bezier", "line-style": "dashed", "line-color": "#7754b8",
+      "target-arrow-shape": "triangle", "target-arrow-color": "#7754b8", width: 1.6}},
+    {selector: "node[kind='concept']", style: {"background-color": "data(color)", color: "#fff", "border-width": 0,
+      width: 190, "text-max-width": 176, shape: "round-rectangle"}},
+    {selector: "node.hit", style: {"border-width": 4, "border-color": "#f2a900"}},
+    {selector: "node:selected", style: {"overlay-color": "#0b5d63", "overlay-opacity": 0.12, "overlay-padding": 5}},
+    {selector: "edge", style: {width: 1.4, "line-color": "#c9cfd4", "curve-style": "taxi", "taxi-direction": "horizontal",
+      "taxi-turn": 40}},
+    {selector: "edge.cedge", style: {"curve-style": "bezier", "line-color": "#b7c6c8", opacity: 0.8}},
+  ],
+});
+
+function render({fit = false, center = null} = {}) {
+  const {nodes, edges, pos} = visible();
+  const keep = new Set([...nodes, ...edges].map(e => e.data.id));
+  cy.batch(() => {
+    cy.elements().filter(e => !keep.has(e.id())).remove();
+    for (const n of nodes) {
+      const el = cy.getElementById(n.data.id);
+      if (el.length) el.data(n.data);
+      else {
+        const p = edges.find(e => e.data.target === n.data.id);
+        const from = p && cy.getElementById(p.data.source);
+        cy.add({group: "nodes", data: n.data, position: from && from.length ? {...from.position()} : pos[n.data.id]});
+      }
+    }
+    for (const e of edges) if (!cy.getElementById(e.data.id).length) cy.add({group: "edges", ...e});
+  });
+  cy.layout({name: "preset", positions: n => pos[n.id()], animate: true, animationDuration: 260, fit: false})
+    .run();
+  setTimeout(() => {
+    if (fit) cy.animate({fit: {eles: cy.elements(), padding: 40}, duration: 250});
+    else if (center) cy.animate({center: {eles: cy.getElementById(center)}, duration: 250});
+  }, 280);
+}
+
+function reveal(id) {
+  for (let p = index.get(id)?.parent; p; p = index.get(p).parent) expanded.add(p);
+}
+
+function expandSubtree(n) {
+  if (hasKids(n)) expanded.add(n.id);
+  for (const c of n.children ?? []) expandSubtree(c);
+}
+
+function show(id) {
+  const panel = document.getElementById("panel");
+  if (id.startsWith("c:")) {
+    const cid = id.slice(2), d = DATA.concepts[cid] ?? {};
+    const list = teaches.get(cid) ?? [];
+    panel.innerHTML = `<div class="kind">concept · ${esc(d.domain)}</div><h2>${esc(d.name ?? cid)}</h2>
+      <p>Taught in <b>${list.length}</b> course${list.length === 1 ? "" : "s"} of ${esc(program.name)}:</p>
+      <ul>${list.map(c => `<li><button class="link" data-reveal="${esc(c.id)}">${esc(c.name)}</button>
+        <span class="muted">· ${esc(pathOf(c.id))}</span></li>`).join("")}</ul>
+      <div class="row"><button data-showall="${esc(cid)}">show all of them</button></div>`;
+    return;
+  }
+  const n = index.get(id).node;
+  const topicLinks = ids => ids?.length ? `<ul>${ids.map(r => {
+    const t = topicIndex.get(r);
+    return `<li>${t ? `<button class="link" data-reveal="${esc(t.id)}">${esc(t.name)}</button>
+      <span class="muted">· ${esc(pathOf(t.id))}</span>` : `<span class="muted">${esc(r)}</span>`}</li>`;
+  }).join("")}</ul>` : `<p class="muted">none listed</p>`;
+  if (["part", "session", "topic"].includes(n.kind)) {
+    const all = descendants(n);
+    const neededBy = n.tid ? [...index.values()].map(x => x.node).filter(x => (x.prereqs ?? []).includes(n.tid)
+      || (x.requires ?? []).includes(n.tid) || (x.tasks ?? []).some(t => (t.requires ?? []).includes(n.tid))) : [];
+    panel.innerHTML = `<div class="kind">${n.kind}${n.level ? ` · ${esc(n.level)}` : ""} · ${esc(pathOf(id))}</div>
+      <h2>${esc(n.name)}</h2>
+      ${n.summary ? `<p>${esc(n.summary)}</p>` : ""}
+      ${n.source?.deck || n.pages ? `<p class="muted">${esc(n.source?.deck ?? "")} ${n.source?.pages || n.pages ? `p. ${esc(n.source?.pages ?? n.pages)}` : ""}</p>` : ""}
+      ${n.url ? `<p><a href="${esc(n.url)}" target="_blank">open in Moodle ↗</a></p>` : ""}
+      ${n.probe ? `<h3>Probe question</h3><p>${esc(n.probe)}</p><details><summary>model answer</summary><p>${esc(n.answer)}</p></details>` : ""}
+      ${all.length ? `<p><b>${all.filter(x => x.kind === "topic").length}</b> topics inside, <b>${all.filter(x => !x.children?.length && x.kind === "topic").length}</b> leaves.</p>
+        <div class="row"><button data-subtree="${esc(id)}">expand everything inside</button></div>` : ""}
+      ${n.prereqs?.length ? `<h3>Needs first</h3>${topicLinks(n.prereqs)}` : ""}
+      ${neededBy.length ? `<h3>Needed by</h3><ul>${neededBy.map(x => `<li><button class="link" data-reveal="${esc(x.id)}">${esc(x.name)}</button>
+        <span class="muted">· ${esc(x.kind)}</span></li>`).join("")}</ul>` : ""}`;
+    return;
+  }
+  if (n.kind === "assignment") {
+    panel.innerHTML = `<div class="kind">${esc(n.kind)} · ${esc(pathOf(id))}</div><h2>${esc(n.name)}</h2>
+      ${n.due ? `<p><b>Due:</b> ${esc(n.due)}</p>` : ""}${n.status ? `<p><b>Status:</b> ${esc(n.status)}</p>` : ""}
+      ${n.summary ? `<p>${esc(n.summary)}</p>` : ""}
+      ${n.url ? `<p><a href="${esc(n.url)}" target="_blank">open in Moodle ↗</a></p>` : ""}
+      ${(n.tasks ?? []).map(t => `<h3>${esc(t.name)}</h3>${topicLinks(t.requires)}`).join("")}
+      ${n.requires?.length ? `<h3>Requires</h3>${topicLinks(n.requires)}` : ""}
+      <div class="row"><button data-needs="${esc(id)}">show everything it needs</button></div>`;
+    return;
+  }
+  if (n.kind === "course") {
+    const acts = descendants(n).filter(x => x.kind === "topic").length;
+    panel.innerHTML = `<div class="kind">course · ${esc(pathOf(n.id))}</div><h2>${esc(n.name)}</h2>
+      <p>${fmt(n.ects)}</p>
+      <ul>${n.parts.map(p => `<li>${esc(p.type)} · ${fmt(p.ects)} · <a href="${esc(p.url)}" target="_blank">handbook ↗</a></li>`).join("")}</ul>
+      <h3>Concepts</h3>
+      ${n.concept_ids.length
+        ? n.concept_ids.map(c => `<span class="chip" data-concept="${esc(c)}">${esc(conceptName(c))}</span>`).join("")
+        : `<p class="muted">No ontology concepts mapped yet. Candidate for growing the ontology.</p>`}
+      ${n.split ? `<h3>${esc(SPLITS[split].name)}</h3>
+        <p><b>${acts}</b> topics, <b>${descendants(n).filter(x => x.kind === "assignment").length}</b> assignments.</p>
+        <ul>${n.children.map(p => `<li><button class="link" data-reveal="${esc(p.id)}">${esc(p.name)}</button>
+          ${p.url ? `<a href="${esc(p.url)}" target="_blank">Moodle ↗</a>` : ""}</li>`).join("")}</ul>` : ""}`;
+    return;
+  }
+  const [total, mapped] = courseCount(n);
+  panel.innerHTML = `<div class="kind">${n.kind === "program" ? "program" : "module · " + esc(pathOf(n.id))}</div>
+    <h2>${esc(n.name)}</h2>
+    <p>${fmt(n.ects)}${n.url ? ` · <a href="${esc(n.url)}" target="_blank">handbook ↗</a>` : ""}</p>
+    <p><b>${total}</b> courses, <b>${mapped}</b> with concepts mapped.</p>
+    <div class="row"><button data-subtree="${esc(n.id)}">expand everything inside</button>
+      <button class="ghost" data-collapse="${esc(n.id)}">collapse</button></div>
+    <p class="muted">Click a module to open its courses, click a course to open its concepts.</p>`;
+}
+
+function pathOf(id) {
+  const names = [];
+  for (let p = index.get(id)?.parent; p && p !== program.id; p = index.get(p).parent) names.unshift(index.get(p).node.name);
+  return names.join(" › ");
+}
+
+document.getElementById("panel").addEventListener("click", e => {
+  const t = e.target.closest("[data-reveal],[data-showall],[data-concept],[data-subtree],[data-collapse],[data-needs]");
+  if (!t) return;
+  if (t.dataset.needs) {
+    // Reveal every required topic and, transitively, its prerequisites ("how far back").
+    const n = index.get(t.dataset.needs).node, seen = new Set();
+    const go = r => { if (seen.has(r)) return; seen.add(r); const x = topicIndex.get(r); if (x) (x.prereqs ?? []).forEach(go); };
+    [...(n.requires ?? []), ...(n.tasks ?? []).flatMap(k => k.requires ?? [])].forEach(go);
+    for (const r of seen) if (topicIndex.has(r)) reveal(topicIndex.get(r).id);
+    render({fit: true});
+    setTimeout(() => { for (const r of seen) cy.getElementById(`t:${r}`).addClass("hit"); }, 300);
+    return;
+  }
+  if (t.dataset.reveal) { reveal(t.dataset.reveal); expanded.add(t.dataset.reveal); render({center: t.dataset.reveal}); select(t.dataset.reveal); }
+  if (t.dataset.showall) { for (const c of teaches.get(t.dataset.showall) ?? []) { reveal(c.id); expanded.add(c.id); } render({fit: true}); }
+  if (t.dataset.concept) { select(`c:${t.dataset.concept}`); }
+  if (t.dataset.subtree) { expandSubtree(index.get(t.dataset.subtree).node); render({fit: true}); }
+  if (t.dataset.collapse) {
+    for (const id of [...expanded]) if (id === t.dataset.collapse || id.startsWith(t.dataset.collapse + "/")) expanded.delete(id);
+    if (t.dataset.collapse === program.id) expanded.add(program.id);
+    render({center: t.dataset.collapse});
+  }
+});
+
+function select(id) {
+  cy.$(":selected").unselect();
+  cy.getElementById(id).select();
+  show(id);
+}
+
+cy.on("tap", "node", e => {
+  const id = e.target.id();
+  if (!id.startsWith("c:")) {
+    const n = index.get(id).node;
+    if (hasKids(n) && n.kind !== "program") {
+      if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+      render({center: id});
+    }
+  }
+  show(id);
+});
+
+function search(q) {
+  q = q.trim().toLowerCase();
+  cy.nodes().removeClass("hit");
+  if (!q) return;
+  const hits = [];
+  for (const {node} of index.values()) {
+    if (node.kind !== "course") continue;
+    const byName = node.name.toLowerCase().includes(q);
+    const byConcept = node.concept_ids.some(c => conceptName(c).toLowerCase().includes(q));
+    if (byName || byConcept) { hits.push(node.id); reveal(node.id); if (byConcept) expanded.add(node.id); }
+    for (const d of descendants(node))
+      if ([d.name, d.summary].some(t => (t ?? "").toLowerCase().includes(q))) { hits.push(d.id); reveal(d.id); }
+  }
+  render({fit: true});
+  setTimeout(() => { for (const id of hits) cy.getElementById(id).addClass("hit"); }, 300);
+  document.getElementById("panel").innerHTML = `<div class="kind">search</div><h2>“${esc(q)}”</h2>
+    <p><b>${hits.length}</b> match${hits.length === 1 ? "" : "es"}, highlighted in the graph.</p>
+    <ul>${hits.slice(0, 80).map(id => `<li><button class="link" data-reveal="${esc(id)}">${esc(index.get(id).node.name)}</button>
+      <span class="muted">· ${esc(pathOf(id))}</span></li>`).join("")}</ul>`;
+}
+
+function switchProgram(p) {
+  program = p; expanded = new Set([p.id]);
+  indexProgram(); cy.elements().remove();
+  document.querySelectorAll("#programs button").forEach(b => b.classList.toggle("on", b.dataset.id === p.id));
+  document.querySelectorAll("#programs button").forEach(b => b.classList.toggle("ghost", b.dataset.id !== p.id));
+  render({fit: true}); show(p.id);
+}
+
+document.getElementById("programs").innerHTML = DATA.programs
+  .map(p => `<button class="ghost" data-id="${p.id}">${esc(p.name.replace(/ \(.*\)/, ""))}</button>`).join(" ");
+document.getElementById("programs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (b) switchProgram(DATA.programs.find(p => p.id === b.dataset.id));
+});
+document.getElementById("expandAll").onclick = () => { expandSubtree(index.get(program.id).node); render({fit: true}); };
+document.getElementById("collapseAll").onclick = () => { expanded = new Set([program.id]); render({fit: true}); show(program.id); };
+document.getElementById("fit").onclick = () => cy.animate({fit: {eles: cy.elements(), padding: 40}, duration: 250});
+document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") search(e.target.value); });
+document.getElementById("legend").innerHTML =
+  `<span><span class="sw" style="background:#e6f1f1;border:1px solid #0b5d63"></span>module</span>
+   <span><span class="sw" style="border:1.5px solid #0b5d63"></span>course</span>
+   <span><span class="sw" style="border:1.5px dashed #9aa2a9"></span>no concepts yet</span>
+   <span><span class="sw" style="background:#fff4d6;border:1.5px solid #b7791f"></span>your Moodle course</span>
+   <span><span class="sw" style="background:#14161a"></span>VL / UE</span>
+   <span><span class="sw" style="background:#fffaf0;border:1.5px solid #e0c48a"></span>session</span>
+   <span><span class="sw" style="background:#fde8d7;border:1.5px solid #d35400"></span>assignment</span>
+   <span><span class="sw" style="border:1.5px dashed #7754b8"></span>needs first</span>` +
+  Object.entries(DOMAIN).map(([d, c]) => `<span><span class="sw" style="background:${c}"></span>${d}</span>`).join("");
+
+const moodleCourses = p => { const out = []; const w = n => { if (n.split) out.push(n); (n.kind === "course" ? [] : n.children ?? []).forEach(w); }; w(p); return out; };
+function showMine() {
+  const best = [...DATA.programs].sort((a, b) => moodleCourses(b).length - moodleCourses(a).length)[0];
+  if (best !== program) switchProgram(best);
+  const mine = moodleCourses(best);
+  for (const c of mine) { reveal(c.id); expanded.add(c.id); }
+  render({fit: true});
+  const s = SPLITS[split];
+  document.getElementById("panel").innerHTML = `<div class="kind">splitting · ${esc(s.generated_at ?? MOODLE.scraped_at ?? "")}</div>
+    <h2>${esc(s.name)}</h2><p>${esc(s.about ?? "")}</p>
+    <ul>${mine.map(c => `<li><button class="link" data-reveal="${esc(c.id)}">${esc(c.name)}</button>
+      <span class="muted">· ${c.children.map(p => p.name.split(" ")[0]).join(" + ")} ·
+      ${descendants(c).filter(x => x.kind === "topic").length} topics</span></li>`).join("")}</ul>
+    <p class="muted">Click a course, then VL / UE, a session, and keep opening topics. Purple dashed arrows = "needs first".</p>`;
+}
+document.getElementById("mine").onclick = showMine;
+
+const sel = document.getElementById("split");
+sel.innerHTML = Object.entries(SPLITS).map(([k, s]) => `<option value="${esc(k)}">${esc(s.name)}</option>`).join("");
+sel.value = split ?? "";
+sel.onchange = () => {
+  attachSplit(sel.value);
+  const keep = new Set([...expanded].filter(id => !id.startsWith("t:") && !id.startsWith("a:")));
+  indexProgram(); expanded = new Set([...keep].filter(id => index.has(id)));
+  expanded.add(program.id);
+  cy.elements().remove(); render({fit: true}); showMine();
+};
+
+switchProgram(program);
+if (split) { document.getElementById("mine").hidden = false; document.getElementById("splitBox").hidden = false; showMine(); }
+</script>
+</body>
+</html>

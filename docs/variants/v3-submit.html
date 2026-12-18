@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EinsteinML v3: Submission coach</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#1d2330; --mute:#667085; --line:#dfe3ea; --accent:#3b5bdb;
+          --ok:#2f9e44; --warn:#e8a317; --bad:#d6336c; --grey:#adb5bd; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; gap:16px; align-items:center; padding:8px 16px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header a { color:var(--accent); text-decoration:none; font-weight:600; }
+  header h1 { font-size:16px; margin:0; }
+  header .sp { flex:1; }
+  header small { color:var(--mute); }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 10px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button.small { padding:2px 8px; font-size:12px; }
+  button.ok { border-color:var(--ok); color:var(--ok); } button.bad { border-color:var(--bad); color:var(--bad); } button.mid { border-color:var(--warn); color:#8a6100; }
+  select, input[type=search] { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  main { flex:1; display:grid; grid-template-columns:380px 1fr; min-height:0; }
+  #left { border-right:1px solid var(--line); background:#fff; display:flex; flex-direction:column; min-height:0; }
+  #filters { padding:8px; display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+  #filters input { flex:1 1 100%; }
+  #list { overflow:auto; flex:1; }
+  .grp { position:sticky; top:0; background:#eef1f6; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); padding:4px 10px; z-index:1; }
+  .item { padding:8px 10px; border-bottom:1px solid #eef0f4; cursor:pointer; }
+  .item:hover { background:#f6f8ff; } .item.sel { background:#e7edff; box-shadow:inset 3px 0 var(--accent); }
+  .item .n { font-weight:600; }
+  .item .m { color:var(--mute); font-size:12px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:2px; }
+  .bar { height:4px; background:#e9ecef; border-radius:2px; margin-top:5px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--ok); }
+  .badge { display:inline-block; padding:0 7px; border-radius:10px; font-size:11px; font-weight:600; border:1px solid var(--line); background:#f1f3f5; color:#495057; }
+  .badge.open { background:#fff4e0; border-color:#f3c77a; color:#8a6100; }
+  .badge.overdue { background:#ffe3ec; border-color:#f0a0bc; color:#a61e4d; }
+  .badge.submitted { background:#e1f6e6; border-color:#9bd6a8; color:#237a35; }
+  .badge.closed { background:#eceff3; }
+  .badge.vl { background:#e7f0ff; border-color:#b5cdf5; color:#1c4fa0; } .badge.ue { background:#f0e8ff; border-color:#cdb7f2; color:#5b2ea6; }
+  #right { overflow:auto; padding:14px 18px 60px; min-width:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:12px; }
+  .card h3 { margin:0 0 8px; font-size:14px; }
+  h2 { margin:0 0 6px; font-size:20px; }
+  .muted { color:var(--mute); } .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  pre.desc { white-space:pre-wrap; font:13px/1.4 inherit; margin:6px 0 0; max-height:220px; overflow:auto; }
+  .task { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px; }
+  .task .t { font-weight:600; } .pts { background:#e7edff; color:var(--accent); border-radius:10px; padding:0 7px; font-size:11px; font-weight:700; margin-left:6px; }
+  .chip { display:inline-block; padding:1px 8px; margin:2px 3px 2px 0; border-radius:10px; font-size:12px; border:1px solid var(--line); background:#f1f3f5; cursor:pointer; }
+  .chip.k { background:#e1f6e6; border-color:#9bd6a8; } .chip.p { background:#fff4d6; border-color:#efcf75; } .chip.g { background:#ffe3ec; border-color:#f0a0bc; }
+  #cy { height:340px; border:1px solid var(--line); border-radius:8px; background:#fcfcfd; }
+  .legend span { display:inline-block; margin-right:12px; font-size:12px; color:var(--mute); } .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
+  .opt { display:block; width:100%; text-align:left; margin:5px 0; padding:8px 10px; }
+  .opt.right { border-color:var(--ok); background:#e1f6e6; } .opt.wrong { border-color:var(--bad); background:#ffe3ec; }
+  .expl { background:#f6f8ff; border-left:3px solid var(--accent); padding:6px 10px; margin:8px 0; white-space:pre-wrap; }
+  .why { font-size:12px; color:var(--mute); margin-bottom:6px; }
+  .progress { height:6px; background:#e9ecef; border-radius:3px; overflow:hidden; margin:6px 0 10px; } .progress i { display:block; height:100%; background:var(--accent); }
+  table.res { width:100%; border-collapse:collapse; } table.res td { padding:6px 6px; border-top:1px solid #eef0f4; vertical-align:top; }
+  .num { width:28px; color:var(--mute); text-align:right; font-variant-numeric:tabular-nums; }
+  .start { background:#2f9e44; color:#fff; border-radius:4px; padding:0 6px; font-size:11px; font-weight:700; }
+  a { color:var(--accent); } .links a { margin-right:10px; font-size:12px; white-space:nowrap; }
+  .empty { padding:60px 30px; text-align:center; color:var(--mute); }
+  #missing { max-width:640px; margin:80px auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 24px; }
+  code { background:#eef1f6; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← variants</a>
+  <h1>v3 · Submission coach</h1>
+  <small id="hdrinfo"></small>
+  <span class="sp"></span>
+  <small id="mastinfo"></small>
+  <button id="btnReset" class="small" title="Forget all stored mastery and answers">Reset mastery</button>
+</header>
+<div id="app" style="display:contents">
+<main>
+  <aside id="left">
+    <div id="filters">
+      <input type="search" id="fq" placeholder="Search assignments, topics…">
+      <select id="fc"><option value="">All courses</option></select>
+      <select id="ft"><option value="">All types</option><option value="assign">Assignments</option><option value="quiz">Quizzes</option><option value="checkmark">Exercise checklists</option><option value="other">Labs / exams / challenges</option></select>
+      <select id="fs"><option value="">Any status</option><option value="open">Open</option><option value="overdue">Overdue</option><option value="submitted">Submitted</option><option value="closed">Closed</option></select>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <section id="right"><div class="empty">Select an assignment on the left.</div></section>
+</main>
+</div>
+
+<script src="../vendor/cytoscape.min.js"></script>
+<script src="../vendor/dagre.min.js"></script>
+<script src="../vendor/cytoscape-dagre.js"></script>
+<script src="../../data/variants/v3_submit.js"></script>
+<script id="appjs">
+(function () {
+  "use strict";
+  var D = window.VARIANT_DATA_V3_SUBMIT;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!D) {
+    document.body.innerHTML = '<div id="missing"><h2>Data file not found</h2><p>This variant loads <code>data/variants/v3_submit.js</code>, which is generated from your private Moodle scrape and not stored in git.</p><p>Generate it from the repo root:</p><p><code>cd backend; uv run python ../scripts/variants/v3_submit.py</code></p><p class="muted">(needs <code>data/moodle/</code> plus the three <code>data/variants/v3_submit-kb-*.txt</code> knowledge files.)</p><p><a href="index.html">← variants</a></p></div>';
+    return;
+  }
+  var KNOWN = 0.85, UNKNOWN = 0.4;
+  var SHORT = { pm: "PM", ml: "ML-adv", ls: "LSTM", dl: "DL", cv: "CV", av: "AI&Vis", lw: "Law" };
+  var TYPE_LABEL = { assign: "Assignment", quiz: "Quiz", checkmark: "Checklist", lab: "Lab", exam: "Exam", challenge: "Challenge", presentation: "Presentation" };
+
+  // ---------------------------------------------------------------- indexes
+  var T = {}, Lc = {}, Cn = {}, A = {}, kids = {}, byTopic = {};
+  D.topics.forEach(function (t) { T[t.id] = t; });
+  D.lectures.forEach(function (l) { Lc[l.id] = l; });
+  D.courses.forEach(function (c) { Cn[c.key] = c; });
+  D.assignments.forEach(function (a) { A[a.id] = a; a.topics.forEach(function (t) { (byTopic[t] = byTopic[t] || []).push(a.id); }); });
+  D.topics.forEach(function (t) { t.pre.forEach(function (p) { (kids[p] = kids[p] || []).push(t.id); }); });
+  var ancM = {}, descM = {};
+  function anc(t) {
+    if (ancM[t]) return ancM[t];
+    var s = new Set(); ancM[t] = s;
+    (T[t].pre || []).forEach(function (p) { s.add(p); anc(p).forEach(function (x) { s.add(x); }); });
+    return s;
+  }
+  function desc(t) {
+    if (descM[t]) return descM[t];
+    var s = new Set(); descM[t] = s;
+    (kids[t] || []).forEach(function (k) { s.add(k); desc(k).forEach(function (x) { s.add(x); }); });
+    return s;
+  }
+
+  // ---------------------------------------------------------------- helpers
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var qs = (typeof location !== "undefined" && location.search) || "";
+  var todayParam = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(qs);
+  var TODAY = (todayParam ? todayParam[1] : D.today || "2026-12-18") + "T12:00";
+  function fmtDue(iso) {
+    if (!iso) return "no date";
+    var d = new Date(iso + ":00");
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    return days[d.getDay()] + " " + iso.slice(8, 10) + "." + iso.slice(5, 7) + "." + iso.slice(0, 4) + " " + iso.slice(11, 16);
+  }
+  function courseLabel(ck, kind) {
+    if (ck === "bg") return "Background";
+    var c = Cn[ck]; if (!c) return ck;
+    return (SHORT[c.logical] || c.logical) + " " + (kind || c.kind);
+  }
+  function status(a) {
+    if (a.submitted === true) return "submitted";
+    if (!a.due) return "open";
+    if (a.due < TODAY) return a.submitted === false ? "overdue" : "closed";
+    return "open";
+  }
+  var STATUS_TEXT = { submitted: "submitted", open: "open", overdue: "overdue (not submitted)", closed: "closed" };
+  function fileUrl(p) { return "../../" + encodeURI(p).replace(/#/g, "%23"); }
+
+  // ---------------------------------------------------------------- persistence
+  var KEY = "v3_submit.v1";
+  var store = { m: {}, qi: {}, hist: [] };
+  try { var raw = localStorage.getItem(KEY); if (raw) store = JSON.parse(raw); store.m = store.m || {}; store.qi = store.qi || {}; store.hist = store.hist || []; } catch (e) {}
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function mval(t) { var s = store.m[t]; return s ? s.v : undefined; }
+  function mcls(v) { return v === undefined ? "" : v >= KNOWN ? "k" : v <= UNKNOWN ? "g" : "p"; }
+  function setStored(t, v, src) { store.m[t] = { v: v, src: src, t: Date.now() }; }
+
+  // ---------------------------------------------------------------- state
+  var S = { sel: null, scope: null, budget: 10, fresh: false, depth: 3, run: null, cy: null, topicBox: null };
+
+  // ---------------------------------------------------------------- row-back diagnosis
+  function startRun(targets, budget, fresh) {
+    var need = new Set(targets);
+    targets.forEach(function (t) { anc(t).forEach(function (a) { need.add(a); }); });
+    var run = { targets: new Set(targets), need: need, m: {}, src: {}, budget: budget, used: 0, cur: null, log: [], done: false, last: null };
+    if (!fresh) need.forEach(function (t) { var s = store.m[t]; if (s && s.src === "direct") { run.m[t] = s.v; run.src[t] = "prior"; } });
+    S.run = run;
+    // let prior answers propagate
+    need.forEach(function (t) { if (run.src[t] === "prior") propagate(run, t); });
+    nextQuestion(run);
+  }
+  function protectedSrc(run, t) { return run.src[t] === "direct" || run.src[t] === "prior"; }
+  function propagate(run, t) {
+    var v = run.m[t];
+    if (v >= KNOWN) {
+      anc(t).forEach(function (a) {
+        if (!run.need.has(a) || protectedSrc(run, a)) return;
+        run.m[a] = Math.max(run.m[a] === undefined ? 0 : run.m[a], 0.9); run.src[a] = "inferred"; run.from = run.from || {}; run.from[a] = t;
+      });
+    } else if (v <= UNKNOWN) {
+      desc(t).forEach(function (d) {
+        if (!run.need.has(d) || protectedSrc(run, d)) return;
+        run.m[d] = Math.min(run.m[d] === undefined ? 1 : run.m[d], 0.3); run.src[d] = "inferred"; run.from = run.from || {}; run.from[d] = t;
+      });
+    }
+  }
+  function pickNext(run) {
+    var und = function (t) { return run.m[t] === undefined; };
+    var cand = new Set();
+    run.targets.forEach(function (t) { if (und(t)) cand.add(t); });
+    run.need.forEach(function (u) {
+      if (run.m[u] !== undefined && run.m[u] <= UNKNOWN) anc(u).forEach(function (a) { if (run.need.has(a) && und(a)) cand.add(a); });
+    });
+    var best = null, bs = -1;
+    cand.forEach(function (x) {
+      var a = 0, d = 0;
+      anc(x).forEach(function (y) { if (run.need.has(y) && und(y)) a++; });
+      desc(x).forEach(function (y) { if (run.need.has(y) && und(y)) d++; });
+      // binary-search-ish: balance what success (ancestors) and failure (descendants) would settle
+      var score = Math.min(a, d) + 0.1 * a + (run.targets.has(x) ? 0.01 : 0);
+      if (score > bs) { bs = score; best = x; }
+    });
+    return best;
+  }
+  function whyText(run, t) {
+    var unk = [];
+    desc(t).forEach(function (d) { if (run.need.has(d) && run.m[d] !== undefined && run.m[d] <= UNKNOWN && run.src[d] === "direct") unk.push(T[d].name); });
+    if (unk.length) return "Stepping back: prerequisite of “" + unk.slice(0, 2).join("”, “") + "”, which you could not answer.";
+    if (run.targets.has(t)) return "Probing a topic this " + (S.scope === null ? "assignment" : "sub-task") + " needs directly.";
+    return "Probing a prerequisite that separates what you know from what you do not.";
+  }
+  function nextQuestion(run) {
+    if (run.used >= run.budget) { run.done = true; run.cur = null; return; }
+    var t = pickNext(run);
+    if (!t) { run.done = true; run.cur = null; return; }
+    var bank = D.questions[t] || [];
+    if (!bank.length) { run.m[t] = 0.5; run.src[t] = "direct"; return nextQuestion(run); }
+    var i = (store.qi[t] || 0) % bank.length; store.qi[t] = (store.qi[t] || 0) + 1;
+    var q = bank[i], order = null;
+    if (q.t === "mc") { order = q.o.map(function (_, k) { return k; }); for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var tmp = order[k]; order[k] = order[j]; order[j] = tmp; } }
+    run.cur = { t: t, q: q, order: order, why: whyText(run, t), answered: null, revealed: false };
+  }
+  function grade(g) {
+    var run = S.run; if (!run || !run.cur) return;
+    var t = run.cur.t, v = g === "k" ? 0.9 : g === "p" ? 0.6 : 0.2;
+    run.m[t] = v; run.src[t] = "direct"; run.used++; run.log.push({ t: t, g: g });
+    propagate(run, t);
+    // persist everything learned in this run
+    Object.keys(run.m).forEach(function (x) {
+      if (run.src[x] === "direct") setStored(x, run.m[x], "direct");
+      else if (run.src[x] === "inferred" && !(store.m[x] && store.m[x].src === "direct")) setStored(x, run.m[x], "inferred");
+    });
+    store.hist.push({ t: t, g: g, at: Date.now() }); if (store.hist.length > 500) store.hist.shift();
+    persist();
+    nextQuestion(run);
+  }
+  function status4(run, t) { var v = run.m[t]; return v === undefined ? "unchecked" : v >= KNOWN ? "known" : v <= UNKNOWN ? "gap" : "partial"; }
+  function topoOrder(set) {
+    var indeg = {}, out = [], q = [];
+    set.forEach(function (t) { indeg[t] = 0; });
+    set.forEach(function (t) { T[t].pre.forEach(function (p) { if (set.has(p)) indeg[t]++; }); });
+    Object.keys(indeg).sort().forEach(function (t) { if (!indeg[t]) q.push(t); });
+    while (q.length) {
+      var x = q.shift(); out.push(x);
+      (kids[x] || []).forEach(function (k) { if (set.has(k) && --indeg[k] === 0) q.push(k); });
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- left list
+  function logicalOf(ck) { return Cn[ck] ? Cn[ck].logical : ck; }
+  function readiness(a) {
+    if (!a.topics.length) return null;
+    var k = 0; a.topics.forEach(function (t) { if (mval(t) >= KNOWN) k++; });
+    return k / a.topics.length;
+  }
+  function visibleAssignments() {
+    var q = ($("fq").value || "").toLowerCase(), fc = $("fc").value, ft = $("ft").value, fs = $("fs").value;
+    return D.assignments.filter(function (a) {
+      if (fc && logicalOf(a.course) !== fc) return false;
+      if (ft) { var isOther = ["assign", "quiz", "checkmark"].indexOf(a.type) < 0; if (ft === "other" ? !isOther : a.type !== ft) return false; }
+      if (fs && status(a) !== fs) return false;
+      if (q) {
+        var hay = (a.name + " " + courseLabel(a.course, a.kind) + " " + a.topics.map(function (t) { return T[t].name; }).join(" ")).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function renderList() {
+    var items = visibleAssignments();
+    var up = [], past = [], nod = [];
+    items.forEach(function (a) { (!a.due ? nod : a.due >= TODAY ? up : past).push(a); });
+    var byDue = function (x, y) { return (x.due || "") < (y.due || "") ? -1 : (x.due || "") > (y.due || "") ? 1 : x.name < y.name ? -1 : 1; };
+    up.sort(byDue); past.sort(function (x, y) { return -byDue(x, y); }); nod.sort(byDue);
+    var html = "";
+    function group(title, arr) {
+      if (!arr.length) return;
+      html += '<div class="grp">' + title + " (" + arr.length + ")</div>";
+      arr.forEach(function (a) {
+        var st = status(a), r = readiness(a);
+        html += '<div class="item' + (S.sel === a.id ? " sel" : "") + '" data-act="sel" data-id="' + a.id + '">' +
+          '<div class="n">' + esc(a.name) + "</div>" +
+          '<div class="m"><span class="badge ' + a.kind.toLowerCase().replace("/", "") + '">' + esc(courseLabel(a.course, a.kind)) + "</span>" +
+          '<span class="badge">' + esc(TYPE_LABEL[a.type] || a.type) + "</span>" +
+          '<span class="badge ' + st + '">' + STATUS_TEXT[st] + "</span><span>" + fmtDue(a.due) + "</span></div>" +
+          (r === null ? "" : '<div class="bar" title="' + Math.round(r * 100) + '% of topics known"><i style="width:' + Math.round(r * 100) + '%"></i></div>') + "</div>";
+      });
+    }
+    group("Upcoming (due soonest first)", up);
+    group("Past due date", past);
+    group("No date known", nod);
+    $("list").innerHTML = html || '<div class="empty">Nothing matches.</div>';
+  }
+
+  // ---------------------------------------------------------------- right pane
+  function topicChip(t) {
+    var v = mval(t); var c = mcls(v);
+    return '<span class="chip ' + c + '" data-act="topic" data-id="' + t + '" title="' + esc(Lc[T[t].lec] ? Lc[T[t].lec].title : "") + '">' + esc(T[t].name) + "</span>";
+  }
+  function lectureLinks(lec) {
+    if (!lec) return "";
+    var h = "";
+    (lec.files || []).forEach(function (f) { h += '<a href="' + fileUrl(f.path) + '" target="_blank">📄 ' + esc(f.name.length > 46 ? f.name.slice(0, 44) + "…" : f.name) + "</a>"; });
+    (lec.videos || []).forEach(function (v) { h += '<a href="' + esc(v.url) + '" target="_blank">▶ ' + esc(v.name.length > 40 ? v.name.slice(0, 38) + "…" : v.name) + "</a>"; });
+    if (!h && lec.courseUrl) h = '<a href="' + esc(lec.courseUrl) + '" target="_blank">Moodle course</a>' + (lec.note ? ' <span class="muted">(' + esc(lec.note) + ")</span>" : "");
+    return h;
+  }
+  function renderDetail() {
+    var a = A[S.sel];
+    if (!a) { $("right").innerHTML = '<div class="empty">Select an assignment on the left.</div>'; return; }
+    var st = status(a), sess = a.session ? Lc[a.session] : null;
+    var h = "<h2>" + esc(a.name) + "</h2>";
+    h += '<div class="row" style="margin-bottom:10px"><span class="badge ' + a.kind.toLowerCase().replace("/", "") + '">' + esc(courseLabel(a.course, a.kind)) + '</span><span class="badge">' + esc(TYPE_LABEL[a.type] || a.type) + '</span><span class="badge ' + st + '">' + STATUS_TEXT[st] + "</span><b>" + (a.due ? "due " + fmtDue(a.due) : "") + "</b>" +
+      (a.statusText ? '<span class="muted">' + esc(a.statusText) + "</span>" : "") + "</div>";
+    h += '<div class="card"><h3>Description and files</h3>';
+    h += '<div class="links">' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank">Open in Moodle ↗</a>' : "");
+    (a.files || []).forEach(function (f) { if (f.path) h += '<a href="' + fileUrl(f.path) + '" target="_blank">📎 ' + esc(f.name) + "</a>"; });
+    h += "</div>";
+    if (sess) h += '<div class="muted" style="margin-top:4px">Exercise session: ' + esc(sess.title) + "</div>";
+    if (a.section && !sess) h += '<div class="muted" style="margin-top:4px">Section: ' + esc(a.section) + "</div>";
+    if (a.virtual) h += '<div class="muted" style="margin-top:4px">Not a Moodle item: taken from ' + esc(a.source || "the course slides") + ". Due date and exact tasks may differ.</div>";
+    if (a.note) h += '<div class="muted" style="margin-top:4px">Note: ' + esc(a.note) + "</div>";
+    if (a.desc) h += '<pre class="desc">' + esc(a.desc) + "</pre>";
+    if (a.pdfText) h += '<details style="margin-top:6px"><summary>Text of the task PDF (excerpt)</summary><pre class="desc">' + esc(a.pdfText) + "</pre></details>";
+    h += "</div>";
+
+    h += '<div class="card"><h3>Sub-tasks and the topics they need</h3>';
+    if (!a.tasks.length) h += '<div class="muted">No sub-task breakdown.</div>';
+    a.tasks.forEach(function (t, i) {
+      h += '<div class="task"><div><span class="t">' + esc(t.title) + "</span>" + (t.pts ? '<span class="pts">' + esc(t.pts) + " pt</span>" : "") + "</div>" +
+        (t.text ? '<div class="muted">' + esc(t.text) + "</div>" : "") + "<div>" + t.topics.map(topicChip).join("") + "</div>" +
+        (t.topics.length ? '<div style="margin-top:4px"><button class="small" data-act="scope" data-i="' + i + '">Diagnose this sub-task</button></div>' : "") + "</div>";
+    });
+    h += "</div>";
+
+    h += '<div id="topicbox"></div>';
+
+    h += '<div class="card"><h3>Prerequisite chain</h3><div class="row" style="margin-bottom:6px"><span class="muted">scope:</span> <b id="scopeLbl"></b> ' + (S.scope === null ? "" : '<button class="small" data-act="scopeall">whole assignment</button>') + ' <span class="muted">· depth</span> <select id="gdepth">' +
+      [1, 2, 3, 5, 99].map(function (d) { return '<option value="' + d + '"' + (d === S.depth ? " selected" : "") + ">" + (d === 99 ? "all" : d) + "</option>"; }).join("") + '</select> <span class="legend"><span><i style="background:#2f9e44"></i>known</span><span><i style="background:#e8a317"></i>partial</span><span><i style="background:#d6336c"></i>gap</span><span><i style="background:#adb5bd"></i>unchecked</span><span><i style="border:3px solid #3b5bdb;background:#fff"></i>needed by task</span></span></div><div id="cy"></div></div>';
+
+    h += '<div class="card"><h3>Diagnose me (row-back interview)</h3><div class="row"><button class="primary" data-act="diag">Diagnose me</button>' +
+      '<span class="muted">question budget</span><select id="budget">' + [6, 10, 14, 20].map(function (b) { return '<option value="' + b + '"' + (b === S.budget ? " selected" : "") + ">" + b + "</option>"; }).join("") + "</select>" +
+      '<label><input type="checkbox" id="fresh"' + (S.fresh ? " checked" : "") + "> ignore earlier answers</label></div>" +
+      '<div class="muted" style="margin-top:4px">Starts at the topics of the ' + (S.scope === null ? "whole assignment" : "chosen sub-task") + ', steps back into prerequisites when you fail, and skips what your successes already imply.</div><div id="iv"></div></div>';
+    $("right").innerHTML = h;
+    $("gdepth").onchange = function () { S.depth = +this.value; buildGraph(); };
+    $("budget").onchange = function () { S.budget = +this.value; };
+    $("fresh").onchange = function () { S.fresh = this.checked; };
+    renderTopicBox(); renderInterview(); buildGraph();
+  }
+  function scopeTopics() {
+    var a = A[S.sel]; if (!a) return [];
+    if (S.scope !== null && a.tasks[S.scope]) return a.tasks[S.scope].topics.slice();
+    return a.topics.slice();
+  }
+
+  // ---------------------------------------------------------------- topic box
+  function renderTopicBox() {
+    var box = $("topicbox"); if (!box) return;
+    var id = S.topicBox;
+    if (!id || !T[id]) { box.innerHTML = ""; return; }
+    var t = T[id], lec = Lc[t.lec], v = mval(id);
+    var h = '<div class="card"><h3>Topic: ' + esc(t.name) + '</h3><div class="muted">Taught in: ' + esc(lec ? lec.title : "?") + " (" + esc(lec ? courseLabel(lec.course, lec.kind) : "") + ")</div>" +
+      '<div class="links" style="margin:4px 0">' + lectureLinks(lec) + "</div>";
+    if (t.pre.length) h += "<div>Needs: " + t.pre.map(topicChip).join("") + "</div>";
+    var users = (byTopic[id] || []).map(function (x) { return A[x]; }).filter(function (x) { return x.type !== "checkmark"; });
+    if (users.length) h += '<div class="muted">Needed by: ' + users.slice(0, 6).map(function (x) { return '<a href="#" data-act="sel" data-id="' + x.id + '">' + esc(x.name.length > 34 ? x.name.slice(0, 32) + "…" : x.name) + "</a>"; }).join(" · ") + (users.length > 6 ? " …" : "") + "</div>";
+    h += '<div class="row" style="margin-top:6px"><span class="muted">your level: <b>' + (v === undefined ? "unknown" : v >= KNOWN ? "known" : v <= UNKNOWN ? "gap" : "partial") + (store.m[id] ? " (" + store.m[id].src + ")" : "") + '</b></span><button class="small ok" data-act="mark" data-id="' + id + '" data-v="0.9">I know this</button><button class="small mid" data-act="mark" data-id="' + id + '" data-v="0.6">Partly</button><button class="small bad" data-act="mark" data-id="' + id + '" data-v="0.2">Not yet</button><button class="small" data-act="mark" data-id="' + id + '" data-v="clear">Clear</button></div></div>';
+    box.innerHTML = h;
+  }
+
+  // ---------------------------------------------------------------- graph
+  function graphNodes() {
+    var targets = scopeTopics(), seen = {}, order = [], depthOf = {}, q = [];
+    targets.forEach(function (t) { seen[t] = 0; order.push(t); q.push(t); });
+    while (q.length && order.length < 70) {
+      var x = q.shift();
+      if (seen[x] >= S.depth) continue;
+      T[x].pre.forEach(function (p) { if (!(p in seen) && order.length < 70) { seen[p] = seen[x] + 1; order.push(p); q.push(p); } });
+    }
+    return { ids: order, targets: new Set(targets) };
+  }
+  function buildGraph() {
+    var lbl = $("scopeLbl"); if (lbl) { var a = A[S.sel]; lbl.textContent = S.scope === null ? "whole assignment" : a.tasks[S.scope].title; }
+    var el = $("cy"); if (!el || typeof cytoscape === "undefined") { if (el) el.innerHTML = '<div class="empty">Cytoscape not loaded.</div>'; return; }
+    var g = graphNodes(), set = new Set(g.ids), els = [];
+    g.ids.forEach(function (t) { els.push({ data: { id: t, label: T[t].name.length > 30 ? T[t].name.slice(0, 28) + "…" : T[t].name, target: g.targets.has(t) ? 1 : 0 } }); });
+    g.ids.forEach(function (t) { T[t].pre.forEach(function (p) { if (set.has(p)) els.push({ data: { id: p + ">" + t, source: p, target: t } }); }); });
+    if (S.cy) { try { S.cy.destroy(); } catch (e) {} }
+    var layout = { name: "breadthfirst", directed: true, spacingFactor: 0.9, padding: 8 };
+    try { if (cytoscape.prototype && typeof window.cytoscapeDagre !== "undefined") { try { cytoscape.use(window.cytoscapeDagre); } catch (e) {} layout = { name: "dagre", rankDir: "LR", nodeSep: 10, rankSep: 70, padding: 8 }; } } catch (e) {}
+    S.cy = cytoscape({
+      container: el, elements: els, layout: layout, wheelSensitivity: 2.5,
+      style: [
+        { selector: "node", style: { label: "data(label)", "font-size": 10, "text-valign": "center", "text-halign": "center", shape: "round-rectangle", width: "label", height: 22, padding: "6px", "background-color": "#adb5bd", color: "#111", "text-wrap": "none", "border-width": 1, "border-color": "#868e96" } },
+        { selector: "node[target = 1]", style: { "border-width": 3, "border-color": "#3b5bdb" } },
+        { selector: "node.k", style: { "background-color": "#8ce99a" } }, { selector: "node.p", style: { "background-color": "#ffe066" } }, { selector: "node.g", style: { "background-color": "#faa2c1" } },
+        { selector: "edge", style: { width: 1.2, "line-color": "#adb5bd", "target-arrow-color": "#868e96", "target-arrow-shape": "triangle", "curve-style": "bezier", "arrow-scale": 0.8 } }
+      ]
+    });
+    S.cy.on("tap", "node", function (e) { S.topicBox = e.target.id(); renderTopicBox(); });
+    paintGraph();
+  }
+  function paintGraph() {
+    if (!S.cy) return;
+    S.cy.nodes().forEach(function (n) {
+      var t = n.id(), v = S.run && S.run.m[t] !== undefined && S.run.need.has(t) ? S.run.m[t] : mval(t);
+      n.removeClass("k p g"); var c = mcls(v); if (c) n.addClass(c);
+    });
+  }
+
+  // ---------------------------------------------------------------- interview + result
+  function renderInterview() {
+    var box = $("iv"); if (!box) return;
+    var run = S.run;
+    if (!run || run.aid !== S.sel) { box.innerHTML = ""; return; }
+    var h = "";
+    var pct = Math.min(100, Math.round(100 * run.used / run.budget));
+    if (!run.done && run.cur) {
+      var c = run.cur, q = c.q, t = T[c.t], lec = Lc[t.lec];
+      h += '<div class="progress"><i style="width:' + pct + '%"></i></div>';
+      h += '<div class="why">Question ' + (run.used + 1) + " of at most " + run.budget + " · " + esc(c.why) + "</div>";
+      h += '<div class="muted">' + esc(t.name) + " · " + esc(lec ? lec.title : "") + "</div>";
+      h += '<div style="font-size:15px;margin:6px 0"><b>' + esc(q.q) + "</b></div>";
+      if (q.t === "mc") {
+        c.order.forEach(function (oi, pos) {
+          var cls = "opt";
+          if (c.answered !== null) { if (oi === q.a) cls += " right"; else if (oi === c.answered) cls += " wrong"; }
+          h += '<button class="' + cls + '" data-act="mc" data-oi="' + oi + '"' + (c.answered !== null ? " disabled" : "") + ">" + String.fromCharCode(65 + pos) + ". " + esc(q.o[oi]) + "</button>";
+        });
+        if (c.answered === null) h += '<button class="small bad" data-act="grade" data-g="u">I don’t know</button>';
+        else {
+          h += '<div class="expl">' + (c.answered === q.a ? "✔ Correct. " : "✘ Not quite. ") + esc(q.e || "") + "</div>";
+          h += '<button class="primary" data-act="grade" data-g="' + (c.answered === q.a ? "k" : "u") + '">Next →</button>';
+        }
+      } else {
+        if (!c.revealed) h += '<button class="primary" data-act="reveal">Reveal model answer</button> <button class="small bad" data-act="grade" data-g="u">No idea</button>';
+        else {
+          h += '<div class="expl">' + esc(q.m) + "</div><div class=\"muted\">Be honest: could you have said this?</div>";
+          h += '<div class="row" style="margin-top:6px"><button class="ok" data-act="grade" data-g="k">I can explain this</button><button class="mid" data-act="grade" data-g="p">Roughly</button><button class="bad" data-act="grade" data-g="u">No</button></div>';
+        }
+      }
+      h += '<div style="margin-top:10px"><button class="small" data-act="stop">Stop and show result</button></div>';
+    } else {
+      h += renderResult(run);
+    }
+    box.innerHTML = h;
+    paintGraph(); renderList(); updateMast();
+  }
+  function renderResult(run) {
+    var order = topoOrder(run.need), rows = [], known = 0;
+    order.forEach(function (t) { if (status4(run, t) === "known") known++; else rows.push(t); });
+    var gaps = rows.filter(function (t) { return status4(run, t) === "gap"; }).length;
+    var h = '<div class="progress"><i style="width:100%"></i></div>';
+    h += "<h3>Result: start explaining here</h3>";
+    h += '<div class="muted">' + run.used + " questions asked · " + known + " of " + order.length + " topics in the chain look known · " + gaps + " gaps" + (rows.length - gaps ? " · " + (rows.length - gaps) + " partial or unchecked" : "") + ".</div>";
+    if (!rows.length) { h += '<div class="expl">You seem ready for this task. Go and solve it.</div>'; return h + '<button data-act="again">Diagnose again</button>'; }
+    h += '<table class="res">';
+    var first = true, n = 0;
+    rows.forEach(function (t) {
+      n++; var tp = T[t], lec = Lc[tp.lec], s = status4(run, t);
+      var blocked = tp.pre.some(function (p) { return run.need.has(p) && status4(run, p) !== "known" && status4(run, p) !== "partial"; });
+      var open = tp.pre.every(function (p) { return !run.need.has(p) || status4(run, p) === "known"; });
+      var tag = open ? '<span class="start">START HERE</span> ' : "";
+      var why = s === "gap" ? (run.src[t] === "direct" ? "you could not answer" : "implied by a failed " + (run.from && run.from[t] && T[run.from[t]] ? "prerequisite-dependent topic “" + esc(T[run.from[t]].name) + "”" : "answer")) : s === "partial" ? "partly known" : "not checked (budget used up)";
+      h += '<tr><td class="num">' + n + '.</td><td>' + tag + "<b>" + topicChipPlain(t) + '</b> <span class="badge ' + (s === "gap" ? "overdue" : s === "partial" ? "open" : "closed") + '">' + s + '</span> <span class="muted">' + why + "</span>" +
+        '<div class="muted">taught in ' + esc(lec ? lec.title : "?") + " (" + esc(lec ? courseLabel(lec.course, lec.kind) : "") + ')</div><div class="links">' + lectureLinks(lec) + "</div></td>" +
+        '<td style="white-space:nowrap"><button class="small ok" data-act="markrun" data-id="' + t + '">got it</button></td></tr>';
+    });
+    h += "</table>";
+    h += '<div class="muted" style="margin-top:6px">Order = topological: earlier rows are prerequisites of later ones, the last rows lead up to the assignment. ' + known + " known topics are hidden.</div>";
+    h += '<div style="margin-top:8px"><button data-act="again">Diagnose again</button></div>';
+    return h;
+  }
+  function topicChipPlain(t) { return '<a href="#" data-act="topic" data-id="' + t + '" style="color:inherit;text-decoration:none">' + esc(T[t].name) + "</a>"; }
+  function updateMast() {
+    var n = 0, k = 0; Object.keys(store.m).forEach(function (t) { if (T[t]) { n++; if (store.m[t].v >= KNOWN) k++; } });
+    $("mastinfo").textContent = n ? k + " known / " + n + " rated topics (stored in this browser)" : "no mastery stored yet";
+  }
+
+  // ---------------------------------------------------------------- events
+  function select(id) { S.sel = id; S.scope = null; S.run = null; S.topicBox = null; renderList(); renderDetail(); }
+  document.addEventListener("click", function (e) {
+    var el = e.target; while (el && el !== document && !(el.getAttribute && el.getAttribute("data-act"))) el = el.parentNode;
+    if (!el || el === document) return;
+    var act = el.getAttribute("data-act"), id = el.getAttribute("data-id");
+    if (act === "sel") { e.preventDefault(); select(id); }
+    else if (act === "topic") { e.preventDefault(); S.topicBox = id; renderTopicBox(); var tb = $("topicbox"); if (tb && tb.scrollIntoView) tb.scrollIntoView({ block: "nearest" }); }
+    else if (act === "scope") { S.scope = +el.getAttribute("data-i"); S.run = null; renderDetail(); runDiag(); }
+    else if (act === "scopeall") { S.scope = null; S.run = null; renderDetail(); }
+    else if (act === "diag") { runDiag(); }
+    else if (act === "again") { runDiag(); }
+    else if (act === "reveal") { S.run.cur.revealed = true; renderInterview(); }
+    else if (act === "mc") { S.run.cur.answered = +el.getAttribute("data-oi"); renderInterview(); }
+    else if (act === "grade") { grade(el.getAttribute("data-g")); renderInterview(); }
+    else if (act === "stop") { S.run.done = true; S.run.cur = null; renderInterview(); }
+    else if (act === "mark") { var v = el.getAttribute("data-v"); if (v === "clear") delete store.m[id]; else setStored(id, parseFloat(v), "direct"); persist(); renderList(); renderTopicBox(); paintGraph(); updateMast(); }
+    else if (act === "markrun") { setStored(id, 0.9, "direct"); persist(); if (S.run) { S.run.m[id] = 0.9; S.run.src[id] = "direct"; propagate(S.run, id); } renderInterview(); }
+  });
+  function runDiag() {
+    var tg = scopeTopics(); if (!tg.length) return;
+    startRun(tg, S.budget, S.fresh); S.run.aid = S.sel;
+    if (!$("iv")) renderDetail(); else renderInterview();
+    var iv = $("iv"); if (iv && iv.scrollIntoView) iv.scrollIntoView({ block: "nearest" });
+  }
+  ["fq", "fc", "ft", "fs"].forEach(function (id) { $(id).addEventListener(id === "fq" ? "input" : "change", renderList); });
+  $("btnReset").addEventListener("click", function () {
+    if (typeof confirm === "function" && !confirm("Forget all stored mastery and answers?")) return;
+    store = { m: {}, qi: {}, hist: [] }; persist(); S.run = null; renderList(); renderDetail(); updateMast();
+  });
+
+  // ---------------------------------------------------------------- init
+  var logical = {}; D.courses.forEach(function (c) { logical[c.logical] = c.title; });
+  Object.keys(logical).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = (SHORT[k] || k) + ": " + logical[k]; $("fc").appendChild(o); });
+  var st = D.stats || {};
+  $("hdrinfo").textContent = st.assignments + " items · " + st.topics + " topics · " + st.prereqEdges + " prerequisite edges · snapshot " + D.today;
+  renderList(); updateMast();
+  var first = D.assignments.filter(function (a) { return a.due && a.due >= TODAY && a.type !== "checkmark"; }).sort(function (x, y) { return x.due < y.due ? -1 : 1; })[0];
+  if (first) select(first.id);
+  window.__v3 = { S: S, D: D, startRun: startRun, grade: grade, anc: anc, topoOrder: topoOrder, status: status, T: T };
+})();
+</script>
+</body>
+</html>

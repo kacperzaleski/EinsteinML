@@ -1,6 +1,7 @@
 """Turn a syllabus / course page / PDF into a Course mapped onto the ontology. Owner: A.
 
-TODO(A): real scraping of the uni portal (likely behind SSO; keep PDF/text upload as the fallback).
+Public pages: prefer Olostep (OLOSTEP_API_KEY) for JS-rendered handbooks.
+SSO portals: fall back to PDF/text upload.
 """
 import io
 import re
@@ -13,12 +14,18 @@ import httpx
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
+from app.knowledge import olostep
 from app.knowledge.graph import get_courses, get_graph
 from app.shared import llm
 from app.shared.schemas import Assignment, Course
 
 
 def text_from_url(url: str) -> str:
+    if olostep.available():
+        try:
+            return olostep.scrape_text(url, wait_ms=1500)
+        except olostep.OlostepError:
+            pass  # fall through to plain HTTP
     r = httpx.get(url, follow_redirects=True, timeout=20)
     r.raise_for_status()
     if "pdf" in r.headers.get("content-type", ""):

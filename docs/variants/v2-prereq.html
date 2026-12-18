@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EinsteinML variant v2: prerequisite map</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#172026;--mut:#65717a;--rule:#d8ddd8;--card:#fff;--teal:#0b5d63;--green:#2f8f46;--yellow:#c58b00;--red:#b24747;--blue:#2a70b8;--violet:#7754b8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.42 system-ui,Segoe UI,sans-serif;display:flex;flex-direction:column}
+a{color:var(--teal)}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--rule);background:#fff}
+h1{font-size:18px;margin:0}
+button,input{font:inherit}
+button{border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:7px;padding:5px 10px;cursor:pointer}
+button.ghost{background:#fff;color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+input[type=search]{border:1px solid var(--rule);border-radius:7px;padding:6px 9px;min-width:240px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:310px minmax(0,1fr) 330px}
+aside{min-height:0;overflow:auto;background:#fff;border-right:1px solid var(--rule);padding:12px}
+#panel{border-right:0;border-left:1px solid var(--rule)}
+#cy{min-width:0;min-height:0;background:linear-gradient(#fff,#f7fbfb)}
+h2{font-size:15px;margin:10px 0 6px}
+h3{font-size:13px;margin:12px 0 5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.muted{color:var(--mut)}
+.small{font-size:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:9px;margin:8px 0}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;border:1px solid var(--rule);border-radius:999px;padding:1px 7px;margin:2px;background:#fff;font-size:12px}
+.list button{display:block;width:100%;text-align:left;margin:4px 0;border-color:var(--rule);background:#fff;color:var(--ink)}
+.list button:hover{border-color:var(--teal)}
+label{display:block;margin:4px 0}
+#empty{padding:24px;max-width:760px}
+.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-2px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← variants</a>
+  <h1>v2 Prerequisite map</h1>
+  <span class="muted" id="stats"></span>
+  <button class="ghost" id="fit">fit</button>
+  <button class="ghost" id="frontier">frontier</button>
+  <button class="ghost" id="clear">clear overlay</button>
+  <input type="search" id="q" placeholder="find a concept, lecture, assignment">
+  <span class="legend small">
+    <span><i class="sw" style="background:#2f8f46"></i>known</span>
+    <span><i class="sw" style="background:#c58b00"></i>unsure</span>
+    <span><i class="sw" style="background:#b7c0c7"></i>unknown</span>
+  </span>
+</header>
+<main id="app">
+  <aside>
+    <h2>Courses and parts</h2>
+    <p class="muted small">Courses, VL/UE parts, lectures, and assignments are overlays on the concept DAG. Click a concept to toggle mastery.</p>
+    <div id="courseFilters"></div>
+    <h2>Lectures</h2>
+    <div class="list" id="lectures"></div>
+    <h2>Assignments and quizzes</h2>
+    <div class="list" id="assignments"></div>
+  </aside>
+  <div id="cy"></div>
+  <aside id="panel"></aside>
+</main>
+<div id="empty" hidden></div>
+<script src="../vendor/cytoscape.min.js"></script>
+<script src="../vendor/dagre.min.js"></script>
+<script src="../vendor/cytoscape-dagre.js"></script>
+<script src="../../data/variants/v2_prereq.js"></script>
+<script src="../../data/moodle/details.js"></script>
+<script>
+const DATA = window.VARIANT_DATA_V2_PREREQ;
+const DETAILS = window.MOODLE_DETAILS || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const byId = arr => new Map(arr.map(x => [x.id, x]));
+const courseById = DATA ? byId(DATA.courses) : new Map();
+const lectureById = DATA ? byId(DATA.lectures) : new Map();
+const assignmentById = DATA ? byId(DATA.assignments) : new Map();
+const conceptById = DATA ? byId(DATA.concepts) : new Map();
+const masteryKey = "einsteinml:v2_prereq:mastery";
+let mastery = {};
+let cy = null;
+let selectedCourses = new Set();
+let activeDepths = new Map();
+
+if (!DATA) {
+  $("app").hidden = true;
+  $("empty").hidden = false;
+  $("empty").innerHTML = `<h2>Prerequisite-map data is missing</h2>
+    <p>Run <code>cd backend; uv run python ../scripts/variants/v2_prereq.py</code>, then reopen this file.</p>`;
+} else {
+  try { mastery = JSON.parse(localStorage.getItem(masteryKey) || "{}"); } catch { mastery = {}; }
+  init();
+}
+
+function init() {
+  $("stats").textContent = `${DATA.stats.courses} courses · ${DATA.stats.lectures} lectures · ${DATA.stats.topics} concepts · ${DATA.stats.assignments} assignments · ${DATA.stats.prereqEdges} requires edges`;
+  if (window.cytoscapeDagre) cytoscape.use(window.cytoscapeDagre);
+  renderFilters();
+  renderLists();
+  buildGraph();
+  renderPanel(`<h2>How to read this</h2>
+    <p>The graph is a top-to-bottom prerequisite DAG. Edges mean <b>requires</b>.</p>
+    <p>Select a lecture to see the concepts it teaches. Select an assignment to see required concepts plus all transitive prerequisites, with depth rings.</p>
+    <p>Click concept nodes to cycle <b>unknown → known → unsure</b>. The frontier button marks concepts whose prerequisites are known but which are not known yet.</p>`);
+}
+
+function renderFilters() {
+  $("courseFilters").innerHTML = DATA.courses.map(c => {
+    const parts = c.parts.map(pid => DATA.parts.find(p => p.id === pid)?.type).filter(Boolean).join(" + ");
+    return `<label><input type="checkbox" value="${esc(c.id)}"> ${esc(c.title)} <span class="muted small">${esc(parts)}</span></label>`;
+  }).join("");
+  $("courseFilters").addEventListener("change", () => {
+    selectedCourses = new Set([...$("courseFilters").querySelectorAll("input:checked")].map(x => x.value));
+    applyCourseFilter();
+    renderLists();
+  });
+}
+
+function renderLists() {
+  const matchesCourse = item => !selectedCourses.size || selectedCourses.has(item.courseId);
+  $("lectures").innerHTML = DATA.lectures.filter(matchesCourse).map(l => {
+    const c = courseById.get(l.courseId);
+    const p = DATA.parts.find(x => x.id === l.partId);
+    return `<button data-lecture="${esc(l.id)}">${esc(l.title)}<br><span class="muted small">${esc(c?.title)} · ${esc(p?.type)} · ${l.topicIds.length} concepts</span></button>`;
+  }).join("");
+  $("assignments").innerHTML = DATA.assignments.filter(matchesCourse).map(a => {
+    const c = courseById.get(a.courseId);
+    const due = a.dates?.due || a.dates?.closes || a.dates?.close || "";
+    return `<button data-assignment="${esc(a.id)}">${esc(a.title)}<br><span class="muted small">${esc(c?.title)} · ${esc(a.type)}${due ? " · " + esc(due) : ""}</span></button>`;
+  }).join("");
+  $("lectures").onclick = e => {
+    const button = e.target.closest("[data-lecture]");
+    if (button) showLecture(button.dataset.lecture);
+  };
+  $("assignments").onclick = e => {
+    const button = e.target.closest("[data-assignment]");
+    if (button) showAssignment(button.dataset.assignment);
+  };
+}
+
+function buildGraph() {
+  const nodes = DATA.concepts.map(c => ({
+    data: {id: c.id, label: c.name, domain: c.domain, courses: c.courses || [], lectures: c.lectures || []}
+  }));
+  const edges = DATA.edges.map(e => ({data: {id: `${e.source}->${e.target}`, source: e.source, target: e.target}}));
+  cy = cytoscape({
+    container: $("cy"),
+    elements: [...nodes, ...edges],
+    layout: {name: "dagre", rankDir: "TB", nodeSep: 28, rankSep: 58, edgeSep: 10, animate: false},
+    wheelSensitivity: 2.5, minZoom: 0.05, maxZoom: 3,
+    style: [
+      {selector:"node",style:{"label":"data(label)","text-wrap":"wrap","text-max-width":105,"font-size":10,"text-valign":"center","text-halign":"center","width":86,"height":38,"shape":"round-rectangle","background-color":"#b7c0c7","border-color":"#69747d","border-width":1,"color":"#172026","overlay-opacity":0}},
+      {selector:"edge",style:{"curve-style":"bezier","target-arrow-shape":"triangle","target-arrow-color":"#9aa5ad","line-color":"#c6cdd2","width":1.2,"arrow-scale":.75}},
+      {selector:".known",style:{"background-color":"#2f8f46","border-color":"#1f6b32","color":"#fff"}},
+      {selector:".unsure",style:{"background-color":"#c58b00","border-color":"#8f6500","color":"#fff"}},
+      {selector:".unknown",style:{"background-color":"#b7c0c7","border-color":"#69747d"}},
+      {selector:".dim",style:{"opacity":.12}},
+      {selector:".active",style:{"opacity":1,"border-width":3,"border-color":"#0b5d63","z-index":20}},
+      {selector:"edge.active",style:{"line-color":"#0b5d63","target-arrow-color":"#0b5d63","width":2.5,"opacity":1,"z-index":10}},
+      {selector:".frontier",style:{"border-width":4,"border-color":"#7754b8"}},
+      {selector:".depth0",style:{"background-color":"#2a70b8","color":"#fff"}},
+      {selector:".depth1",style:{"background-color":"#5f8fd0","color":"#fff"}},
+      {selector:".depth2",style:{"background-color":"#8bb0df"}},
+      {selector:".depth3",style:{"background-color":"#b9cdea"}},
+      {selector:".depth4",style:{"background-color":"#dbe6f5"}}
+    ]
+  });
+  cy.on("tap", "node", ev => cycleMastery(ev.target.id()));
+  cy.on("select tap", "node", ev => showConcept(ev.target.id()));
+  applyMastery();
+  applyCourseFilter();
+}
+
+function applyMastery() {
+  cy.nodes().removeClass("known unsure unknown");
+  cy.nodes().forEach(n => n.addClass(mastery[n.id()] || "unknown"));
+}
+
+function cycleMastery(id) {
+  const next = {unknown:"known", known:"unsure", unsure:"unknown"}[mastery[id] || "unknown"];
+  mastery[id] = next === "unknown" ? undefined : next;
+  Object.keys(mastery).forEach(k => mastery[k] === undefined && delete mastery[k]);
+  localStorage.setItem(masteryKey, JSON.stringify(mastery));
+  applyMastery();
+  if (activeDepths.size) applyDepths(activeDepths);
+}
+
+function applyCourseFilter() {
+  if (!cy) return;
+  cy.elements().removeClass("dim");
+  if (!selectedCourses.size) return;
+  cy.nodes().forEach(n => {
+    const courses = n.data("courses") || [];
+    if (!courses.some(c => selectedCourses.has(c))) n.addClass("dim");
+  });
+  cy.edges().forEach(e => {
+    if (e.source().hasClass("dim") || e.target().hasClass("dim")) e.addClass("dim");
+  });
+  const shown = cy.nodes().not(".dim");
+  if (shown.length && !activeDepths.size) cy.animate({fit: {eles: shown, padding: 50}}, {duration: 250});
+}
+
+function reversePrereqs() {
+  const rev = new Map();
+  for (const e of DATA.edges) {
+    if (!rev.has(e.target)) rev.set(e.target, []);
+    rev.get(e.target).push(e.source);
+  }
+  return rev;
+}
+
+function prereqDepths(topicIds) {
+  const rev = reversePrereqs();
+  const depths = new Map();
+  const q = topicIds.map(id => [id, 0]);
+  for (const id of topicIds) depths.set(id, 0);
+  while (q.length) {
+    const [id, depth] = q.shift();
+    for (const pre of rev.get(id) || []) {
+      if (!depths.has(pre) || depths.get(pre) > depth + 1) {
+        depths.set(pre, depth + 1);
+        q.push([pre, depth + 1]);
+      }
+    }
+  }
+  return depths;
+}
+
+function applyDepths(depths) {
+  activeDepths = depths;
+  cy.elements().removeClass("active frontier depth0 depth1 depth2 depth3 depth4 dim");
+  cy.nodes().forEach(n => {
+    if (!depths.has(n.id())) n.addClass("dim");
+    else n.addClass(`active depth${Math.min(depths.get(n.id()), 4)}`);
+  });
+  cy.edges().forEach(e => {
+    if (depths.has(e.source().id()) && depths.has(e.target().id())) e.addClass("active");
+    else e.addClass("dim");
+  });
+  applyCourseFilter();
+  const act = cy.nodes(".active");
+  if (act.length) cy.animate({fit: {eles: act, padding: 50}}, {duration: 250});
+}
+
+function showLecture(id) {
+  const l = lectureById.get(id);
+  if (!l) return;
+  applyDepths(new Map(l.topicIds.map(t => [t, 0])));
+  const c = courseById.get(l.courseId);
+  const p = DATA.parts.find(x => x.id === l.partId);
+  renderPanel(`<h2>${esc(l.title)}</h2>
+    <p class="muted">${esc(c?.title)} · ${esc(p?.type)} · ${l.activityCount} Moodle activities</p>
+    <h3>Teaches</h3>${chips(l.topicIds)}`);
+}
+
+function showAssignment(id) {
+  const a = assignmentById.get(id);
+  if (!a) return;
+  const depths = prereqDepths(a.topicIds);
+  applyDepths(depths);
+  const c = courseById.get(a.courseId);
+  const depthCounts = {};
+  depths.forEach(d => depthCounts[d] = (depthCounts[d] || 0) + 1);
+  renderPanel(`<h2>${esc(a.title)}</h2>
+    <p class="muted">${esc(c?.title)} · ${esc(a.type)}</p>
+    ${a.description ? `<p>${esc(a.description)}</p>` : ""}
+    ${Object.keys(a.dates || {}).length ? `<h3>Dates</h3>${Object.entries(a.dates).map(([k,v]) => `<span class="pill">${esc(k)}: ${esc(v)}</span>`).join("")}` : ""}
+    ${Object.keys(a.status || {}).length ? `<h3>Status</h3>${Object.entries(a.status).map(([k,v]) => `<span class="pill">${esc(k)}: ${esc(v)}</span>`).join("")}` : ""}
+    <h3>Required concepts and transitive prerequisites</h3>
+    <p class="muted small">${Object.entries(depthCounts).map(([d,n]) => `depth ${d}: ${n}`).join(" · ")}</p>
+    ${chips([...depths.keys()])}`);
+}
+
+function showConcept(id) {
+  const c = conceptById.get(id);
+  if (!c) return;
+  const taught = DATA.lectures.filter(l => (c.lectures || []).includes(l.id));
+  const used = DATA.assignments.filter(a => a.topicIds.includes(id));
+  const reqs = DATA.edges.filter(e => e.target === id).map(e => e.source);
+  const unlocks = DATA.edges.filter(e => e.source === id).map(e => e.target);
+  renderPanel(`<h2>${esc(c.name)}</h2>
+    <p><span class="pill">${esc(c.domain)}</span><span class="pill">${esc(mastery[id] || "unknown")}</span></p>
+    <h3>Requires</h3>${chips(reqs)}
+    <h3>Unlocks</h3>${chips(unlocks)}
+    <h3>Taught in</h3>${taught.length ? taught.map(l => `<div class="card"><b>${esc(l.title)}</b><br><span class="muted small">${esc(courseById.get(l.courseId)?.title)}</span></div>`).join("") : `<p class="muted">No lecture overlay.</p>`}
+    <h3>Needed by assignments</h3>${used.length ? used.map(a => `<div class="card"><b>${esc(a.title)}</b><br><span class="muted small">${esc(courseById.get(a.courseId)?.title)}</span></div>`).join("") : `<p class="muted">No direct assignment overlay.</p>`}`);
+}
+
+function chips(ids) {
+  if (!ids.length) return `<p class="muted">None</p>`;
+  return `<div>${ids.map(id => `<button class="pill" onclick="focusConcept('${esc(id)}')">${esc(conceptById.get(id)?.name || id)}</button>`).join("")}</div>`;
+}
+
+function focusConcept(id) {
+  const n = cy.getElementById(id);
+  if (n.length) {
+    cy.animate({center:{eles:n}, zoom:Math.max(cy.zoom(), 1.2)}, {duration:180});
+    showConcept(id);
+  }
+}
+
+function renderPanel(html) {
+  $("panel").innerHTML = html;
+}
+
+$("fit").onclick = () => cy && cy.fit(undefined, 35);
+$("clear").onclick = () => {
+  activeDepths = new Map();
+  cy.elements().removeClass("active frontier depth0 depth1 depth2 depth3 depth4 dim");
+  applyMastery();
+  applyCourseFilter();
+};
+$("frontier").onclick = () => {
+  const known = id => mastery[id] === "known";
+  const incoming = new Map();
+  for (const e of DATA.edges) {
+    if (!incoming.has(e.target)) incoming.set(e.target, []);
+    incoming.get(e.target).push(e.source);
+  }
+  cy.elements().removeClass("active frontier depth0 depth1 depth2 depth3 depth4 dim");
+  cy.nodes().forEach(n => {
+    const prereqs = incoming.get(n.id()) || [];
+    const isFrontier = mastery[n.id()] !== "known" && prereqs.length && prereqs.every(known);
+    if (isFrontier) n.addClass("frontier active"); else n.addClass("dim");
+  });
+  applyCourseFilter();
+  renderPanel(`<h2>Mastery frontier</h2><p>Highlighted concepts have all listed prerequisites marked known, but are not yet known themselves.</p>`);
+};
+$("q").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const q = e.currentTarget.value.toLowerCase().trim();
+  if (!q) return;
+  const c = DATA.concepts.find(x => x.name.toLowerCase().includes(q));
+  if (c) return focusConcept(c.id);
+  const l = DATA.lectures.find(x => x.title.toLowerCase().includes(q));
+  if (l) return showLecture(l.id);
+  const a = DATA.assignments.find(x => x.title.toLowerCase().includes(q));
+  if (a) return showAssignment(a.id);
+});
+</script>
+</body>
+</html>

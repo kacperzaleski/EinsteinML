@@ -1,0 +1,2938 @@
+[
+ {
+  "id": "ai-bsc/ai-basics-and-practical-training/hands-on-ai-ii",
+  "title": "Hands-on AI II",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 1.5 ECTS",
+  "concept_ids": [
+   "python-numpy",
+   "supervised-learning",
+   "mlp"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197961"
+ },
+ {
+  "id": "ai-bsc/ai-basics-and-practical-training/hands-on-ai-i",
+  "title": "Hands-on AI I",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [
+   "python-numpy",
+   "supervised-learning"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197964"
+ },
+ {
+  "id": "ai-bsc/ai-basics-and-practical-training/introduction-to-ai",
+  "title": "Introduction to AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197967"
+ },
+ {
+  "id": "ai-bsc/ai-basics-and-practical-training/practical-work-in-ai",
+  "title": "Practical Work in AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "PR 7.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197968"
+ },
+ {
+  "id": "ai-bsc/ai-basics-and-practical-training/seminar-in-ai",
+  "title": "Seminar in AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "SE 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197969"
+ },
+ {
+  "id": "ai-bsc/ai-basics-and-practical-training/artificial-intelligence",
+  "title": "Artificial Intelligence",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197970"
+ },
+ {
+  "id": "ai-bsc/ai-and-society/gender-studies/gender-and-diversity-in-computer-science-and-engineering-perspectives-from-sociocultural-studies-and-ethics",
+  "title": "Gender and Diversity in Computer Science and Engineering: Perspectives from Sociocultural Studies and Ethics",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197974"
+ },
+ {
+  "id": "ai-bsc/ai-and-society/gender-studies/ethik-und-gender-studies",
+  "title": "Ethik und Gender Studies",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198471"
+ },
+ {
+  "id": "ai-bsc/ai-and-society/gender-studies/gender-studies-und-soziale-kompetenz",
+  "title": "Gender Studies und soziale Kompetenz",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197976"
+ },
+ {
+  "id": "ai-bsc/ai-and-society/gender-studies/introduction-into-gender-studies-in-science-and-engineering",
+  "title": "Introduction into Gender Studies in Science and Engineering",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197977"
+ },
+ {
+  "id": "ai-bsc/ai-and-society/gender-studies/einf-hrung-in-ikt-gesellschaft-gender-und-diversity",
+  "title": "Einführung in IKT, Gesellschaft, Gender und Diversity",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KS 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197978"
+ },
+ {
+  "id": "ai-bsc/ai-and-society/current-topics-in-ai",
+  "title": "Current Topics in AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197979"
+ },
+ {
+  "id": "ai-bsc/ai-and-society/responsible-ai",
+  "title": "Responsible AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197980"
+ },
+ {
+  "id": "ai-bsc/ai-and-society/technology-and-society",
+  "title": "Technology and Society",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197984"
+ },
+ {
+  "id": "ai-bsc/computer-science/algorithms-and-data-structures-1",
+  "title": "Algorithms and Data Structures 1",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197986"
+ },
+ {
+  "id": "ai-bsc/computer-science/programming-in-python-ii",
+  "title": "Programming in Python II",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [
+   "python-numpy"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197988"
+ },
+ {
+  "id": "ai-bsc/computer-science/programming-in-python-i",
+  "title": "Programming in Python I",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "python-numpy"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197991"
+ },
+ {
+  "id": "ai-bsc/computer-science/algorithmen-und-datenstrukturen-2",
+  "title": "Algorithmen und Datenstrukturen 2",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197994"
+ },
+ {
+  "id": "ai-bsc/data-science/digital-signal-processing",
+  "title": "Digital Signal Processing",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197997"
+ },
+ {
+  "id": "ai-bsc/data-science/machine-learning-basic-techniques",
+  "title": "Machine Learning: Basic Techniques",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "supervised-learning",
+   "linear-regression",
+   "gradient-descent",
+   "loss-functions",
+   "eval-metrics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/197999"
+ },
+ {
+  "id": "ai-bsc/data-science/natural-language-processing",
+  "title": "Natural Language Processing",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [
+   "embeddings",
+   "rnn",
+   "transformers"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198000"
+ },
+ {
+  "id": "ai-bsc/data-science/statistical-machine-learning",
+  "title": "Statistical Machine Learning",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability",
+   "mle",
+   "bayesian-inference",
+   "supervised-learning"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198002"
+ },
+ {
+  "id": "ai-bsc/data-science/statistics-for-ai",
+  "title": "Statistics for AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198004"
+ },
+ {
+  "id": "ai-bsc/data-science/computational-data-analytics",
+  "title": "Computational Data Analytics",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "statistics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198006"
+ },
+ {
+  "id": "ai-bsc/data-science/learning-from-user-generated-data",
+  "title": "Learning from User-generated Data",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "embeddings",
+   "eval-metrics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198007"
+ },
+ {
+  "id": "ai-bsc/data-science/visualization",
+  "title": "Visualization",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198009"
+ },
+ {
+  "id": "ai-bsc/knowledge-representation-and-reasoning/computational-logics-for-ai",
+  "title": "Computational Logics for AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198012"
+ },
+ {
+  "id": "ai-bsc/knowledge-representation-and-reasoning/formal-models-in-ai",
+  "title": "Formal Models in AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198014"
+ },
+ {
+  "id": "ai-bsc/knowledge-representation-and-reasoning/logic",
+  "title": "Logic",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198016"
+ },
+ {
+  "id": "ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques",
+  "title": "Machine Learning: Supervised Techniques",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "supervised-learning",
+   "linear-regression",
+   "logistic-regression",
+   "knn",
+   "decision-trees",
+   "svm",
+   "loss-functions",
+   "eval-metrics",
+   "cross-validation",
+   "bias-variance",
+   "regularization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198019"
+ },
+ {
+  "id": "ai-bsc/machine-learning-and-perception/machine-learning-unsupervised-techniques",
+  "title": "Machine Learning: Unsupervised Techniques",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "supervised-learning",
+   "linear-regression",
+   "logistic-regression",
+   "knn",
+   "decision-trees",
+   "svm",
+   "loss-functions",
+   "eval-metrics",
+   "cross-validation",
+   "bias-variance",
+   "regularization",
+   "unsupervised-learning",
+   "pca",
+   "clustering",
+   "em-algorithm"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198021"
+ },
+ {
+  "id": "ai-bsc/machine-learning-and-perception/reinforcement-learning",
+  "title": "Reinforcement Learning",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "mdp",
+   "q-learning",
+   "policy-gradient"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198023"
+ },
+ {
+  "id": "ai-bsc/machine-learning-and-perception/machine-learning-and-pattern-classification",
+  "title": "Machine Learning and Pattern Classification",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "supervised-learning",
+   "bayesian-inference",
+   "knn",
+   "svm",
+   "eval-metrics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198025"
+ },
+ {
+  "id": "ai-bsc/mathematics/mathematics-for-ai-iii",
+  "title": "Mathematics for AI III",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 6.0 ECTS",
+  "concept_ids": [
+   "probability",
+   "multivariable-calculus"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198028"
+ },
+ {
+  "id": "ai-bsc/mathematics/mathematics-for-ai-ii",
+  "title": "Mathematics for AI II",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 6.0 ECTS",
+  "concept_ids": [
+   "linear-algebra",
+   "multivariable-calculus"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198030"
+ },
+ {
+  "id": "ai-bsc/mathematics/mathematics-for-ai-i",
+  "title": "Mathematics for AI I",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 6.0 ECTS",
+  "concept_ids": [
+   "linear-algebra",
+   "calculus"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198032"
+ },
+ {
+  "id": "ai-bsc/mathematics/numerical-optimization",
+  "title": "Numerical Optimization",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "optimization",
+   "gradient-descent",
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198034"
+ },
+ {
+  "id": "ai-bsc/mathematics/special-topics-mathematical-methods-in-medicine-and-data-based-modelling-1-5-ects",
+  "title": "Special Topics Mathematical Methods in Medicine and Data-Based Modelling (1,5 ECTS)",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198036"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/modell-basierte-entscheidungsunterst-tzung",
+  "title": "Modell-basierte Entscheidungsunterstützung",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198039"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/berechenbarkeit-und-komplexit-t",
+  "title": "Berechenbarkeit und Komplexität",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198041"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/datenbanken-und-informationssysteme-1",
+  "title": "Datenbanken und Informationssysteme 1",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198043"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/datenbanken-und-informationssysteme-2",
+  "title": "Datenbanken und Informationssysteme 2",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198045"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/embedded-and-pervasive-systems",
+  "title": "Embedded and Pervasive Systems",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198047"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/softwareentwicklung-1",
+  "title": "Softwareentwicklung 1",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198049"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/softwareentwicklung-2",
+  "title": "Softwareentwicklung 2",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198051"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/advanced-interactive-visualization",
+  "title": "Advanced Interactive Visualization",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198053"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/computational-data-analytics",
+  "title": "Computational Data Analytics",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "PR 1.5 ECTS",
+  "concept_ids": [
+   "statistics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198054"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/conceptual-data-modeling",
+  "title": "Conceptual Data Modeling",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198055"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/debugging",
+  "title": "Debugging",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198056"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/digital-image-processing",
+  "title": "Digital Image Processing",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "cnn"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198057"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/hardware-design",
+  "title": "Hardware Design",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198058"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/information-displays",
+  "title": "Information Displays",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198354"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/knowledge-based-systems",
+  "title": "Knowledge Based Systems",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198060"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/mobile-computing",
+  "title": "Mobile Computing",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198061"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/multimedia-search-and-retrieval",
+  "title": "Multimedia Search and Retrieval",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [
+   "embeddings",
+   "eval-metrics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198062"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/quantum-computing",
+  "title": "Quantum Computing",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198063"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/semantic-data-modeling-and-applications",
+  "title": "Semantic Data Modeling and Applications",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198065"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/statistics-2",
+  "title": "Statistics 2",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198066"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/computer-and-data-science/statistical-principles-of-data-science",
+  "title": "Statistical Principles of Data Science",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 6.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198067"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/computational-geometry",
+  "title": "Computational Geometry",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS + UE 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198069"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/mathematical-logic",
+  "title": "Mathematical Logic",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS + UE 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198070"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/symbolic-summation-and-integration",
+  "title": "Symbolic Summation and Integration",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198071"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/inverse-problems",
+  "title": "Inverse problems",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "optimization",
+   "regularization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198072"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/stochastic-processes",
+  "title": "Stochastic Processes",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS + UE 1.5 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198073"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/computer-algebra-for-concrete-mathematics",
+  "title": "Computer Algebra for Concrete Mathematics",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198074"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/algorithmische-kombinatorik",
+  "title": "Algorithmische Kombinatorik",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198076"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/formales-modellieren",
+  "title": "Formales Modellieren",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198078"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/funktionalanalysis",
+  "title": "Funktionalanalysis",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198079"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/manyvalued-logic",
+  "title": "Manyvalued Logic",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198081"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/fuzzy-systems",
+  "title": "Fuzzy Systems",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198082"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/gew-hnliche-differentialgleichungen-und-dynamische-systeme",
+  "title": "Gewöhnliche Differentialgleichungen und Dynamische Systeme",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198084"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/markov-chains",
+  "title": "Markov Chains",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198087"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/optimierung",
+  "title": "Optimierung",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198090"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/practical-in-symbolic-computation",
+  "title": "Practical in Symbolic Computation",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198092"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/special-topics-mathematical-methods-in-medicine-and-data-based-modelling",
+  "title": "Special Topics Mathematical Methods in Medicine and Data-Based Modelling",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198093"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/special-topics-optimization",
+  "title": "Special Topics Optimization",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198094"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/special-topics-symbolic-computation",
+  "title": "Special Topics symbolic computation",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198095"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/special-topics-probability-theory-and-mathematical-statistics",
+  "title": "Special Topics Probability Theory and Mathematical Statistics",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198096"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/wahrscheinlichkeitstheorie-und-statistik",
+  "title": "Wahrscheinlichkeitstheorie und Statistik",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 6.0 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198098"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mathematics/wissens-und-datenbasiertes-modellieren",
+  "title": "Wissens- und Datenbasiertes Modellieren",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198100"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mechatronics/einf-hrung-in-die-elektrotechnik",
+  "title": "Einführung in die Elektrotechnik",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 2.0 ECTS + VL 3.0 ECTS + PR 1.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198102"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mechatronics/signale-und-systeme",
+  "title": "Signale und Systeme",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198105"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/mechatronics/technische-mechanik-1",
+  "title": "Technische Mechanik 1",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198107"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/artificial-intelligence-in-life-sciences",
+  "title": "Artificial Intelligence in Life Sciences",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198110"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/biological-sequence-analysis",
+  "title": "Biological Sequence Analysis",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198112"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/genome-analysis-transcriptomics",
+  "title": "Genome Analysis & Transcriptomics",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198114"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/structural-bioinformatics",
+  "title": "Structural Bioinformatics",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198115"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/introduction-to-biological-chemistry",
+  "title": "Introduction to Biological Chemistry",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198116"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/organic-chemistry-1-for-biological-chemistry",
+  "title": "Organic Chemistry 1 for Biological Chemistry",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198117"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/bioanalytics-i",
+  "title": "Bioanalytics I",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198118"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/molekulare-biologie-der-zelle-i",
+  "title": "Molekulare Biologie der Zelle I",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198120"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/biometric-identification",
+  "title": "Biometric Identification",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198122"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/advanced-topics-of-molecular-biotechnologies",
+  "title": "Advanced Topics of Molecular Biotechnologies",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VU 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198123"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/biochemistry",
+  "title": "Biochemistry",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198124"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/instrumental-analytical-chemistry",
+  "title": "Instrumental Analytical Chemistry",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198125"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/introduction-to-organic-chemistry",
+  "title": "Introduction to Organic Chemistry",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198126"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/nmr-spectroscopy",
+  "title": "NMR Spectroscopy",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198127"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/organic-chemistry-1",
+  "title": "Organic Chemistry 1",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198128"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/advanced-nmr-1",
+  "title": "Advanced NMR 1",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198129"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/understanding-nmr-spectroscopy",
+  "title": "Understanding NMR spectroscopy",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198130"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/life-sciences/organische-chemie-f-r-physik",
+  "title": "Organische Chemie für Physik",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198131"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/special-topics/special-topics-in-ai",
+  "title": "Special Topics in AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 1.5 ECTS + UE 1.5 ECTS + VL 1.5 ECTS + KV 3.0 ECTS + UE 3.0 ECTS + VL 3.0 ECTS + KV 4.5 ECTS + VL 4.5 ECTS + SE 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198133"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/special-topics/special-topics-1-5-ects",
+  "title": "Special Topics (1,5 ECTS)",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 1.5 ECTS + UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198142"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/special-topics/special-topics-3-ects",
+  "title": "Special Topics (3 ECTS)",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS + UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198145"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/special-topics/special-topics-4-5-ects",
+  "title": "Special Topics (4,5 ECTS)",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198148"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/special-topics/special-topics",
+  "title": "Special Topics",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "SE 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198149"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/miscellaneous/rechtsgrundlagen-der-informatik",
+  "title": "Rechtsgrundlagen der Informatik",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198151"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/miscellaneous/wirtschaftsgrundlagen-der-informatik",
+  "title": "Wirtschaftsgrundlagen der Informatik",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198152"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/miscellaneous/computer-forensics-and-it-law",
+  "title": "Computer Forensics and IT Law",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198153"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/miscellaneous/literature-searching-publishing-and-patents",
+  "title": "Literature Searching, Publishing and Patents",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198154"
+ },
+ {
+  "id": "ai-bsc/area-of-specialization/miscellaneous/scientific-writing-and-presenting",
+  "title": "Scientific Writing and Presenting",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198155"
+ },
+ {
+  "id": "ai-bsc/bachelor-s-thesis/bachelor-s-thesis-seminar-in-ai",
+  "title": "Bachelor’s Thesis Seminar in AI",
+  "semester": "AI Bachelor (UK 033/536)",
+  "description": "SE 9.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198157"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/ai-and-visualization",
+  "title": "AI and Visualization",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198550"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/deep-learning-architectures-and-generative-techniques",
+  "title": "Deep Learning: Architectures and Generative Techniques",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "cnn",
+   "autoencoders",
+   "vae",
+   "gans",
+   "diffusion"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198553"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/deep-learning-basic-techniques",
+  "title": "Deep Learning: Basic Techniques",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "perceptron",
+   "mlp",
+   "backpropagation",
+   "sgd-optimizers",
+   "regularization",
+   "cnn"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198555"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/deep-learning-geometric-techniques",
+  "title": "Deep Learning: Geometric Techniques",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "embeddings",
+   "attention"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198557"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/deep-reinforcement-learning",
+  "title": "Deep Reinforcement Learning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [
+   "mdp",
+   "q-learning",
+   "policy-gradient",
+   "mlp"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198559"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/lstm-transformers",
+  "title": "LSTM & Transformers",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "rnn",
+   "attention",
+   "transformers",
+   "embeddings"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198560"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/machine-learning-advanced-techniques",
+  "title": "Machine Learning: Advanced Techniques",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "ensembles",
+   "svm",
+   "regularization",
+   "bayesian-inference"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198562"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/computer-vision",
+  "title": "Computer Vision",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "cnn"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198570"
+ },
+ {
+  "id": "ai-msc/machine-learning-and-perception/probabilistic-models",
+  "title": "Probabilistic Models",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "probability",
+   "bayesian-inference",
+   "em-algorithm"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198572"
+ },
+ {
+  "id": "ai-msc/seminar-and-practical-training/practical-work-in-ai-master",
+  "title": "Practical Work in AI (Master)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "PR 7.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198575"
+ },
+ {
+  "id": "ai-msc/seminar-and-practical-training/seminar-in-ai-master",
+  "title": "Seminar in AI (Master)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "SE 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198576"
+ },
+ {
+  "id": "ai-msc/ai-and-society/ai-and-law-i",
+  "title": "AI and Law I",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198578"
+ },
+ {
+  "id": "ai-msc/ai-and-society/artificial-intelligence-in-society",
+  "title": "Artificial Intelligence in Society",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198579"
+ },
+ {
+  "id": "ai-msc/ai-and-society/communicating-ai",
+  "title": "Communicating AI",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198580"
+ },
+ {
+  "id": "ai-msc/ai-and-society/robopsychology",
+  "title": "Robopsychology",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198581"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-for-simulation/scientific-machine-learning",
+  "title": "Scientific Machine Learning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [
+   "mlp",
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198584"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-for-simulation/numerische-methoden-in-der-str-mungsmechanik",
+  "title": "Numerische Methoden in der Strömungsmechanik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198585"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-for-simulation/einf-hrung-in-die-partikelsimulation",
+  "title": "Einführung in die Partikelsimulation",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198586"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-for-simulation/computational-physics-i",
+  "title": "Computational Physics I",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198587"
+ },
+ {
+  "id": "ai-msc/elective-tracks/embedded-intelligence-and-signal-processing/pervasive-computing-design-and-development",
+  "title": "Pervasive Computing: Design and Development",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198590"
+ },
+ {
+  "id": "ai-msc/elective-tracks/embedded-intelligence-and-signal-processing/pervasive-computing-systems-and-environments",
+  "title": "Pervasive Computing: Systems and Environments",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198592"
+ },
+ {
+  "id": "ai-msc/elective-tracks/embedded-intelligence-and-signal-processing/optimum-and-adaptive-signal-processing-systems",
+  "title": "Optimum and Adaptive Signal Processing Systems",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198594"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/knowledge-representation-and-learning",
+  "title": "Knowledge Representation and Learning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198598"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/planning-and-reasoning-in-artificial-intelligence",
+  "title": "Planning and Reasoning in Artificial Intelligence",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198600"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/automated-reasoning",
+  "title": "Automated Reasoning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198602"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/berechenbarkeit-und-komplexit-t",
+  "title": "Berechenbarkeit und Komplexität",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198603"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/computer-algebra-for-concrete-mathematics",
+  "title": "Computer Algebra for Concrete Mathematics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198605"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/model-checking",
+  "title": "Model Checking",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198607"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/manyvalued-logic",
+  "title": "Manyvalued Logic",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198609"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/discrete-mathematics",
+  "title": "Discrete Mathematics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS + UE 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198612"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/inverse-problems",
+  "title": "Inverse problems",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "optimization",
+   "regularization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198613"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/wahrscheinlichkeitstheorie-und-stochastische-prozesse",
+  "title": "Wahrscheinlichkeitstheorie und stochastische Prozesse",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198614"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
+  "title": "Mathematical Programming",
+  "semester": "AI Master (UK 066/993)",
+  "description": "IK 3.0 ECTS",
+  "concept_ids": [
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198615"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematik-3",
+  "title": "Mathematik 3",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198616"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
+  "title": "Numerik und Optimierung",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 6.0 ECTS",
+  "concept_ids": [
+   "optimization",
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198618"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/classical-harmonic-analysis",
+  "title": "Classical harmonic analysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198619"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/markov-chains",
+  "title": "Markov Chains",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198622"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematische-modelle-in-der-technik",
+  "title": "Mathematische Modelle in der Technik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198624"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-von-differentialgleichungen",
+  "title": "Numerik von Differentialgleichungen",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 3.0 ECTS + VL 6.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198625"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-functional-analysis-1-5-ects",
+  "title": "Special Topics Functional analysis (1,5 ECTS)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198627"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-functional-analysis",
+  "title": "Special Topics Functional analysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198628"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-numerical-analysis",
+  "title": "Special Topics Numerical Analysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198629"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-probability-theory-and-mathematical-statistics-1-5-ects",
+  "title": "Special Topics Probability Theory and Mathematical Statistics (1.5 ECTS)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198630"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-probability-theory-and-mathematical-statistics",
+  "title": "Special Topics Probability Theory and Mathematical Statistics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198631"
+ },
+ {
+  "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/stochastic-simulation",
+  "title": "Stochastic Simulation",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198632"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-and-life-sciences/artificial-intelligence-in-life-sciences",
+  "title": "Artificial Intelligence in Life Sciences",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198635"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-and-life-sciences/biological-sequence-analysis",
+  "title": "Biological Sequence Analysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198637"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-and-life-sciences/deep-learning-for-medical-imaging",
+  "title": "Deep Learning for Medical Imaging",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "cnn"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198639"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-and-life-sciences/genome-analysis-transcriptomics",
+  "title": "Genome Analysis & Transcriptomics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198641"
+ },
+ {
+  "id": "ai-msc/elective-tracks/ai-and-life-sciences/structural-bioinformatics",
+  "title": "Structural Bioinformatics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198642"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/ai-for-simulation/computational-fluid-dynamics",
+  "title": "Computational Fluid Dynamics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198645"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/ai-for-simulation/numerik-von-differentialgleichungen",
+  "title": "Numerik von Differentialgleichungen",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 6.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198647"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/ai-for-simulation/numerical-simulations",
+  "title": "Numerical Simulations",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198648"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/computational-logics-for-ai",
+  "title": "Computational Logics for AI",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198650"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/machine-learning-basic-techniques",
+  "title": "Machine Learning: Basic Techniques",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "supervised-learning",
+   "linear-regression",
+   "gradient-descent",
+   "loss-functions",
+   "eval-metrics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198652"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/machine-learning-supervised-techniques",
+  "title": "Machine Learning: Supervised Techniques",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "supervised-learning",
+   "linear-regression",
+   "logistic-regression",
+   "knn",
+   "decision-trees",
+   "svm",
+   "loss-functions",
+   "eval-metrics",
+   "cross-validation",
+   "bias-variance",
+   "regularization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198653"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/machine-learning-unsupervised-techniques",
+  "title": "Machine Learning: Unsupervised Techniques",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "supervised-learning",
+   "linear-regression",
+   "logistic-regression",
+   "knn",
+   "decision-trees",
+   "svm",
+   "loss-functions",
+   "eval-metrics",
+   "cross-validation",
+   "bias-variance",
+   "regularization",
+   "unsupervised-learning",
+   "pca",
+   "clustering",
+   "em-algorithm"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198655"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/programming-in-python-ii",
+  "title": "Programming in Python II",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [
+   "python-numpy"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198657"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/reinforcement-learning",
+  "title": "Reinforcement Learning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "mdp",
+   "q-learning",
+   "policy-gradient"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198659"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/statistical-machine-learning",
+  "title": "Statistical Machine Learning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability",
+   "mle",
+   "bayesian-inference",
+   "supervised-learning"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198661"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/statistics-for-ai",
+  "title": "Statistics for AI",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198663"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/knowledge-representation-and-learning",
+  "title": "Knowledge Representation and Learning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198665"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/planning-and-reasoning-in-artificial-intelligence",
+  "title": "Planning and Reasoning in Artificial Intelligence",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198667"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/berechenbarkeit-und-komplexit-t",
+  "title": "Berechenbarkeit und Komplexität",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198669"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/softwareentwicklung-2",
+  "title": "Softwareentwicklung 2",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198671"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/advanced-interactive-visualization",
+  "title": "Advanced Interactive Visualization",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198673"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/big-data-management-and-processing",
+  "title": "Big Data Management and Processing",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198674"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/computational-data-analytics",
+  "title": "Computational Data Analytics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "statistics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198675"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/conceptual-data-modeling",
+  "title": "Conceptual Data Modeling",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198676"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/debugging",
+  "title": "Debugging",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198677"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/digital-image-processing",
+  "title": "Digital Image Processing",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "cnn"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198678"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/engineering-of-ai-intensive-systems",
+  "title": "Engineering of AI-intensive Systems",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198679"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/hardware-design",
+  "title": "Hardware Design",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198680"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/information-displays",
+  "title": "Information Displays",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198681"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/knowledge-based-systems",
+  "title": "Knowledge Based Systems",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198682"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/learning-from-user-generated-data",
+  "title": "Learning from User-generated Data",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "embeddings",
+   "eval-metrics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198683"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/machine-learning-and-pattern-classification",
+  "title": "Machine Learning and Pattern Classification",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "supervised-learning",
+   "bayesian-inference",
+   "knn",
+   "svm",
+   "eval-metrics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198685"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/mobile-computing",
+  "title": "Mobile Computing",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198687"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/model-checking",
+  "title": "Model Checking",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198688"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/multimedia-search-and-retrieval",
+  "title": "Multimedia Search and Retrieval",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [
+   "embeddings",
+   "eval-metrics"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198690"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/parallel-computing",
+  "title": "Parallel Computing",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198691"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/principles-of-cooperation",
+  "title": "Principles of Cooperation",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198692"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/principles-of-interaction",
+  "title": "Principles of Interaction",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198693"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/quantum-computing",
+  "title": "Quantum Computing",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198694"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/sat-solving",
+  "title": "SAT Solving",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198696"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/semantic-data-modeling-and-applications",
+  "title": "Semantic Data Modeling and Applications",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198697"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/statistics-2",
+  "title": "Statistics 2",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198698"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/visualization",
+  "title": "Visualization",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198699"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/operations-research",
+  "title": "Operations Research",
+  "semester": "AI Master (UK 066/993)",
+  "description": "IK 3.0 ECTS + KS 3.0 ECTS",
+  "concept_ids": [
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198701"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/statistical-principles-of-data-science",
+  "title": "Statistical Principles of Data Science",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 6.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198703"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/computational-logistics-metaheuristiken",
+  "title": "Computational Logistics: Metaheuristiken",
+  "semester": "AI Master (UK 066/993)",
+  "description": "SE 6.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198704"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/computer-and-data-science/computational-logistics-optimierung",
+  "title": "Computational Logistics: Optimierung",
+  "semester": "AI Master (UK 066/993)",
+  "description": "SE 6.0 ECTS",
+  "concept_ids": [
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198705"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/automated-reasoning",
+  "title": "Automated Reasoning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198707"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/discrete-mathematics",
+  "title": "Discrete Mathematics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS + UE 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198708"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/mathematical-logic",
+  "title": "Mathematical Logic",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS + UE 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198709"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/symbolic-summation-and-integration",
+  "title": "Symbolic Summation and Integration",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198710"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/inverse-problems",
+  "title": "Inverse problems",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "optimization",
+   "regularization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198711"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/stochastic-processes",
+  "title": "Stochastic Processes",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS + UE 1.5 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198712"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/computer-algebra-for-concrete-mathematics",
+  "title": "Computer Algebra for Concrete Mathematics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198713"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/wahrscheinlichkeitstheorie-und-stochastische-prozesse",
+  "title": "Wahrscheinlichkeitstheorie und stochastische Prozesse",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198715"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/mathematical-programming",
+  "title": "Mathematical Programming",
+  "semester": "AI Master (UK 066/993)",
+  "description": "IK 3.0 ECTS",
+  "concept_ids": [
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198716"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/mathematik-3",
+  "title": "Mathematik 3",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198717"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/numerik-und-optimierung",
+  "title": "Numerik und Optimierung",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 6.0 ECTS",
+  "concept_ids": [
+   "optimization",
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198719"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/algorithmische-kombinatorik",
+  "title": "Algorithmische Kombinatorik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198720"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/classical-harmonic-analysis",
+  "title": "Classical harmonic analysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198721"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/computer-algebra",
+  "title": "Computer Algebra",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198723"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/formales-modellieren",
+  "title": "Formales Modellieren",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198726"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/funktionalanalysis",
+  "title": "Funktionalanalysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198727"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/manyvalued-logic",
+  "title": "Manyvalued Logic",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198729"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/markov-chains",
+  "title": "Markov Chains",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198731"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/mathematische-modelle-in-der-technik",
+  "title": "Mathematische Modelle in der Technik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198734"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/numerik-von-differentialgleichungen",
+  "title": "Numerik von Differentialgleichungen",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 3.0 ECTS + VL 6.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198735"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/optimierung",
+  "title": "Optimierung",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198737"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-functional-analysis-1-5-ects",
+  "title": "Special Topics Functional analysis (1,5 ECTS)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198739"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-functional-analysis",
+  "title": "Special Topics Functional analysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198740"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-mathematical-methods-in-medicine-and-data-based-modelling",
+  "title": "Special Topics Mathematical Methods in Medicine and Data-Based Modelling",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198741"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-mathematical-methods-in-medicine-and-data-based-modelling-1-5-ects",
+  "title": "Special Topics Mathematical Methods in Medicine and Data-Based Modelling (1,5 ECTS)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198742"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-numerical-analysis",
+  "title": "Special Topics Numerical Analysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198743"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-optimization",
+  "title": "Special Topics Optimization",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198744"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-symbolic-computation",
+  "title": "Special Topics symbolic computation",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198745"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-probability-theory-and-mathematical-statistics-1-5-ects",
+  "title": "Special Topics Probability Theory and Mathematical Statistics (1.5 ECTS)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198746"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/special-topics-probability-theory-and-mathematical-statistics",
+  "title": "Special Topics Probability Theory and Mathematical Statistics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [
+   "statistics",
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198747"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/stochastic-simulation",
+  "title": "Stochastic Simulation",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "probability"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198749"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mathematics/wissens-und-datenbasiertes-modellieren",
+  "title": "Wissens- und Datenbasiertes Modellieren",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198751"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/production-automation-systems",
+  "title": "Production Automation Systems",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198753"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/pervasive-computing-design-and-development",
+  "title": "Pervasive Computing: Design and Development",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198754"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/pervasive-computing-systems-and-environments",
+  "title": "Pervasive Computing: Systems and Environments",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198756"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/bertragungstechnik",
+  "title": "Übertragungstechnik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198758"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/optimum-and-adaptive-signal-processing-systems",
+  "title": "Optimum and Adaptive Signal Processing Systems",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [
+   "linear-algebra"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198759"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/radar-system-engineering",
+  "title": "Radar System Engineering",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198761"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/numerische-methoden-in-der-str-mungsmechanik",
+  "title": "Numerische Methoden in der Strömungsmechanik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198763"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/grundlagenpraktikum-robotik",
+  "title": "Grundlagenpraktikum Robotik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "PR 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198764"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/signale-und-systeme",
+  "title": "Signale und Systeme",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198765"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/einf-hrung-in-die-partikelsimulation",
+  "title": "Einführung in die Partikelsimulation",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198767"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/introduction-to-autonomous-vehicles",
+  "title": "Introduction to autonomous vehicles",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 6.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/199086"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/medizintechnik-2",
+  "title": "Medizintechnik 2",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198769"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/medizintechnik",
+  "title": "Medizintechnik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198770"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/mechatronics/computational-physics-i",
+  "title": "Computational Physics I",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198771"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/artificial-intelligence-in-life-sciences",
+  "title": "Artificial Intelligence in Life Sciences",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198774"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/biological-sequence-analysis",
+  "title": "Biological Sequence Analysis",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198776"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/genome-analysis-transcriptomics",
+  "title": "Genome Analysis & Transcriptomics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198778"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/scientific-machine-learning",
+  "title": "Scientific Machine Learning",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [
+   "mlp",
+   "optimization"
+  ],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198779"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/structural-bioinformatics",
+  "title": "Structural Bioinformatics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198780"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/introduction-to-biological-chemistry",
+  "title": "Introduction to Biological Chemistry",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198781"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/organic-chemistry-1-for-biological-chemistry",
+  "title": "Organic Chemistry 1 for Biological Chemistry",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198782"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/bioanalytics-i",
+  "title": "Bioanalytics I",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198783"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/molekulare-biologie-der-zelle-i",
+  "title": "Molekulare Biologie der Zelle I",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198785"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/biometric-identification",
+  "title": "Biometric Identification",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198787"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/medizinische-bildgebung",
+  "title": "Medizinische Bildgebung",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198788"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/advanced-topics-of-molecular-biotechnologies",
+  "title": "Advanced Topics of Molecular Biotechnologies",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VU 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198790"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/biochemistry",
+  "title": "Biochemistry",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198791"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/instrumental-analytical-chemistry",
+  "title": "Instrumental Analytical Chemistry",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198792"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/introduction-to-organic-chemistry",
+  "title": "Introduction to Organic Chemistry",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198793"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/nmr-spectroscopy",
+  "title": "NMR Spectroscopy",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198794"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/organic-chemistry-1",
+  "title": "Organic Chemistry 1",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198795"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/advanced-nmr-1",
+  "title": "Advanced NMR 1",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198796"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/understanding-nmr-spectroscopy",
+  "title": "Understanding NMR spectroscopy",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198797"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/organische-chemie-f-r-physik",
+  "title": "Organische Chemie für Physik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198798"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/computational-physics-ii",
+  "title": "Computational Physics II",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198799"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/life-sciences/computational-physics-i",
+  "title": "Computational Physics I",
+  "semester": "AI Master (UK 066/993)",
+  "description": "UE 1.5 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198801"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/special-topics/special-topics-in-ai",
+  "title": "Special Topics in AI",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 1.5 ECTS + UE 1.5 ECTS + VL 1.5 ECTS + KV 3.0 ECTS + UE 3.0 ECTS + VL 3.0 ECTS + KV 4.5 ECTS + VL 4.5 ECTS + SE 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198804"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/special-topics/special-topics-1-5-ects",
+  "title": "Special Topics (1,5 ECTS)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 1.5 ECTS + UE 1.5 ECTS + VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198813"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/special-topics/special-topics-3-ects",
+  "title": "Special Topics (3 ECTS)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS + UE 3.0 ECTS + VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198816"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/special-topics/special-topics-4-5-ects",
+  "title": "Special Topics (4,5 ECTS)",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 4.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198819"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/special-topics/special-topics",
+  "title": "Special Topics",
+  "semester": "AI Master (UK 066/993)",
+  "description": "SE 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198820"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/ai-and-law-ii",
+  "title": "AI and Law II",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198822"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/einf-hrung-in-organisation",
+  "title": "Einführung in Organisation",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KS 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198823"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/einf-hrung-in-ver-nderungs-und-innovationsmanagement",
+  "title": "Einführung in Veränderungs- und Innovationsmanagement",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KS 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198824"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/grundlagen-der-betriebswirtschaftslehre",
+  "title": "Grundlagen der Betriebswirtschaftslehre",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KS 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198825"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/grundlagen-des-supply-chain-management",
+  "title": "Grundlagen des Supply Chain Management",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KS 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198826"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/projektorganisation",
+  "title": "Projektorganisation",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198827"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/pr-sentations-und-arbeitstechnik",
+  "title": "Präsentations- und Arbeitstechnik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198828"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/rechtsgrundlagen-der-informatik",
+  "title": "Rechtsgrundlagen der Informatik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198829"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/wirtschaftsgrundlagen-der-informatik",
+  "title": "Wirtschaftsgrundlagen der Informatik",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198830"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/computer-forensics-and-it-law",
+  "title": "Computer Forensics and IT Law",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198831"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/literature-searching-publishing-and-patents",
+  "title": "Literature Searching, Publishing and Patents",
+  "semester": "AI Master (UK 066/993)",
+  "description": "VL 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198832"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/scientific-writing-and-presenting",
+  "title": "Scientific Writing and Presenting",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198833"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/soziale-und-geschlechterspezifische-aspekte-der-it",
+  "title": "Soziale und geschlechterspezifische Aspekte der IT",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KS 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198834"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/ethics-and-gender-studies",
+  "title": "Ethics and Gender Studies",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198835"
+ },
+ {
+  "id": "ai-msc/area-of-specialization/miscellaneous/gender-studies-managing-equality-tn",
+  "title": "Gender Studies Managing Equality TN",
+  "semester": "AI Master (UK 066/993)",
+  "description": "KV 3.0 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198836"
+ },
+ {
+  "id": "ai-msc/master-s-thesis-seminar/master-s-thesis-seminar",
+  "title": "Master's Thesis Seminar",
+  "semester": "AI Master (UK 066/993)",
+  "description": "SE 1.5 ECTS",
+  "concept_ids": [],
+  "assignments": [],
+  "source_url": "https://studienhandbuch.jku.at/198838"
+ }
+]

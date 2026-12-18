@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EinsteinML variant v1: lecture tree</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#172026;--mut:#65717a;--rule:#d8ddd8;--card:#fff;--teal:#0b5d63;--vl:#2a70b8;--ue:#2f8f46;--amber:#c58b00;--red:#b24747;--orange:#d9772b;--violet:#7754b8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.42 system-ui,Segoe UI,sans-serif;display:flex;flex-direction:column}
+a{color:var(--teal)}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--rule);background:#fff}
+h1{font-size:17px;margin:0}
+button,input,select{font:inherit}
+button{border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:7px;padding:4px 10px;cursor:pointer}
+button.ghost{background:#fff;color:var(--teal)}
+button.on{background:var(--amber);border-color:var(--amber);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+select{border:1px solid var(--rule);border-radius:7px;padding:4px 6px;background:#fff}
+#searchwrap{position:relative}
+#q{border:1px solid var(--rule);border-radius:7px;padding:6px 9px;width:280px}
+#results{position:absolute;left:0;top:34px;z-index:50;width:520px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px #0002;display:none}
+#results div{padding:6px 10px;border-bottom:1px solid #eef0ee;cursor:pointer}
+#results div:hover,#results div.act{background:#eaf4f4}
+#results small{color:var(--mut);display:block}
+.pill{display:inline-block;font-size:11px;border-radius:9px;padding:0 7px;margin-right:5px;color:#fff;background:var(--mut);vertical-align:1px}
+.pill.course{background:#14323a}.pill.part{background:var(--vl)}.pill.session{background:#4d7fc0}.pill.topic,.pill.subtopic,.pill.concept{background:#6f93c9}
+.pill.assign,.pill.deliverable{background:var(--orange)}.pill.quiz{background:var(--violet)}.pill.check{background:#1f8a8a}.pill.exam{background:var(--red)}.pill.task{background:#e0a46d}
+.pill.UE{background:var(--ue)}.pill.VL{background:var(--vl)}
+.pill.s-submitted{background:var(--ue)}.pill.s-overdue,.pill.s-missing{background:var(--red)}.pill.s-open{background:var(--amber)}.pill.s-past,.pill.s-unknown{background:#8a949b}
+label.chk{display:inline-flex;gap:4px;align-items:center;color:var(--mut);white-space:nowrap}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px;position:relative}
+#cy{min-width:0;min-height:0;background:linear-gradient(#fff,#f6faf9)}
+aside#panel{min-height:0;overflow:auto;background:#fff;border-left:1px solid var(--rule);padding:12px 14px}
+aside h2{font-size:16px;margin:6px 0 4px;line-height:1.25}
+aside h3{font-size:12px;margin:14px 0 5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.crumbs{font-size:12px;color:var(--mut)}
+.crumbs a{cursor:pointer;text-decoration:none;color:var(--teal)}
+.chip{display:inline-block;border:1px solid #cfd8d8;background:#f2f7f7;border-radius:12px;padding:1px 8px;margin:2px 3px 2px 0;font-size:12px;cursor:pointer;color:#134a4f}
+.chip:hover{background:#dff0f0}
+.chip.assign,.chip.task,.chip.quiz,.chip.check,.chip.exam,.chip.deliverable{background:#fff3e8;border-color:#efc79f;color:#8a4a10}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:3px 8px;font-size:13px}
+.kv b{color:var(--mut);font-weight:600}
+blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid #9bbcf0;background:#f5f8fd;font-size:12.5px;color:#2c3b4a;white-space:pre-wrap}
+.note{font-size:12px;color:var(--mut)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+details{margin:6px 0;font-size:12.5px}
+details pre{white-space:pre-wrap;font:12px/1.4 ui-monospace,Consolas,monospace;background:#f6f6f2;padding:6px 8px;border-radius:6px;max-height:220px;overflow:auto}
+ul.files{margin:4px 0;padding-left:18px;font-size:13px}
+#legend{position:absolute;left:10px;bottom:10px;background:#fffd;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--mut);max-width:78%;line-height:1.9}
+#legend i{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px;border:2px solid}
+#legend i.l{height:0;width:22px;border-width:0 0 2px 0;border-radius:0}
+#banner{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--amber);color:#fff;padding:5px 12px;border-radius:16px;font-size:13px;display:none;z-index:5;box-shadow:0 2px 8px #0003}
+#banner button{background:#fff;color:var(--amber);border-color:#fff;padding:0 8px;margin-left:8px}
+#tip{position:fixed;pointer-events:none;background:#14323a;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;display:none;z-index:99;max-width:360px}
+#msg{padding:30px;max-width:640px}
+code{background:#eef2f2;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← variants</a>
+  <h1>v1 · Lecture tree</h1>
+  <div id="searchwrap"><input id="q" type="search" placeholder="Search all levels…  ( / )" autocomplete="off"><div id="results"></div></div>
+  <span class="note">show down to</span>
+  <span id="levels"></span>
+  <button class="ghost" id="bCollapse">Collapse all</button>
+  <button class="ghost" id="bFit">Fit</button>
+  <button class="ghost" id="bFocus" title="Only the path from the course to the selected node plus its prerequisites (F)">Focus</button>
+  <select id="fdepth" title="how many prerequisite steps to follow in focus mode"><option value="99">all prereq steps</option><option value="1">1 step</option><option value="2">2 steps</option><option value="3">3 steps</option></select>
+  <select id="cfilter" title="limit to one course"></select>
+  <label class="chk"><input type="checkbox" id="cAssign" checked> assignments &amp; exams</label>
+  <label class="chk"><input type="checkbox" id="cPre" checked> prerequisite edges</label>
+  <label class="chk"><input type="checkbox" id="cNeeds" checked> requirement edges</label>
+  <select id="escope" title="which prerequisite / requirement edges to draw"><option value="sel">edges: selected node only</option><option value="all">edges: all (busy)</option></select>
+  <label class="chk"><input type="checkbox" id="cAcc" checked> accordion</label>
+  <span class="note" id="stats"></span>
+</header>
+<main>
+  <div id="cy"></div>
+  <aside id="panel"><p class="note">Click a node to drill down and see its details here. Click again to collapse. Use <b>Focus</b> to isolate the path to a node plus everything it builds on.</p></aside>
+  <div id="banner"></div>
+  <div id="legend"></div>
+</main>
+<div id="tip"></div>
+<script src="../vendor/cytoscape.min.js"></script>
+<script src="../../data/variants/v1_tree.js"></script>
+<script>
+(function () {
+"use strict";
+const D = window.VARIANT_DATA_V1_TREE;
+if (!D) {
+  document.body.innerHTML = '<div id="msg"><a href="index.html">← variants</a><h2>No data yet</h2><p>This variant loads <code>data/variants/v1_tree.js</code>, which is generated from your private Moodle download and is not part of the repository.</p><p>Generate it with:</p><pre><code>cd backend\nuv run python ../scripts/variants/v1_tree.py</code></pre><p>then reload this page.</p></div>';
+  return;
+}
+
+// ------------------------------------------------------------------ indexes
+const N = Object.create(null), kids = Object.create(null), rev = {needs: Object.create(null), prereq: Object.create(null)};
+const roots = [];
+for (const n of D.nodes) { N[n.id] = n; kids[n.id] = []; }
+for (const n of D.nodes) {
+  if (n.parent && N[n.parent]) kids[n.parent].push(n.id); else roots.push(n.id);
+  for (const t of n.needs || []) (rev.needs[t] = rev.needs[t] || []).push(n.id);
+  for (const t of n.prereq || []) (rev.prereq[t] = rev.prereq[t] || []).push(n.id);   // t unlocks n
+}
+const depthOf = Object.create(null), courseOf = Object.create(null), descCount = Object.create(null);
+function walk(id, d, c) {
+  depthOf[id] = d; courseOf[id] = c;
+  let cnt = 0;
+  for (const k of kids[id]) { walk(k, d + 1, c); cnt += 1 + descCount[k]; }
+  descCount[id] = cnt;
+}
+roots.forEach(r => walk(r, 0, r));
+const ASSIGN_KINDS = new Set(["assign", "quiz", "check", "task", "exam", "deliverable"]);
+const isTopicKind = k => k === "topic" || k === "subtopic" || k === "concept";
+const COURSE_COLORS = ["#2a70b8", "#2f8f46", "#b24747", "#7754b8", "#c58b00", "#1f8a8a", "#d9772b", "#556b2f"];
+const courseColor = Object.create(null);
+roots.forEach((r, i) => courseColor[r] = COURSE_COLORS[i % COURSE_COLORS.length]);
+const TODAY = new Date(D.meta.today || "2026-12-18T16:00");
+
+function ancestors(id) { const a = []; let p = N[id].parent; while (p) { a.unshift(p); p = N[p].parent; } return a; }
+function partOf(id) { let x = id; while (x && N[x].kind !== "part") x = N[x].parent; return x ? N[x] : null; }
+function ptypeOf(id) { const p = partOf(id); return p ? p.ptype : null; }
+function pathTitle(id, from) { return ancestors(id).concat([id]).slice(from || 0).map(x => N[x].title).join(" › "); }
+function shortPath(id) {
+  const a = ancestors(id); const out = [];
+  for (const x of a) { const k = N[x].kind; if (k === "course") out.push(N[x].title); else if (k === "part") out.push(N[x].ptype); else if (k === "session") out.push(N[x].title.replace(/^(Lecture|Sheet|Unit|Assignment|Chapter|Lab)\s*[\w.\-& ]*?:\s*/, "").slice(0, 40)); }
+  return out.join(" · ");
+}
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmtDate = (iso, withTime) => {
+  if (!iso) return "";
+  const d = new Date(iso.length === 10 ? iso + "T00:00" : iso);
+  const o = {weekday: "short", day: "numeric", month: "short", year: "numeric"};
+  if (withTime && iso.length > 10) { o.hour = "2-digit"; o.minute = "2-digit"; }
+  return d.toLocaleString("en-GB", o);
+};
+const shortDate = iso => iso ? new Date(iso.length === 10 ? iso + "T00:00" : iso).toLocaleString("en-GB", {day: "numeric", month: "short"}) : "";
+function rel(iso) {
+  if (!iso) return "";
+  const d = new Date(iso.length === 10 ? iso + "T23:59" : iso);
+  const days = Math.round((d - TODAY) / 864e5);
+  return days === 0 ? "today" : days > 0 ? "in " + days + " d" : Math.abs(days) + " d ago";
+}
+
+// ------------------------------------------------------------------ state
+const S = {expanded: new Set(), selected: null, focus: false, fdepth: 99, course: "", showAssign: true, showPre: true, showNeeds: true, accordion: true, matches: new Set(), scope: "sel"};
+roots.forEach(r => S.expanded.add(r));
+
+function collapse(id) {
+  S.expanded.delete(id);
+  for (const k of kids[id]) collapse(k);
+}
+function expandNode(id) {
+  if (S.accordion) {
+    const p = N[id].parent;
+    const sibs = p ? kids[p] : roots;
+    for (const s of sibs) if (s !== id) collapse(s);
+  }
+  S.expanded.add(id);
+}
+function expandPath(id) {
+  for (const a of ancestors(id)) expandNode(a);
+}
+function setLevel(L) {
+  S.expanded.clear();
+  for (const id in N) if (depthOf[id] < L && kids[id].length) S.expanded.add(id);
+}
+
+// ------------------------------------------------------------------ focus set
+function focusSet(sel) {
+  const set = new Set();
+  const addPath = id => { let x = id; while (x) { set.add(x); x = N[x].parent; } };
+  const seeds = new Set([sel]);
+  const n = N[sel];
+  const descendants = id => { for (const k of kids[id]) { seeds.add(k); descendants(k); } };
+  if (isTopicKind(n.kind)) descendants(sel);
+  if (n.kind === "assign" || n.kind === "quiz" || n.kind === "check") for (const k of kids[sel]) { addPath(k); for (const t of N[k].needs || []) seeds.add(t); }
+  for (const t of n.needs || []) seeds.add(t);
+  // transitive prerequisites
+  const dist = new Map();
+  let frontier = [...seeds];
+  frontier.forEach(s => dist.set(s, 0));
+  while (frontier.length) {
+    const next = [];
+    for (const x of frontier) {
+      const dx = dist.get(x);
+      if (dx >= S.fdepth) continue;
+      for (const p of N[x].prereq || []) if (!dist.has(p)) { dist.set(p, dx + 1); next.push(p); }
+    }
+    frontier = next;
+  }
+  for (const id of dist.keys()) addPath(id);
+  addPath(sel);
+  // assignments / tasks that need the selected topic (or anything below it) as context
+  if (isTopicKind(n.kind) || n.kind === "session") {
+    const sub = [sel]; for (let i = 0; i < sub.length; i++) for (const k of kids[sub[i]]) sub.push(k);
+    for (const t of sub) for (const u of rev.needs[t] || []) if (ASSIGN_KINDS.has(N[u].kind)) addPath(u);
+  }
+  return set;
+}
+
+// ------------------------------------------------------------------ visibility + layout
+function allowedKind(id) { return S.showAssign || !ASSIGN_KINDS.has(N[id].kind); }
+function visibleOrder() {
+  const out = [];
+  const focusIds = (S.focus && S.selected) ? focusSet(S.selected) : null;
+  function dfs(id) {
+    if (!allowedKind(id)) return;
+    if (focusIds && !focusIds.has(id)) return;
+    out.push(id);
+    if (focusIds || S.expanded.has(id)) for (const k of kids[id]) dfs(k);
+  }
+  roots.filter(r => !S.course || r === S.course).forEach(dfs);
+  return out;
+}
+function visKids(id, vis) { return kids[id].filter(k => vis.has(k)); }
+
+const SIZE = {course: [220, 54], part: [210, 50], session: [210, 48], topic: [196, 42], subtopic: [186, 38], concept: [176, 34],
+  assign: [204, 54], quiz: [190, 50], check: [180, 48], exam: [204, 54], task: [184, 42], deliverable: [190, 50]};
+const WRAP = {course: 30, part: 30, session: 31, topic: 29, subtopic: 28, concept: 28, assign: 30, quiz: 28, check: 26, exam: 30, task: 27, deliverable: 28};
+function wrapText(s, w, maxLines) {
+  const words = String(s).split(/\s+/); const lines = []; let cur = "";
+  for (const wd of words) {
+    if ((cur + " " + wd).trim().length <= w) cur = (cur + " " + wd).trim();
+    else { if (cur) lines.push(cur); cur = wd; }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) { const keep = lines.slice(0, maxLines); let last = keep[maxLines - 1]; if (last.length > w - 1) last = last.slice(0, w - 1); keep[maxLines - 1] = last.replace(/[\s,.;:]+$/, "") + "…"; return keep; }
+  return lines.map(l => l.length > w + 4 ? l.slice(0, w + 3) + "…" : l);
+}
+const ICON = {assign: "📝 ", quiz: "❓ ", check: "☑ ", exam: "🎓 ", task: "▪ ", deliverable: "📦 "};
+const STATUS_GLYPH = {submitted: "✔", overdue: "✖", missing: "✖", open: "◔", past: "·", unknown: "?"};
+function labelFor(id, vis) {
+  const n = N[id], k = n.kind;
+  const nkids = kids[id].length;
+  const hiddenKids = nkids && !visKids(id, vis).length;
+  let mark = "";
+  if (nkids) mark = S.focus ? "" : (S.expanded.has(id) ? "▾ " : "▸ ");
+  let title = (ICON[k] || "") + n.title;
+  const lines = wrapText(title, WRAP[k] || 28, ASSIGN_KINDS.has(k) && k !== "task" ? 2 : 2);
+  if (mark) lines[0] = mark + lines[0];
+  if (hiddenKids && !S.focus) lines[lines.length - 1] += "  (" + nkids + ")";
+  if (n.due && k !== "task") {
+    const st = n.status ? STATUS_GLYPH[n.status.code] || "" : "";
+    lines.push("due " + shortDate(n.due) + (n.due.length > 10 && k !== "deliverable" ? " " + n.due.slice(11, 16) : "") + (st ? "  " + st + " " + (n.status.code) : ""));
+  } else if (k === "session" && n.date) lines.push(shortDate(n.date));
+  else if (k === "task" && n.points) lines.push(n.points + " pts");
+  return lines;
+}
+function layout(order) {
+  const vis = new Set(order);
+  const pos = Object.create(null);
+  let y = 0;
+  const COLW = 262;
+  function lay(id) {
+    const ks = visKids(id, vis);
+    const h = (SIZE[N[id].kind] || [180, 36])[1];
+    if (!ks.length) { pos[id] = y + h / 2; y += h + 14; return; }
+    ks.forEach(lay);
+    pos[id] = (pos[ks[0]] + pos[ks[ks.length - 1]]) / 2;
+  }
+  (S.focus ? roots : roots).filter(r => vis.has(r)).forEach(lay);
+  return {vis, pos, COLW};
+}
+
+// ------------------------------------------------------------------ cytoscape
+const cy = cytoscape({container: document.getElementById("cy"), wheelSensitivity: 2.5, minZoom: 0.08, maxZoom: 2.2, boxSelectionEnabled: false, style: []});
+const accent = id => courseColor[courseOf[id]] || "#444";
+function fillFor(n) {
+  const ue = ptypeOf(n.id) === "UE";
+  switch (n.kind) {
+    case "course": return "#14323a";
+    case "part": return ue ? "#2f8f46" : "#2a70b8";
+    case "session": return ue ? "#cdeed7" : "#cfe0ff";
+    case "topic": return ue ? "#e6f6eb" : "#e6efff";
+    case "subtopic": return ue ? "#f0faf3" : "#f0f5ff";
+    case "concept": return ue ? "#f8fdf9" : "#f8fbff";
+    case "assign": case "deliverable": return "#ffe6cf";
+    case "quiz": return "#ece4fa";
+    case "check": return "#dff3f3";
+    case "exam": return "#fbdcdc";
+    case "task": return "#fff3e8";
+  }
+  return "#fff";
+}
+const STATUS_BORDER = {submitted: "#2f8f46", overdue: "#b24747", missing: "#b24747", open: "#c58b00", past: "#8a949b", unknown: "#8a949b"};
+function borderFor(n) {
+  if (n.status && ASSIGN_KINDS.has(n.kind) && n.kind !== "task") return STATUS_BORDER[n.status.code] || "#8a949b";
+  if (n.kind === "course") return "#14323a";
+  if (n.kind === "part") return "#fff";
+  if (n.kind === "task") return "#efc79f";
+  return accent(n.id);
+}
+const SHAPE = {course: "round-rectangle", part: "round-hexagon", session: "round-rectangle", topic: "round-rectangle", subtopic: "round-rectangle", concept: "round-rectangle",
+  assign: "cut-rectangle", quiz: "round-tag", check: "round-rectangle", exam: "octagon", task: "round-rectangle", deliverable: "cut-rectangle"};
+
+cy.style([
+  {selector: "node", style: {"shape": "data(shape)", "width": "data(w)", "height": "data(h)", "background-color": "data(fill)", "border-width": "data(bw)", "border-color": "data(bc)", "border-style": "data(bs)",
+    "label": "data(label)", "text-wrap": "wrap", "text-valign": "center", "text-halign": "center", "font-size": "data(fs)", "color": "data(tc)", "text-max-width": "data(tw)", "line-height": 1.18, "font-family": "system-ui, Segoe UI, sans-serif"}},
+  {selector: "node.sel", style: {"border-width": 4, "border-color": "#e0262d", "overlay-color": "#e0262d", "overlay-opacity": 0.08, "overlay-padding": 5}},
+  {selector: "node.match", style: {"underlay-color": "#ffd23f", "underlay-opacity": 0.85, "underlay-padding": 6, "underlay-shape": "round-rectangle"}},
+  {selector: "node.dim", style: {"opacity": 0.35}},
+  {selector: "edge", style: {"curve-style": "bezier", "width": 1.2, "line-color": "#9aa7ad", "target-arrow-color": "#9aa7ad", "target-arrow-shape": "none", "opacity": 0.9}},
+  {selector: "edge.tree", style: {"curve-style": "taxi", "taxi-direction": "rightward", "taxi-turn": 28, "line-color": "#aab6bc", "width": 1.4}},
+  {selector: "edge.prereq", style: {"line-color": "#6b5bb5", "target-arrow-color": "#6b5bb5", "target-arrow-shape": "triangle", "arrow-scale": 0.9, "width": 1.4, "opacity": 0.6, "control-point-step-size": 36}},
+  {selector: "edge.needs", style: {"line-color": "#d9772b", "target-arrow-color": "#d9772b", "target-arrow-shape": "vee", "line-style": "dashed", "width": 1.4, "opacity": 0.65, "control-point-step-size": 36}},
+  {selector: "edge.rolled", style: {"width": 2.2, "label": "data(label)", "font-size": 10, "text-background-color": "#fff", "text-background-opacity": 0.85, "text-background-padding": 2, "color": "#4b3f8f"}},
+  {selector: "edge.needs.rolled", style: {"color": "#8a4a10"}},
+  {selector: "edge.hl", style: {"opacity": 1, "width": 3, "z-index": 20}},
+  {selector: "edge.dim", style: {"opacity": 0.16}},
+  {selector: "edge.hide", style: {"display": "none"}},
+]);
+
+function buildElements(order) {
+  const {vis, pos, COLW} = layout(order);
+  const els = [];
+  const rep = id => { let x = id; while (x && !vis.has(x)) x = N[x].parent; return x || null; };
+  const isAnc = (a, b) => { let x = N[b].parent; while (x) { if (x === a) return true; x = N[x].parent; } return false; };
+  for (const id of order) {
+    const n = N[id], k = n.kind;
+    const [w, h0] = SIZE[k] || [180, 36];
+    const lines = labelFor(id, vis);
+    const h = Math.max(h0, lines.length * 14 + 14);
+    const dark = k === "course" || k === "part";
+    els.push({group: "nodes", data: {
+        id, kind: k, shape: SHAPE[k] || "round-rectangle", w, h, fill: fillFor(n), bw: k === "part" ? 0 : (ASSIGN_KINDS.has(k) && k !== "task" ? 3 : (k === "course" ? 0 : 2)),
+        bc: borderFor(n), bs: (k === "check" || (n.status && n.status.code === "unknown" && ASSIGN_KINDS.has(k) && k !== "task")) ? "dashed" : "solid",
+        label: lines.join("\n"), fs: k === "concept" ? 10 : (k === "course" ? 13 : 11), tc: dark ? "#fff" : "#172026", tw: w - 14},
+      position: {x: depthOf[id] * COLW, y: pos[id]}, classes: k});
+    const p = n.parent;
+    if (p && vis.has(p)) els.push({group: "edges", data: {id: "t:" + id, source: p, target: id}, classes: "tree"});
+  }
+  const seen = new Map();
+  const addRolled = (type, a, b) => {
+    const ra = rep(a), rb = rep(b);
+    if (!ra || !rb || ra === rb || isAnc(ra, rb) || isAnc(rb, ra)) return;
+    // in focus mode only draw edges between exactly-visible endpoints
+    if (S.focus && (ra !== a || rb !== b)) return;
+    const key = type + ":" + ra + ">" + rb;
+    if (seen.has(key)) { const ex = seen.get(key).data; ex.count++; ex.label = String(ex.count); ex.pairs.push([a, b]); return; }
+    const rolled = ra !== a || rb !== b;
+    const e = {group: "edges", data: {id: key, source: ra, target: rb, count: 1, label: "", pairs: [[a, b]]}, classes: type + (rolled ? " rolled" : "")};
+    seen.set(key, e); els.push(e);
+  };
+  for (const id of order) {
+    const n = N[id];
+    if (S.showPre) for (const a of n.prereq || []) if (N[a]) addRolled("prereq", a, id);
+    if (S.showNeeds && ASSIGN_KINDS.has(n.kind)) for (const t of n.needs || []) if (N[t]) addRolled("needs", id, t);
+  }
+  // rolled edges whose source is hidden but target is visible (e.g. prereq source in a collapsed session)
+  if (S.showPre || S.showNeeds) {
+    for (const id in N) {
+      if (vis.has(id)) continue;
+      const n = N[id];
+      if (S.showPre) for (const a of n.prereq || []) { const ra = rep(a), rb = rep(id); if (ra && rb && N[a]) addRolled("prereq", a, id); }
+      if (S.showNeeds && ASSIGN_KINDS.has(n.kind)) for (const t of n.needs || []) { const ra = rep(id), rb = rep(t); if (ra && rb && N[t]) addRolled("needs", id, t); }
+    }
+  }
+  for (const e of els) if (e.group === "edges" && e.data.count === 1) e.data.label = "";
+  return els;
+}
+
+let lastOrder = [];
+function render(opts) {
+  opts = opts || {};
+  let before = null;
+  if (opts.anchor && cy.getElementById(opts.anchor).length) before = cy.getElementById(opts.anchor).renderedPosition();
+  const order = visibleOrder();
+  lastOrder = order;
+  const els = buildElements(order);
+  cy.batch(() => { cy.elements().remove(); cy.add(els); });
+  decorate();
+  if (opts.fit) fit();
+  else if (before && cy.getElementById(opts.anchor).length) {
+    const after = cy.getElementById(opts.anchor).renderedPosition();
+    cy.panBy({x: before.x - after.x, y: before.y - after.y});
+  }
+  updateBanner(); updateButtons();
+}
+function fit(id) {
+  if (id && cy.getElementById(id).length) {
+    const nb = cy.getElementById(id);
+    cy.animate({center: {eles: nb}, zoom: Math.max(cy.zoom(), 0.7)}, {duration: 250});
+  } else { cy.fit(undefined, 40); if (cy.zoom() > 1) { cy.zoom(1); cy.center(); } }
+}
+function subtreeSet(id) { const set = new Set([id]); const st = [id]; while (st.length) { const x = st.pop(); for (const k of kids[x]) { set.add(k); st.push(k); } } return set; }
+function decorate() {
+  cy.nodes().removeClass("sel match dim");
+  cy.edges().removeClass("hl dim hide");
+  for (const m of S.matches) cy.getElementById(m).addClass("match");
+  const nonTree = cy.edges().filter(e => !e.hasClass("tree"));
+  let target = null, sub = null;
+  if (S.selected) {
+    target = cy.getElementById(S.selected);
+    if (!target.length) { let x = N[S.selected].parent; while (x && !cy.getElementById(x).length) x = N[x].parent; target = x ? cy.getElementById(x) : null; }
+    if (target && target.length) { target.addClass("sel"); sub = subtreeSet(target.id()); }
+  }
+  const incident = e => !!sub && (e.data("pairs") || []).some(p => sub.has(p[0]) || sub.has(p[1]));
+  if (S.focus) { nonTree.forEach(e => { if (incident(e)) e.addClass("hl"); }); return; }
+  if (S.scope === "all") {
+    if (sub) { nonTree.forEach(e => { if (incident(e)) e.addClass("hl"); else e.addClass("dim"); }); }
+  } else {
+    nonTree.forEach(e => { if (incident(e)) e.addClass("hl"); else e.addClass("hide"); });
+  }
+}
+
+// ------------------------------------------------------------------ panel
+const panel = document.getElementById("panel");
+function chip(id, extra) {
+  const n = N[id]; if (!n) return "";
+  return '<a class="chip ' + n.kind + '" data-go="' + esc(id) + '" title="' + esc(pathTitle(id)) + '">' + esc(n.title.length > 60 ? n.title.slice(0, 58) + "…" : n.title) + (extra || "") + "</a>";
+}
+function crumbs(id) {
+  return '<div class="crumbs">' + ancestors(id).map(a => '<a data-go="' + esc(a) + '">' + esc(N[a].kind === "part" ? N[a].ptype : N[a].title.length > 38 ? N[a].title.slice(0, 36) + "…" : N[a].title) + "</a>").join(" › ") + "</div>";
+}
+function pageLink(n) {
+  if (!n.deck) return "";
+  const pg = n.page_from ? "#page=" + n.page_from : "";
+  const range = n.page_from ? (n.page_to && n.page_to !== n.page_from ? n.page_from + "–" + n.page_to : n.page_from) : "";
+  const approx = n.page_from && !n.page_exact ? " (≈ position estimated from slide text)" : "";
+  const inh = n.page_inherited ? " (range of the parent topic)" : "";
+  return '<div class="kv"><b>Slide deck</b><span><a href="' + esc(n.deck_href) + pg + '" target="_blank">' + esc(n.deck) + "</a></span>" +
+    (range ? "<b>Slides</b><span>p. " + range + '<span class="note">' + approx + inh + "</span></span>" : "") + "</div>";
+}
+function statusPill(n) { return n.status ? '<span class="pill s-' + esc(n.status.code) + '">' + esc(n.status.code) + "</span>" : ""; }
+function usedBy(id) {
+  // assignments / tasks needing this node or any of its descendants
+  const out = new Set();
+  const stack = [id];
+  while (stack.length) { const x = stack.pop(); for (const u of rev.needs[x] || []) out.add(u); for (const k of kids[x]) stack.push(k); }
+  return [...out];
+}
+function closure(id) {
+  const seen = new Set(); const st = [...(N[id].prereq || [])];
+  while (st.length) { const x = st.pop(); if (seen.has(x)) continue; seen.add(x); for (const p of N[x].prereq || []) st.push(p); }
+  return seen;
+}
+function showPanel(id) {
+  const n = N[id]; if (!n) return;
+  const k = n.kind; let h = "";
+  h += crumbs(id);
+  const pt = ptypeOf(id);
+  h += '<h2><span class="pill ' + k + '">' + (k === "check" ? "checkmarks" : k) + "</span>" + (pt && k !== "part" && k !== "course" ? '<span class="pill ' + pt + '">' + pt + "</span>" : "") + esc(n.title) + "</h2>";
+  h += '<div class="row-actions">';
+  if (kids[id].length) h += '<button class="ghost" data-act="toggle">' + (S.expanded.has(id) ? "Collapse" : "Expand") + " (" + kids[id].length + ")</button>";
+  h += '<button class="ghost" data-act="focus">' + (S.focus ? "Exit focus" : "Focus: path + prerequisites") + "</button>";
+  if (n.url) h += '<a href="' + esc(n.url) + '" target="_blank"><button class="ghost">Open in Moodle ↗</button></a>';
+  h += "</div>";
+  let kv = [];
+  if (k === "course") { kv.push(["Teachers", esc(n.teachers)]); kv.push(["Parts", kids[id].map(chip).join("")]); }
+  if (k === "part") { kv.push(["Moodle", esc(n.fullname)]); if (n.combined) kv.push(["Note", "Moodle lists VL and UE as one combined course; split into two parts here."]); }
+  if (n.date) kv.push(["Date", esc(fmtDate(n.date)) + ' <span class="note">(' + rel(n.date) + ")</span>"]);
+  if (n.opens) kv.push(["Opens", esc(fmtDate(n.opens, true))]);
+  if (n.due) kv.push([k === "exam" ? "When" : "Due", esc(fmtDate(n.due, true)) + ' <span class="note">(' + rel(n.due) + ")</span>"]);
+  if (n.status) kv.push(["Status", statusPill(n) + " " + esc(n.status.label) + (n.status.detail ? '<div class="note">' + esc(n.status.detail) + "</div>" : "")]);
+  if (n.points != null) kv.push(["Points", esc(n.points)]);
+  if (n.note) kv.push(["Note", esc(n.note)]);
+  if (kv.length) h += '<div class="kv">' + kv.map(r => "<b>" + r[0] + "</b><span>" + r[1] + "</span>").join("") + "</div>";
+
+  if (k === "session") {
+    if (n.decks && n.decks.length) {
+      h += "<h3>Slide decks</h3><ul class='files'>" + n.decks.map(d => '<li><a href="' + esc(d.href) + (d.page_from ? "#page=" + d.page_from : "") + '" target="_blank">' + esc(d.name) + "</a>" + (d.pages ? " <span class='note'>(" + d.pages + " pages" + (d.page_from ? "; this session ≈ p. " + d.page_from + "–" + d.page_to : "") + ")</span>" : "") + "</li>").join("") + "</ul>";
+    } else if (pt === "VL") h += '<p class="note">No slide deck is published for this session yet.</p>';
+    if (n.videos && n.videos.length) h += "<h3>Recordings</h3><ul class='files'>" + n.videos.map(v => '<li><a href="' + esc(v.url) + '" target="_blank">' + esc(v.name) + "</a></li>").join("") + "</ul>";
+    const topics = kids[id].filter(x => isTopicKind(N[x].kind)).length, acts = kids[id].filter(x => ASSIGN_KINDS.has(N[x].kind)).length;
+    h += '<p class="note">' + topics + " top-level topics, " + descCount[id] + " nodes below" + (acts ? "; " + acts + " assignment-type items" : "") + ".</p>";
+  }
+  if (isTopicKind(k)) {
+    h += "<h3>Where it is taught</h3>";
+    if (n.deck) h += pageLink(n);
+    else h += '<p class="note">' + (n.source === "title" ? "No slide text is available for this course (only Moodle titles / exercise notebooks), so this topic comes from the syllabus structure." : "Not located in the slide text; see the session's decks.") + "</p>";
+    if (n.excerpt) h += "<blockquote>" + esc(n.excerpt) + "</blockquote>";
+    const ub = usedBy(id);
+    if (ub.length) h += "<h3>Needed by (" + ub.length + ")</h3>" + ub.map(u => chip(u)).join("");
+  }
+  if (ASSIGN_KINDS.has(k)) {
+    if (n.description) h += "<h3>Description</h3><p style='font-size:13px;white-space:pre-wrap'>" + esc(n.description.length > 1600 ? n.description.slice(0, 1600) + "…" : n.description) + "</p>";
+    if (n.material_text) h += "<details><summary>Assignment sheet / notebook text</summary><pre>" + esc(n.material_text) + "</pre></details>";
+    if (n.files && n.files.length) h += "<h3>Files</h3><ul class='files'>" + n.files.map(f => '<li><a href="' + esc(f.href) + '" target="_blank">' + esc(f.name) + "</a>" + (f.pages ? " <span class='note'>" + f.pages + " p.</span>" : "") + "</li>").join("") + "</ul>";
+    const tasks = kids[id].filter(x => N[x].kind === "task" || N[x].kind === "deliverable");
+    if (tasks.length) h += "<h3>" + (tasks.some(x => N[x].kind === "deliverable") ? "Tasks &amp; deliverables" : "Tasks") + "</h3>" + tasks.map(t => chip(t, N[t].points ? " · " + N[t].points + " pts" : (N[t].due ? " · " + shortDate(N[t].due) : ""))).join("");
+    if (n.needs && n.needs.length) {
+      h += "<h3>Requires " + n.needs.length + " topic" + (n.needs.length > 1 ? "s" : "") + "</h3>";
+      const by = {};
+      for (const t of n.needs) (by[shortPath(t) || "other"] = by[shortPath(t) || "other"] || []).push(t);
+      for (const g in by) h += '<div class="note" style="margin-top:4px">' + esc(g) + "</div>" + by[g].map(chip).join("");
+      const cl = new Set(); for (const t of n.needs) { cl.add(t); for (const p of closure(t)) cl.add(p); }
+      h += '<p class="note">With all prerequisites this reaches back to ' + cl.size + " topics (Focus shows them).</p>";
+    }
+  }
+  if (n.prereq && n.prereq.length) {
+    const cl = closure(id);
+    h += "<h3>Builds on (prerequisites)</h3>" + n.prereq.map(chip).join("");
+    if (cl.size > n.prereq.length) h += '<p class="note">' + cl.size + " topics transitively. An interview can start at the deepest ones the student does not know yet.</p>";
+  }
+  const unlocks = rev.prereq[id] || [];
+  if (unlocks.length) h += "<h3>Unlocks (" + unlocks.length + ")</h3>" + unlocks.slice(0, 24).map(chip).join("") + (unlocks.length > 24 ? " …" : "");
+  if (kids[id].length && k !== "course" && !(k === "assign")) {
+    h += "<h3>Contains (" + kids[id].length + ")</h3>" + kids[id].slice(0, 40).map(c => chip(c)).join("") + (kids[id].length > 40 ? " …" : "");
+  }
+  panel.innerHTML = h;
+}
+
+// ------------------------------------------------------------------ actions
+function select(id, opts) {
+  opts = opts || {};
+  S.selected = id;
+  if (opts.reveal) { expandPath(id); }
+  if (opts.toggle && kids[id].length && !S.focus) { if (S.expanded.has(id)) collapse(id); else expandNode(id); }
+  render({anchor: opts.anchorKeep ? id : null, fit: opts.fit});
+  showPanel(id);
+  if (opts.center) fit(id);
+  if (history.replaceState) history.replaceState(null, "", "#" + encodeURIComponent(id));
+}
+cy.on("tap", "node", ev => {
+  const id = ev.target.id();
+  select(id, {toggle: true, anchorKeep: true});
+});
+cy.on("tap", e => { if (e.target === cy) { /* background */ } });
+cy.on("mouseover", "node", ev => {
+  const n = N[ev.target.id()]; const tip = document.getElementById("tip");
+  tip.textContent = n.title + "  —  " + n.kind + (n.kind !== "course" ? "  ·  " + shortPath(n.id).split(" · ").slice(0, 3).join(" · ") : "");
+  tip.style.display = "block";
+});
+cy.on("mousemove", "node", ev => { const tip = document.getElementById("tip"); const oe = ev.originalEvent; tip.style.left = (oe.clientX + 14) + "px"; tip.style.top = (oe.clientY + 14) + "px"; });
+cy.on("mouseout", "node", () => { document.getElementById("tip").style.display = "none"; });
+
+panel.addEventListener("click", e => {
+  const a = e.target.closest("[data-go]");
+  if (a) { const id = a.dataset.go; select(id, {reveal: true, center: true}); return; }
+  const b = e.target.closest("[data-act]");
+  if (!b || !S.selected) return;
+  if (b.dataset.act === "toggle") { select(S.selected, {toggle: true, anchorKeep: true}); }
+  if (b.dataset.act === "focus") { S.focus = !S.focus; document.getElementById("bFocus").classList.toggle("on", S.focus); render({fit: true}); showPanel(S.selected); }
+});
+
+// header controls
+const levelNames = ["courses", "parts", "sessions", "topics", "subtopics", "concepts"];
+const levelsEl = document.getElementById("levels");
+levelNames.forEach((nm, i) => {
+  const b = document.createElement("button"); b.className = "ghost"; b.textContent = nm; b.title = "expand everything down to " + nm;
+  b.onclick = () => { S.focus = false; setLevel(i); render({fit: true}); updateButtons(); };
+  levelsEl.appendChild(b);
+});
+document.getElementById("bCollapse").onclick = () => { S.focus = false; S.expanded.clear(); roots.forEach(r => S.expanded.add(r)); render({fit: true}); };
+document.getElementById("bFit").onclick = () => fit();
+function toggleFocus() {
+  if (!S.selected && !S.focus) { flash("Select a node first, then Focus."); return; }
+  S.focus = !S.focus; render({fit: true}); if (S.selected) showPanel(S.selected);
+}
+document.getElementById("bFocus").onclick = toggleFocus;
+document.getElementById("fdepth").onchange = e => { S.fdepth = +e.target.value; if (S.focus) render({fit: true}); };
+const cf = document.getElementById("cfilter");
+cf.innerHTML = '<option value="">all courses</option>' + roots.map(r => '<option value="' + esc(r) + '">' + esc(N[r].title) + "</option>").join("");
+cf.onchange = () => { S.course = cf.value; render({fit: true}); };
+for (const [id, key] of [["cAssign", "showAssign"], ["cPre", "showPre"], ["cNeeds", "showNeeds"], ["cAcc", "accordion"]])
+  document.getElementById(id).onchange = e => { S[key] = e.target.checked; render({}); };
+document.getElementById("escope").onchange = e => { S.scope = e.target.value; render({}); };
+function updateButtons() {
+  const b = document.getElementById("bFocus"); b.classList.toggle("on", S.focus);
+  b.textContent = S.focus ? "Exit focus" : "Focus";
+}
+function updateBanner() {
+  const el = document.getElementById("banner");
+  if (S.focus && S.selected) {
+    el.style.display = "block";
+    el.innerHTML = "Focus: " + esc(N[S.selected].title.slice(0, 60)) + " · " + lastOrder.length + " nodes (path + prerequisites" + (S.fdepth < 99 ? ", " + S.fdepth + " step" + (S.fdepth > 1 ? "s" : "") : "") + ') <button id="bx">exit</button>';
+    document.getElementById("bx").onclick = toggleFocus;
+  } else el.style.display = "none";
+}
+let flashT = null;
+function flash(msg) { const el = document.getElementById("banner"); el.style.display = "block"; el.textContent = msg; clearTimeout(flashT); flashT = setTimeout(updateBanner, 1800); }
+
+// search
+const q = document.getElementById("q"), resEl = document.getElementById("results");
+const haystack = {};
+for (const id in N) { const n = N[id]; haystack[id] = (n.title + " " + (n.description || "") + " " + (n.excerpt || "") + " " + (n.deck || "") + " " + (n.note || "")).toLowerCase(); }
+let resList = [], resIdx = -1;
+function doSearch() {
+  const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  S.matches = new Set();
+  if (!terms.length) { resEl.style.display = "none"; decorate(); return; }
+  const hits = [];
+  for (const id in N) {
+    const h = haystack[id]; if (!terms.every(t => h.includes(t))) continue;
+    const inTitle = terms.every(t => N[id].title.toLowerCase().includes(t));
+    hits.push([inTitle ? 0 : 1, depthOf[id], id]);
+  }
+  hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  resList = hits.slice(0, 40).map(h => h[2]);
+  hits.forEach(h => S.matches.add(h[2]));
+  resEl.innerHTML = resList.map((id, i) => '<div data-i="' + i + '"><span class="pill ' + N[id].kind + '">' + N[id].kind + "</span>" + esc(N[id].title) + "<small>" + esc(shortPath(id)) + "</small></div>").join("") +
+    (hits.length > 40 ? '<div class="note">+' + (hits.length - 40) + " more matches</div>" : "") || '<div class="note">no matches</div>';
+  resEl.style.display = "block"; resIdx = -1;
+  decorate();
+}
+q.addEventListener("input", doSearch);
+resEl.addEventListener("click", e => { const d = e.target.closest("[data-i]"); if (d) pick(resList[+d.dataset.i]); });
+function pick(id) { resEl.style.display = "none"; select(id, {reveal: true, center: true}); }
+q.addEventListener("keydown", e => {
+  const items = resEl.querySelectorAll("[data-i]");
+  if (e.key === "ArrowDown") { resIdx = Math.min(items.length - 1, resIdx + 1); } else if (e.key === "ArrowUp") { resIdx = Math.max(0, resIdx - 1); }
+  else if (e.key === "Enter") { if (resList.length) pick(resList[Math.max(0, resIdx)]); return; }
+  else if (e.key === "Escape") { q.value = ""; doSearch(); q.blur(); return; } else return;
+  items.forEach((it, i) => it.classList.toggle("act", i === resIdx)); e.preventDefault();
+});
+document.addEventListener("click", e => { if (!e.target.closest("#searchwrap")) resEl.style.display = "none"; });
+document.addEventListener("keydown", e => {
+  if (e.target === q || /input|select|textarea/i.test(e.target.tagName)) return;
+  if (e.key === "/") { e.preventDefault(); q.focus(); } else if (e.key === "f" || e.key === "F") toggleFocus();
+  else if (e.key === "Escape" && S.focus) toggleFocus();
+});
+
+// legend + stats
+const st = D.meta.stats || {};
+document.getElementById("stats").textContent = [st.courses + " courses", st.parts + " parts", st.sessions + " sessions", (st.fine_topics || 0) + " topics", st.assignments + " assignments", st.prereq_edges + " prerequisite edges"].join(" · ");
+document.getElementById("legend").innerHTML =
+  '<i style="background:#2a70b8;border-color:#2a70b8"></i>VL lecture part <i style="background:#2f8f46;border-color:#2f8f46"></i>UE exercise part ' +
+  '<i style="background:#ffe6cf;border-color:#2f8f46"></i>assignment (border = status: green submitted, red overdue, amber open, grey unknown) ' +
+  '<i style="background:#ece4fa;border-color:#8a949b"></i>quiz <i style="background:#dff3f3;border-color:#8a949b;border-style:dashed"></i>checkmarks <i style="background:#fbdcdc;border-color:#8a949b"></i>exam ' +
+  '<i class="l" style="border-color:#6b5bb5"></i>prerequisite <i class="l" style="border-color:#d9772b;border-style:dashed"></i>requires topic · ▸ collapsed (n) ▾ expanded';
+
+// ------------------------------------------------------------------ start
+const h0 = decodeURIComponent(location.hash.slice(1));
+render({fit: true});
+if (h0 && N[h0]) select(h0, {reveal: true, center: true});
+window.__v1 = {N, kids, S, select, render, focusSet, visibleOrder, cy};
+})();
+</script>
+</body>
+</html>

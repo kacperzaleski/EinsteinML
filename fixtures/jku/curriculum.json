@@ -1,0 +1,5782 @@
+{
+ "programs": [
+  {
+   "id": "ai-bsc",
+   "name": "AI Bachelor (UK 033/536)",
+   "url": "https://studienhandbuch.jku.at/uk033536",
+   "children": [
+    {
+     "kind": "group",
+     "name": "AI Basics and Practical Training",
+     "url": "https://studienhandbuch.jku.at/197960",
+     "ects": 25.5,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Hands-on AI II",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197961"
+        },
+        {
+         "type": "VL",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197962"
+        }
+       ],
+       "id": "ai-bsc/ai-basics-and-practical-training/hands-on-ai-ii",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/197961",
+       "concept_ids": [
+        "python-numpy",
+        "supervised-learning",
+        "mlp"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Hands-on AI I",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197964"
+        },
+        {
+         "type": "VL",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197965"
+        }
+       ],
+       "id": "ai-bsc/ai-basics-and-practical-training/hands-on-ai-i",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/197964",
+       "concept_ids": [
+        "python-numpy",
+        "supervised-learning"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Introduction to AI",
+       "parts": [
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197967"
+        }
+       ],
+       "id": "ai-bsc/ai-basics-and-practical-training/introduction-to-ai",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/197967",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Practical Work in AI",
+       "parts": [
+        {
+         "type": "PR",
+         "ects": 7.5,
+         "url": "https://studienhandbuch.jku.at/197968"
+        }
+       ],
+       "id": "ai-bsc/ai-basics-and-practical-training/practical-work-in-ai",
+       "ects": 7.5,
+       "url": "https://studienhandbuch.jku.at/197968",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Seminar in AI",
+       "parts": [
+        {
+         "type": "SE",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197969"
+        }
+       ],
+       "id": "ai-bsc/ai-basics-and-practical-training/seminar-in-ai",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/197969",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Artificial Intelligence",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197970"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197971"
+        }
+       ],
+       "id": "ai-bsc/ai-basics-and-practical-training/artificial-intelligence",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/197970",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-bsc/ai-basics-and-practical-training"
+    },
+    {
+     "kind": "group",
+     "name": "AI and Society",
+     "url": "https://studienhandbuch.jku.at/197972",
+     "ects": 10.5,
+     "children": [
+      {
+       "kind": "group",
+       "name": "Gender Studies",
+       "url": "https://studienhandbuch.jku.at/197973",
+       "ects": 3.0,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Gender and Diversity in Computer Science and Engineering: Perspectives from Sociocultural Studies and Ethics",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/197974"
+          }
+         ],
+         "id": "ai-bsc/ai-and-society/gender-studies/gender-and-diversity-in-computer-science-and-engineering-perspectives-from-sociocultural-studies-and-ethics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197974",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Ethik und Gender Studies",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198471"
+          }
+         ],
+         "id": "ai-bsc/ai-and-society/gender-studies/ethik-und-gender-studies",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198471",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Gender Studies und soziale Kompetenz",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/197976"
+          }
+         ],
+         "id": "ai-bsc/ai-and-society/gender-studies/gender-studies-und-soziale-kompetenz",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197976",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Introduction into Gender Studies in Science and Engineering",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/197977"
+          }
+         ],
+         "id": "ai-bsc/ai-and-society/gender-studies/introduction-into-gender-studies-in-science-and-engineering",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197977",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Einführung in IKT, Gesellschaft, Gender und Diversity",
+         "parts": [
+          {
+           "type": "KS",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/197978"
+          }
+         ],
+         "id": "ai-bsc/ai-and-society/gender-studies/einf-hrung-in-ikt-gesellschaft-gender-und-diversity",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197978",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-bsc/ai-and-society/gender-studies"
+      },
+      {
+       "kind": "course",
+       "name": "Current Topics in AI",
+       "parts": [
+        {
+         "type": "KV",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197979"
+        }
+       ],
+       "id": "ai-bsc/ai-and-society/current-topics-in-ai",
+       "ects": 1.5,
+       "url": "https://studienhandbuch.jku.at/197979",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Responsible AI",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197980"
+        },
+        {
+         "type": "VL",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197981"
+        }
+       ],
+       "id": "ai-bsc/ai-and-society/responsible-ai",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/197980",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Technology and Society",
+       "parts": [
+        {
+         "type": "KV",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197984"
+        }
+       ],
+       "id": "ai-bsc/ai-and-society/technology-and-society",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/197984",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-bsc/ai-and-society"
+    },
+    {
+     "kind": "group",
+     "name": "Computer Science",
+     "url": "https://studienhandbuch.jku.at/197985",
+     "ects": 18.0,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Algorithms and Data Structures 1",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197986"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197987"
+        }
+       ],
+       "id": "ai-bsc/computer-science/algorithms-and-data-structures-1",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/197986",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Programming in Python II",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197988"
+        },
+        {
+         "type": "VL",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197989"
+        }
+       ],
+       "id": "ai-bsc/computer-science/programming-in-python-ii",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/197988",
+       "concept_ids": [
+        "python-numpy"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Programming in Python I",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197991"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197992"
+        }
+       ],
+       "id": "ai-bsc/computer-science/programming-in-python-i",
+       "ects": 6.0,
+       "url": "https://studienhandbuch.jku.at/197991",
+       "concept_ids": [
+        "python-numpy"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Algorithmen und Datenstrukturen 2",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197994"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197995"
+        }
+       ],
+       "id": "ai-bsc/computer-science/algorithmen-und-datenstrukturen-2",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/197994",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-bsc/computer-science"
+    },
+    {
+     "kind": "group",
+     "name": "Data Science",
+     "url": "https://studienhandbuch.jku.at/197996",
+     "ects": 33.0,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Digital Signal Processing",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/197997"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197998"
+        }
+       ],
+       "id": "ai-bsc/data-science/digital-signal-processing",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/197997",
+       "concept_ids": [
+        "linear-algebra"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Machine Learning: Basic Techniques",
+       "parts": [
+        {
+         "type": "KV",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/197999"
+        }
+       ],
+       "id": "ai-bsc/data-science/machine-learning-basic-techniques",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/197999",
+       "concept_ids": [
+        "supervised-learning",
+        "linear-regression",
+        "gradient-descent",
+        "loss-functions",
+        "eval-metrics"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Natural Language Processing",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198000"
+        },
+        {
+         "type": "VL",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198001"
+        }
+       ],
+       "id": "ai-bsc/data-science/natural-language-processing",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/198000",
+       "concept_ids": [
+        "embeddings",
+        "rnn",
+        "transformers"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Statistical Machine Learning",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198002"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198003"
+        }
+       ],
+       "id": "ai-bsc/data-science/statistical-machine-learning",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198002",
+       "concept_ids": [
+        "statistics",
+        "probability",
+        "mle",
+        "bayesian-inference",
+        "supervised-learning"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Statistics for AI",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198004"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198005"
+        }
+       ],
+       "id": "ai-bsc/data-science/statistics-for-ai",
+       "ects": 6.0,
+       "url": "https://studienhandbuch.jku.at/198004",
+       "concept_ids": [
+        "statistics",
+        "probability"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Computational Data Analytics",
+       "parts": [
+        {
+         "type": "KV",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198006"
+        }
+       ],
+       "id": "ai-bsc/data-science/computational-data-analytics",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/198006",
+       "concept_ids": [
+        "statistics"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Learning from User-generated Data",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198007"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198008"
+        }
+       ],
+       "id": "ai-bsc/data-science/learning-from-user-generated-data",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198007",
+       "concept_ids": [
+        "embeddings",
+        "eval-metrics"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Visualization",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198009"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198187"
+        }
+       ],
+       "id": "ai-bsc/data-science/visualization",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198009",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-bsc/data-science"
+    },
+    {
+     "kind": "group",
+     "name": "Knowledge Representation and Reasoning",
+     "url": "https://studienhandbuch.jku.at/198011",
+     "ects": 13.5,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Computational Logics for AI",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198012"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198013"
+        }
+       ],
+       "id": "ai-bsc/knowledge-representation-and-reasoning/computational-logics-for-ai",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198012",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Formal Models in AI",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198014"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198015"
+        }
+       ],
+       "id": "ai-bsc/knowledge-representation-and-reasoning/formal-models-in-ai",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198014",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Logic",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198016"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198017"
+        }
+       ],
+       "id": "ai-bsc/knowledge-representation-and-reasoning/logic",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198016",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-bsc/knowledge-representation-and-reasoning"
+    },
+    {
+     "kind": "group",
+     "name": "Machine Learning and Perception",
+     "url": "https://studienhandbuch.jku.at/198018",
+     "ects": 18.0,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Machine Learning: Supervised Techniques",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198019"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198020"
+        }
+       ],
+       "id": "ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198019",
+       "concept_ids": [
+        "supervised-learning",
+        "linear-regression",
+        "logistic-regression",
+        "knn",
+        "decision-trees",
+        "svm",
+        "loss-functions",
+        "eval-metrics",
+        "cross-validation",
+        "bias-variance",
+        "regularization"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Machine Learning: Unsupervised Techniques",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198021"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198022"
+        }
+       ],
+       "id": "ai-bsc/machine-learning-and-perception/machine-learning-unsupervised-techniques",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198021",
+       "concept_ids": [
+        "supervised-learning",
+        "linear-regression",
+        "logistic-regression",
+        "knn",
+        "decision-trees",
+        "svm",
+        "loss-functions",
+        "eval-metrics",
+        "cross-validation",
+        "bias-variance",
+        "regularization",
+        "unsupervised-learning",
+        "pca",
+        "clustering",
+        "em-algorithm"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Reinforcement Learning",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198023"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198024"
+        }
+       ],
+       "id": "ai-bsc/machine-learning-and-perception/reinforcement-learning",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198023",
+       "concept_ids": [
+        "mdp",
+        "q-learning",
+        "policy-gradient"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Machine Learning and Pattern Classification",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198025"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198026"
+        }
+       ],
+       "id": "ai-bsc/machine-learning-and-perception/machine-learning-and-pattern-classification",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198025",
+       "concept_ids": [
+        "supervised-learning",
+        "bayesian-inference",
+        "knn",
+        "svm",
+        "eval-metrics"
+       ]
+      }
+     ],
+     "id": "ai-bsc/machine-learning-and-perception"
+    },
+    {
+     "kind": "group",
+     "name": "Mathematics",
+     "url": "https://studienhandbuch.jku.at/198027",
+     "ects": 31.5,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Mathematics for AI III",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198028"
+        },
+        {
+         "type": "VL",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198029"
+        }
+       ],
+       "id": "ai-bsc/mathematics/mathematics-for-ai-iii",
+       "ects": 9.0,
+       "url": "https://studienhandbuch.jku.at/198028",
+       "concept_ids": [
+        "probability",
+        "multivariable-calculus"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Mathematics for AI II",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198030"
+        },
+        {
+         "type": "VL",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198031"
+        }
+       ],
+       "id": "ai-bsc/mathematics/mathematics-for-ai-ii",
+       "ects": 9.0,
+       "url": "https://studienhandbuch.jku.at/198030",
+       "concept_ids": [
+        "linear-algebra",
+        "multivariable-calculus"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Mathematics for AI I",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198032"
+        },
+        {
+         "type": "VL",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198033"
+        }
+       ],
+       "id": "ai-bsc/mathematics/mathematics-for-ai-i",
+       "ects": 9.0,
+       "url": "https://studienhandbuch.jku.at/198032",
+       "concept_ids": [
+        "linear-algebra",
+        "calculus"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Numerical Optimization",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198034"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198035"
+        }
+       ],
+       "id": "ai-bsc/mathematics/numerical-optimization",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198034",
+       "concept_ids": [
+        "optimization",
+        "gradient-descent",
+        "linear-algebra"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Special Topics Mathematical Methods in Medicine and Data-Based Modelling (1,5 ECTS)",
+       "parts": [
+        {
+         "type": "VL",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198036"
+        }
+       ],
+       "id": "ai-bsc/mathematics/special-topics-mathematical-methods-in-medicine-and-data-based-modelling-1-5-ects",
+       "ects": 1.5,
+       "url": "https://studienhandbuch.jku.at/198036",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-bsc/mathematics"
+    },
+    {
+     "kind": "group",
+     "name": "Area of Specialization",
+     "url": "https://studienhandbuch.jku.at/198037",
+     "ects": 12.0,
+     "children": [
+      {
+       "kind": "group",
+       "name": "Computer and Data Science",
+       "url": "https://studienhandbuch.jku.at/198038",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Modell-basierte Entscheidungsunterstützung",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198039"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198040"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/modell-basierte-entscheidungsunterst-tzung",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198039",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Berechenbarkeit und Komplexität",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198041"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198042"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/berechenbarkeit-und-komplexit-t",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198041",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Datenbanken und Informationssysteme 1",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198043"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198044"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/datenbanken-und-informationssysteme-1",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198043",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Datenbanken und Informationssysteme 2",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198045"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198046"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/datenbanken-und-informationssysteme-2",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198045",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Embedded and Pervasive Systems",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198047"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198048"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/embedded-and-pervasive-systems",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198047",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Softwareentwicklung 1",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198049"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198050"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/softwareentwicklung-1",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198049",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Softwareentwicklung 2",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198051"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198052"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/softwareentwicklung-2",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198051",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Advanced Interactive Visualization",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198053"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/advanced-interactive-visualization",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198053",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computational Data Analytics",
+         "parts": [
+          {
+           "type": "PR",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198054"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/computational-data-analytics",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198054",
+         "concept_ids": [
+          "statistics"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Conceptual Data Modeling",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198055"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/conceptual-data-modeling",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198055",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Debugging",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198056"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/debugging",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198056",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Digital Image Processing",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198057"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/digital-image-processing",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198057",
+         "concept_ids": [
+          "cnn"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Hardware Design",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198058"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/hardware-design",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198058",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Information Displays",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198354"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/information-displays",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198354",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Knowledge Based Systems",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198060"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/knowledge-based-systems",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198060",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Mobile Computing",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198061"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/mobile-computing",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198061",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Multimedia Search and Retrieval",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198062"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/multimedia-search-and-retrieval",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198062",
+         "concept_ids": [
+          "embeddings",
+          "eval-metrics"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Quantum Computing",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198063"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198064"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/quantum-computing",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198063",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Semantic Data Modeling and Applications",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198065"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/semantic-data-modeling-and-applications",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198065",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Statistics 2",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198066"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/statistics-2",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198066",
+         "concept_ids": [
+          "statistics",
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Statistical Principles of Data Science",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198067"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/computer-and-data-science/statistical-principles-of-data-science",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198067",
+         "concept_ids": [
+          "statistics",
+          "probability"
+         ]
+        }
+       ],
+       "id": "ai-bsc/area-of-specialization/computer-and-data-science"
+      },
+      {
+       "kind": "group",
+       "name": "Mathematics",
+       "url": "https://studienhandbuch.jku.at/198068",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Computational Geometry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198069"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198077"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/computational-geometry",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198069",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Mathematical Logic",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198070"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198089"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/mathematical-logic",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198070",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Symbolic Summation and Integration",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198071"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/symbolic-summation-and-integration",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198071",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Inverse problems",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198072"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/inverse-problems",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198072",
+         "concept_ids": [
+          "optimization",
+          "regularization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Stochastic Processes",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198073"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198097"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/stochastic-processes",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198073",
+         "concept_ids": [
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Computer Algebra for Concrete Mathematics",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198074"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198075"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/computer-algebra-for-concrete-mathematics",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198074",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Algorithmische Kombinatorik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198076"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/algorithmische-kombinatorik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198076",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Formales Modellieren",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198078"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/formales-modellieren",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198078",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Funktionalanalysis",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198079"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198080"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/funktionalanalysis",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198079",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Manyvalued Logic",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198081"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198086"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/manyvalued-logic",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198081",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Fuzzy Systems",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198082"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198083"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/fuzzy-systems",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198082",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Gewöhnliche Differentialgleichungen und Dynamische Systeme",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198084"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198085"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/gew-hnliche-differentialgleichungen-und-dynamische-systeme",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198084",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Markov Chains",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198087"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198088"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/markov-chains",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198087",
+         "concept_ids": [
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Optimierung",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198090"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198091"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/optimierung",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198090",
+         "concept_ids": [
+          "optimization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Practical in Symbolic Computation",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198092"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/practical-in-symbolic-computation",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198092",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Mathematical Methods in Medicine and Data-Based Modelling",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198093"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/special-topics-mathematical-methods-in-medicine-and-data-based-modelling",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198093",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Optimization",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198094"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/special-topics-optimization",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198094",
+         "concept_ids": [
+          "optimization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics symbolic computation",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198095"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/special-topics-symbolic-computation",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198095",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Probability Theory and Mathematical Statistics",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198096"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/special-topics-probability-theory-and-mathematical-statistics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198096",
+         "concept_ids": [
+          "statistics",
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Wahrscheinlichkeitstheorie und Statistik",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198098"
+          },
+          {
+           "type": "VL",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198099"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/wahrscheinlichkeitstheorie-und-statistik",
+         "ects": 9.0,
+         "url": "https://studienhandbuch.jku.at/198098",
+         "concept_ids": [
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Wissens- und Datenbasiertes Modellieren",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198100"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mathematics/wissens-und-datenbasiertes-modellieren",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198100",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-bsc/area-of-specialization/mathematics"
+      },
+      {
+       "kind": "group",
+       "name": "Mechatronics",
+       "url": "https://studienhandbuch.jku.at/198101",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Einführung in die Elektrotechnik",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 2.0,
+           "url": "https://studienhandbuch.jku.at/198102"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198103"
+          },
+          {
+           "type": "PR",
+           "ects": 1.0,
+           "url": "https://studienhandbuch.jku.at/198104"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mechatronics/einf-hrung-in-die-elektrotechnik",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198102",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Signale und Systeme",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198105"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198106"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mechatronics/signale-und-systeme",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198105",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Technische Mechanik 1",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198107"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198108"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/mechatronics/technische-mechanik-1",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198107",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-bsc/area-of-specialization/mechatronics"
+      },
+      {
+       "kind": "group",
+       "name": "Life Sciences",
+       "url": "https://studienhandbuch.jku.at/198109",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Artificial Intelligence in Life Sciences",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198110"
+          },
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198111"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/artificial-intelligence-in-life-sciences",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198110",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Biological Sequence Analysis",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198112"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198113"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/biological-sequence-analysis",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198112",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Genome Analysis & Transcriptomics",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198114"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/genome-analysis-transcriptomics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198114",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Structural Bioinformatics",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198115"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/structural-bioinformatics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198115",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Introduction to Biological Chemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198116"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/introduction-to-biological-chemistry",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198116",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Organic Chemistry 1 for Biological Chemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198117"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/organic-chemistry-1-for-biological-chemistry",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198117",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Bioanalytics I",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198118"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198119"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/bioanalytics-i",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198118",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Molekulare Biologie der Zelle I",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198120"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198121"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/molekulare-biologie-der-zelle-i",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198120",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Biometric Identification",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198122"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/biometric-identification",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198122",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Advanced Topics of Molecular Biotechnologies",
+         "parts": [
+          {
+           "type": "VU",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198123"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/advanced-topics-of-molecular-biotechnologies",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198123",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Biochemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198124"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/biochemistry",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198124",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Instrumental Analytical Chemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198125"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/instrumental-analytical-chemistry",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198125",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Introduction to Organic Chemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198126"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/introduction-to-organic-chemistry",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198126",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "NMR Spectroscopy",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198127"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/nmr-spectroscopy",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198127",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Organic Chemistry 1",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198128"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/organic-chemistry-1",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198128",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Advanced NMR 1",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198129"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/advanced-nmr-1",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198129",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Understanding NMR spectroscopy",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198130"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/understanding-nmr-spectroscopy",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198130",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Organische Chemie für Physik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198131"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/life-sciences/organische-chemie-f-r-physik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198131",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-bsc/area-of-specialization/life-sciences"
+      },
+      {
+       "kind": "group",
+       "name": "Special Topics",
+       "url": "https://studienhandbuch.jku.at/198132",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Special Topics in AI",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198133"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198134"
+          },
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198135"
+          },
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198136"
+          },
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198137"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198138"
+          },
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198139"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198140"
+          },
+          {
+           "type": "SE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198141"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/special-topics/special-topics-in-ai",
+         "ects": 25.5,
+         "url": "https://studienhandbuch.jku.at/198133",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics (1,5 ECTS)",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198142"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198143"
+          },
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198144"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/special-topics/special-topics-1-5-ects",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198142",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics (3 ECTS)",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198145"
+          },
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198146"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198147"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/special-topics/special-topics-3-ects",
+         "ects": 9.0,
+         "url": "https://studienhandbuch.jku.at/198145",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics (4,5 ECTS)",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198148"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/special-topics/special-topics-4-5-ects",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198148",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics",
+         "parts": [
+          {
+           "type": "SE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198149"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/special-topics/special-topics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198149",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-bsc/area-of-specialization/special-topics"
+      },
+      {
+       "kind": "group",
+       "name": "Miscellaneous",
+       "url": "https://studienhandbuch.jku.at/198150",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Rechtsgrundlagen der Informatik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198151"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/miscellaneous/rechtsgrundlagen-der-informatik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198151",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Wirtschaftsgrundlagen der Informatik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198152"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/miscellaneous/wirtschaftsgrundlagen-der-informatik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198152",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computer Forensics and IT Law",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198153"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/miscellaneous/computer-forensics-and-it-law",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198153",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Literature Searching, Publishing and Patents",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198154"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/miscellaneous/literature-searching-publishing-and-patents",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198154",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Scientific Writing and Presenting",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198155"
+          }
+         ],
+         "id": "ai-bsc/area-of-specialization/miscellaneous/scientific-writing-and-presenting",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198155",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-bsc/area-of-specialization/miscellaneous"
+      }
+     ],
+     "id": "ai-bsc/area-of-specialization"
+    },
+    {
+     "kind": "group",
+     "name": "Bachelor's Thesis",
+     "url": "https://studienhandbuch.jku.at/198156",
+     "ects": 9.0,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Bachelor’s Thesis Seminar in AI",
+       "parts": [
+        {
+         "type": "SE",
+         "ects": 9.0,
+         "url": "https://studienhandbuch.jku.at/198157"
+        }
+       ],
+       "id": "ai-bsc/bachelor-s-thesis/bachelor-s-thesis-seminar-in-ai",
+       "ects": 9.0,
+       "url": "https://studienhandbuch.jku.at/198157",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-bsc/bachelor-s-thesis"
+    },
+    {
+     "kind": "group",
+     "name": "Free Electives",
+     "url": "https://studienhandbuch.jku.at/198158",
+     "ects": 9.0,
+     "children": [],
+     "id": "ai-bsc/free-electives"
+    }
+   ],
+   "course_count": 112,
+   "mapped_count": 31
+  },
+  {
+   "id": "ai-msc",
+   "name": "AI Master (UK 066/993)",
+   "url": "https://studienhandbuch.jku.at/uk066993",
+   "children": [
+    {
+     "kind": "group",
+     "name": "Machine Learning and Perception",
+     "url": "https://studienhandbuch.jku.at/198549",
+     "ects": 39.0,
+     "children": [
+      {
+       "kind": "course",
+       "name": "AI and Visualization",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198550"
+        },
+        {
+         "type": "VL",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198551"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/ai-and-visualization",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/198550",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Deep Learning: Architectures and Generative Techniques",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198553"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198554"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/deep-learning-architectures-and-generative-techniques",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198553",
+       "concept_ids": [
+        "cnn",
+        "autoencoders",
+        "vae",
+        "gans",
+        "diffusion"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Deep Learning: Basic Techniques",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198555"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198556"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/deep-learning-basic-techniques",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198555",
+       "concept_ids": [
+        "perceptron",
+        "mlp",
+        "backpropagation",
+        "sgd-optimizers",
+        "regularization",
+        "cnn"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Deep Learning: Geometric Techniques",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198557"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198558"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/deep-learning-geometric-techniques",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198557",
+       "concept_ids": [
+        "embeddings",
+        "attention"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Deep Reinforcement Learning",
+       "parts": [
+        {
+         "type": "KV",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198559"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/deep-reinforcement-learning",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198559",
+       "concept_ids": [
+        "mdp",
+        "q-learning",
+        "policy-gradient",
+        "mlp"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "LSTM & Transformers",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198560"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198561"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/lstm-transformers",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198560",
+       "concept_ids": [
+        "rnn",
+        "attention",
+        "transformers",
+        "embeddings"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Machine Learning: Advanced Techniques",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198562"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198566"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/machine-learning-advanced-techniques",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198562",
+       "concept_ids": [
+        "ensembles",
+        "svm",
+        "regularization",
+        "bayesian-inference"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Computer Vision",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198570"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198571"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/computer-vision",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198570",
+       "concept_ids": [
+        "cnn"
+       ]
+      },
+      {
+       "kind": "course",
+       "name": "Probabilistic Models",
+       "parts": [
+        {
+         "type": "UE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198572"
+        },
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198573"
+        }
+       ],
+       "id": "ai-msc/machine-learning-and-perception/probabilistic-models",
+       "ects": 4.5,
+       "url": "https://studienhandbuch.jku.at/198572",
+       "concept_ids": [
+        "probability",
+        "bayesian-inference",
+        "em-algorithm"
+       ]
+      }
+     ],
+     "id": "ai-msc/machine-learning-and-perception"
+    },
+    {
+     "kind": "group",
+     "name": "Seminar and Practical Training",
+     "url": "https://studienhandbuch.jku.at/198574",
+     "ects": 10.5,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Practical Work in AI (Master)",
+       "parts": [
+        {
+         "type": "PR",
+         "ects": 7.5,
+         "url": "https://studienhandbuch.jku.at/198575"
+        }
+       ],
+       "id": "ai-msc/seminar-and-practical-training/practical-work-in-ai-master",
+       "ects": 7.5,
+       "url": "https://studienhandbuch.jku.at/198575",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Seminar in AI (Master)",
+       "parts": [
+        {
+         "type": "SE",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198576"
+        }
+       ],
+       "id": "ai-msc/seminar-and-practical-training/seminar-in-ai-master",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/198576",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-msc/seminar-and-practical-training"
+    },
+    {
+     "kind": "group",
+     "name": "AI and Society",
+     "url": "https://studienhandbuch.jku.at/198577",
+     "ects": 9.0,
+     "children": [
+      {
+       "kind": "course",
+       "name": "AI and Law I",
+       "parts": [
+        {
+         "type": "VL",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198578"
+        }
+       ],
+       "id": "ai-msc/ai-and-society/ai-and-law-i",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/198578",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Artificial Intelligence in Society",
+       "parts": [
+        {
+         "type": "KV",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198579"
+        }
+       ],
+       "id": "ai-msc/ai-and-society/artificial-intelligence-in-society",
+       "ects": 1.5,
+       "url": "https://studienhandbuch.jku.at/198579",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Communicating AI",
+       "parts": [
+        {
+         "type": "KV",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198580"
+        }
+       ],
+       "id": "ai-msc/ai-and-society/communicating-ai",
+       "ects": 1.5,
+       "url": "https://studienhandbuch.jku.at/198580",
+       "concept_ids": []
+      },
+      {
+       "kind": "course",
+       "name": "Robopsychology",
+       "parts": [
+        {
+         "type": "KV",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198581"
+        }
+       ],
+       "id": "ai-msc/ai-and-society/robopsychology",
+       "ects": 3.0,
+       "url": "https://studienhandbuch.jku.at/198581",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-msc/ai-and-society"
+    },
+    {
+     "kind": "group",
+     "name": "Elective Tracks",
+     "url": "https://studienhandbuch.jku.at/198582",
+     "ects": "15.00/13.50/19.50/19.50",
+     "children": [
+      {
+       "kind": "group",
+       "name": "AI for Simulation",
+       "url": "https://studienhandbuch.jku.at/198583",
+       "ects": 15.0,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Scientific Machine Learning",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198584"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-for-simulation/scientific-machine-learning",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198584",
+         "concept_ids": [
+          "mlp",
+          "optimization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Numerische Methoden in der Strömungsmechanik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198585"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-for-simulation/numerische-methoden-in-der-str-mungsmechanik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198585",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Einführung in die Partikelsimulation",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198586"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-for-simulation/einf-hrung-in-die-partikelsimulation",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198586",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computational Physics I",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198587"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198588"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-for-simulation/computational-physics-i",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198587",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-msc/elective-tracks/ai-for-simulation"
+      },
+      {
+       "kind": "group",
+       "name": "Embedded Intelligence and Signal Processing",
+       "url": "https://studienhandbuch.jku.at/198589",
+       "ects": 13.5,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Pervasive Computing: Design and Development",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198590"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198591"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/embedded-intelligence-and-signal-processing/pervasive-computing-design-and-development",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198590",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Pervasive Computing: Systems and Environments",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198592"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198593"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/embedded-intelligence-and-signal-processing/pervasive-computing-systems-and-environments",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198592",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Optimum and Adaptive Signal Processing Systems",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198594"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198595"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/embedded-intelligence-and-signal-processing/optimum-and-adaptive-signal-processing-systems",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198594",
+         "concept_ids": [
+          "linear-algebra"
+         ]
+        }
+       ],
+       "id": "ai-msc/elective-tracks/embedded-intelligence-and-signal-processing"
+      },
+      {
+       "kind": "group",
+       "name": "Symbolic AI and Mathematical Foundations",
+       "url": "https://studienhandbuch.jku.at/198596",
+       "ects": 19.5,
+       "children": [
+        {
+         "kind": "group",
+         "name": "Symbolic AI",
+         "url": "https://studienhandbuch.jku.at/198597",
+         "ects": null,
+         "children": [
+          {
+           "kind": "course",
+           "name": "Knowledge Representation and Learning",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198598"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198599"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/knowledge-representation-and-learning",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198598",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Planning and Reasoning in Artificial Intelligence",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198600"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198601"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/planning-and-reasoning-in-artificial-intelligence",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198600",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Automated Reasoning",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 4.5,
+             "url": "https://studienhandbuch.jku.at/198602"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/automated-reasoning",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198602",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Berechenbarkeit und Komplexität",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198603"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198604"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/berechenbarkeit-und-komplexit-t",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198603",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Computer Algebra for Concrete Mathematics",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198605"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198606"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/computer-algebra-for-concrete-mathematics",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198605",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Model Checking",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198607"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198608"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/model-checking",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198607",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Manyvalued Logic",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198609"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198610"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/manyvalued-logic",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198609",
+           "concept_ids": []
+          }
+         ],
+         "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai"
+        },
+        {
+         "kind": "group",
+         "name": "Mathematical Foundations",
+         "url": "https://studienhandbuch.jku.at/198611",
+         "ects": null,
+         "children": [
+          {
+           "kind": "course",
+           "name": "Discrete Mathematics",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198612"
+            },
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198621"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/discrete-mathematics",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198612",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Inverse problems",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198613"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/inverse-problems",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198613",
+           "concept_ids": [
+            "optimization",
+            "regularization"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Wahrscheinlichkeitstheorie und stochastische Prozesse",
+           "parts": [
+            {
+             "type": "KV",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198614"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/wahrscheinlichkeitstheorie-und-stochastische-prozesse",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198614",
+           "concept_ids": [
+            "probability"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Mathematical Programming",
+           "parts": [
+            {
+             "type": "IK",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198615"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198615",
+           "concept_ids": [
+            "optimization"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Mathematik 3",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198616"
+            },
+            {
+             "type": "VL",
+             "ects": 4.5,
+             "url": "https://studienhandbuch.jku.at/198617"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematik-3",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198616",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Numerik und Optimierung",
+           "parts": [
+            {
+             "type": "KV",
+             "ects": 6.0,
+             "url": "https://studienhandbuch.jku.at/198618"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198618",
+           "concept_ids": [
+            "optimization",
+            "linear-algebra"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Classical harmonic analysis",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198619"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198620"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/classical-harmonic-analysis",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198619",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Markov Chains",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198622"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198623"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/markov-chains",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198622",
+           "concept_ids": [
+            "probability"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Mathematische Modelle in der Technik",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198624"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematische-modelle-in-der-technik",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198624",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Numerik von Differentialgleichungen",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198625"
+            },
+            {
+             "type": "VL",
+             "ects": 6.0,
+             "url": "https://studienhandbuch.jku.at/198626"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-von-differentialgleichungen",
+           "ects": 9.0,
+           "url": "https://studienhandbuch.jku.at/198625",
+           "concept_ids": [
+            "linear-algebra"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Special Topics Functional analysis (1,5 ECTS)",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198627"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-functional-analysis-1-5-ects",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198627",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Special Topics Functional analysis",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198628"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-functional-analysis",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198628",
+           "concept_ids": []
+          },
+          {
+           "kind": "course",
+           "name": "Special Topics Numerical Analysis",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198629"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-numerical-analysis",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198629",
+           "concept_ids": [
+            "linear-algebra"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Special Topics Probability Theory and Mathematical Statistics (1.5 ECTS)",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198630"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-probability-theory-and-mathematical-statistics-1-5-ects",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198630",
+           "concept_ids": [
+            "statistics",
+            "probability"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Special Topics Probability Theory and Mathematical Statistics",
+           "parts": [
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198631"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-probability-theory-and-mathematical-statistics",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198631",
+           "concept_ids": [
+            "statistics",
+            "probability"
+           ]
+          },
+          {
+           "kind": "course",
+           "name": "Stochastic Simulation",
+           "parts": [
+            {
+             "type": "UE",
+             "ects": 1.5,
+             "url": "https://studienhandbuch.jku.at/198632"
+            },
+            {
+             "type": "VL",
+             "ects": 3.0,
+             "url": "https://studienhandbuch.jku.at/198633"
+            }
+           ],
+           "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/stochastic-simulation",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198632",
+           "concept_ids": [
+            "probability"
+           ]
+          }
+         ],
+         "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations"
+        }
+       ],
+       "id": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations"
+      },
+      {
+       "kind": "group",
+       "name": "AI and Life Sciences",
+       "url": "https://studienhandbuch.jku.at/198634",
+       "ects": 19.5,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Artificial Intelligence in Life Sciences",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198635"
+          },
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198636"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-and-life-sciences/artificial-intelligence-in-life-sciences",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198635",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Biological Sequence Analysis",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198637"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198638"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-and-life-sciences/biological-sequence-analysis",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198637",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Deep Learning for Medical Imaging",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198639"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198640"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-and-life-sciences/deep-learning-for-medical-imaging",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198639",
+         "concept_ids": [
+          "cnn"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Genome Analysis & Transcriptomics",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198641"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-and-life-sciences/genome-analysis-transcriptomics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198641",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Structural Bioinformatics",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198642"
+          }
+         ],
+         "id": "ai-msc/elective-tracks/ai-and-life-sciences/structural-bioinformatics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198642",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-msc/elective-tracks/ai-and-life-sciences"
+      }
+     ],
+     "id": "ai-msc/elective-tracks"
+    },
+    {
+     "kind": "group",
+     "name": "Area of Specialization",
+     "url": "https://studienhandbuch.jku.at/198643",
+     "ects": "10.50/12.00/6.00/6.00",
+     "children": [
+      {
+       "kind": "group",
+       "name": "AI for Simulation",
+       "url": "https://studienhandbuch.jku.at/198644",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Computational Fluid Dynamics",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198645"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198646"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/ai-for-simulation/computational-fluid-dynamics",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198645",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Numerik von Differentialgleichungen",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198647"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/ai-for-simulation/numerik-von-differentialgleichungen",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198647",
+         "concept_ids": [
+          "linear-algebra"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Numerical Simulations",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198648"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/ai-for-simulation/numerical-simulations",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198648",
+         "concept_ids": [
+          "linear-algebra"
+         ]
+        }
+       ],
+       "id": "ai-msc/area-of-specialization/ai-for-simulation"
+      },
+      {
+       "kind": "group",
+       "name": "Computer and Data Science",
+       "url": "https://studienhandbuch.jku.at/198649",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Computational Logics for AI",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198650"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198651"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/computational-logics-for-ai",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198650",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Machine Learning: Basic Techniques",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198652"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/machine-learning-basic-techniques",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198652",
+         "concept_ids": [
+          "supervised-learning",
+          "linear-regression",
+          "gradient-descent",
+          "loss-functions",
+          "eval-metrics"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Machine Learning: Supervised Techniques",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198653"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198654"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/machine-learning-supervised-techniques",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198653",
+         "concept_ids": [
+          "supervised-learning",
+          "linear-regression",
+          "logistic-regression",
+          "knn",
+          "decision-trees",
+          "svm",
+          "loss-functions",
+          "eval-metrics",
+          "cross-validation",
+          "bias-variance",
+          "regularization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Machine Learning: Unsupervised Techniques",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198655"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198656"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/machine-learning-unsupervised-techniques",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198655",
+         "concept_ids": [
+          "supervised-learning",
+          "linear-regression",
+          "logistic-regression",
+          "knn",
+          "decision-trees",
+          "svm",
+          "loss-functions",
+          "eval-metrics",
+          "cross-validation",
+          "bias-variance",
+          "regularization",
+          "unsupervised-learning",
+          "pca",
+          "clustering",
+          "em-algorithm"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Programming in Python II",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198657"
+          },
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198658"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/programming-in-python-ii",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198657",
+         "concept_ids": [
+          "python-numpy"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Reinforcement Learning",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198659"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198660"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/reinforcement-learning",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198659",
+         "concept_ids": [
+          "mdp",
+          "q-learning",
+          "policy-gradient"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Statistical Machine Learning",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198661"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198662"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/statistical-machine-learning",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198661",
+         "concept_ids": [
+          "statistics",
+          "probability",
+          "mle",
+          "bayesian-inference",
+          "supervised-learning"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Statistics for AI",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198663"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198664"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/statistics-for-ai",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198663",
+         "concept_ids": [
+          "statistics",
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Knowledge Representation and Learning",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198665"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198666"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/knowledge-representation-and-learning",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198665",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Planning and Reasoning in Artificial Intelligence",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198667"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198668"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/planning-and-reasoning-in-artificial-intelligence",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198667",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Berechenbarkeit und Komplexität",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198669"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198670"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/berechenbarkeit-und-komplexit-t",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198669",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Softwareentwicklung 2",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198671"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198672"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/softwareentwicklung-2",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198671",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Advanced Interactive Visualization",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198673"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/advanced-interactive-visualization",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198673",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Big Data Management and Processing",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198674"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/big-data-management-and-processing",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198674",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computational Data Analytics",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198675"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/computational-data-analytics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198675",
+         "concept_ids": [
+          "statistics"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Conceptual Data Modeling",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198676"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/conceptual-data-modeling",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198676",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Debugging",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198677"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/debugging",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198677",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Digital Image Processing",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198678"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/digital-image-processing",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198678",
+         "concept_ids": [
+          "cnn"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Engineering of AI-intensive Systems",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198679"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/engineering-of-ai-intensive-systems",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198679",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Hardware Design",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198680"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/hardware-design",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198680",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Information Displays",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198681"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/information-displays",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198681",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Knowledge Based Systems",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198682"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/knowledge-based-systems",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198682",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Learning from User-generated Data",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198683"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198684"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/learning-from-user-generated-data",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198683",
+         "concept_ids": [
+          "embeddings",
+          "eval-metrics"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Machine Learning and Pattern Classification",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198685"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198686"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/machine-learning-and-pattern-classification",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198685",
+         "concept_ids": [
+          "supervised-learning",
+          "bayesian-inference",
+          "knn",
+          "svm",
+          "eval-metrics"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Mobile Computing",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198687"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/mobile-computing",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198687",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Model Checking",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198688"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198689"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/model-checking",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198688",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Multimedia Search and Retrieval",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198690"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/multimedia-search-and-retrieval",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198690",
+         "concept_ids": [
+          "embeddings",
+          "eval-metrics"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Parallel Computing",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198691"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/parallel-computing",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198691",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Principles of Cooperation",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198692"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/principles-of-cooperation",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198692",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Principles of Interaction",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198693"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/principles-of-interaction",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198693",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Quantum Computing",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198694"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198695"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/quantum-computing",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198694",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "SAT Solving",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198696"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/sat-solving",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198696",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Semantic Data Modeling and Applications",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198697"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/semantic-data-modeling-and-applications",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198697",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Statistics 2",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198698"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/statistics-2",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198698",
+         "concept_ids": [
+          "statistics",
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Visualization",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198699"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198700"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/visualization",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198699",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Operations Research",
+         "parts": [
+          {
+           "type": "IK",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198701"
+          },
+          {
+           "type": "KS",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198702"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/operations-research",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198701",
+         "concept_ids": [
+          "optimization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Statistical Principles of Data Science",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198703"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/statistical-principles-of-data-science",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198703",
+         "concept_ids": [
+          "statistics",
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Computational Logistics: Metaheuristiken",
+         "parts": [
+          {
+           "type": "SE",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198704"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/computational-logistics-metaheuristiken",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198704",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computational Logistics: Optimierung",
+         "parts": [
+          {
+           "type": "SE",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198705"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/computer-and-data-science/computational-logistics-optimierung",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198705",
+         "concept_ids": [
+          "optimization"
+         ]
+        }
+       ],
+       "id": "ai-msc/area-of-specialization/computer-and-data-science"
+      },
+      {
+       "kind": "group",
+       "name": "Mathematics",
+       "url": "https://studienhandbuch.jku.at/198706",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Automated Reasoning",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198707"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/automated-reasoning",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198707",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Discrete Mathematics",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198708"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198725"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/discrete-mathematics",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198708",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Mathematical Logic",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198709"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198733"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/mathematical-logic",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198709",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Symbolic Summation and Integration",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198710"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/symbolic-summation-and-integration",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198710",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Inverse problems",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198711"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/inverse-problems",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198711",
+         "concept_ids": [
+          "optimization",
+          "regularization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Stochastic Processes",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198712"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198748"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/stochastic-processes",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198712",
+         "concept_ids": [
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Computer Algebra for Concrete Mathematics",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198713"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198714"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/computer-algebra-for-concrete-mathematics",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198713",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Wahrscheinlichkeitstheorie und stochastische Prozesse",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198715"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/wahrscheinlichkeitstheorie-und-stochastische-prozesse",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198715",
+         "concept_ids": [
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Mathematical Programming",
+         "parts": [
+          {
+           "type": "IK",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198716"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/mathematical-programming",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198716",
+         "concept_ids": [
+          "optimization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Mathematik 3",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198717"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198718"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/mathematik-3",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198717",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Numerik und Optimierung",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198719"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/numerik-und-optimierung",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198719",
+         "concept_ids": [
+          "optimization",
+          "linear-algebra"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Algorithmische Kombinatorik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198720"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/algorithmische-kombinatorik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198720",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Classical harmonic analysis",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198721"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198722"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/classical-harmonic-analysis",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198721",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computer Algebra",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198723"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198724"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/computer-algebra",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198723",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Formales Modellieren",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198726"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/formales-modellieren",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198726",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Funktionalanalysis",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198727"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198728"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/funktionalanalysis",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198727",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Manyvalued Logic",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198729"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198730"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/manyvalued-logic",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198729",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Markov Chains",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198731"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198732"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/markov-chains",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198731",
+         "concept_ids": [
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Mathematische Modelle in der Technik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198734"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/mathematische-modelle-in-der-technik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198734",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Numerik von Differentialgleichungen",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198735"
+          },
+          {
+           "type": "VL",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/198736"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/numerik-von-differentialgleichungen",
+         "ects": 9.0,
+         "url": "https://studienhandbuch.jku.at/198735",
+         "concept_ids": [
+          "linear-algebra"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Optimierung",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198737"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198738"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/optimierung",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198737",
+         "concept_ids": [
+          "optimization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Functional analysis (1,5 ECTS)",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198739"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-functional-analysis-1-5-ects",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198739",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Functional analysis",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198740"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-functional-analysis",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198740",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Mathematical Methods in Medicine and Data-Based Modelling",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198741"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-mathematical-methods-in-medicine-and-data-based-modelling",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198741",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Mathematical Methods in Medicine and Data-Based Modelling (1,5 ECTS)",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198742"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-mathematical-methods-in-medicine-and-data-based-modelling-1-5-ects",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198742",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Numerical Analysis",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198743"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-numerical-analysis",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198743",
+         "concept_ids": [
+          "linear-algebra"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Optimization",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198744"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-optimization",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198744",
+         "concept_ids": [
+          "optimization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics symbolic computation",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198745"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-symbolic-computation",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198745",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Probability Theory and Mathematical Statistics (1.5 ECTS)",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198746"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-probability-theory-and-mathematical-statistics-1-5-ects",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198746",
+         "concept_ids": [
+          "statistics",
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics Probability Theory and Mathematical Statistics",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198747"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/special-topics-probability-theory-and-mathematical-statistics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198747",
+         "concept_ids": [
+          "statistics",
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Stochastic Simulation",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198749"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198750"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/stochastic-simulation",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198749",
+         "concept_ids": [
+          "probability"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Wissens- und Datenbasiertes Modellieren",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198751"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mathematics/wissens-und-datenbasiertes-modellieren",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198751",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-msc/area-of-specialization/mathematics"
+      },
+      {
+       "kind": "group",
+       "name": "Mechatronics",
+       "url": "https://studienhandbuch.jku.at/198752",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Production Automation Systems",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198753"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/production-automation-systems",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198753",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Pervasive Computing: Design and Development",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198754"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198755"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/pervasive-computing-design-and-development",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198754",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Pervasive Computing: Systems and Environments",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198756"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198757"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/pervasive-computing-systems-and-environments",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198756",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Übertragungstechnik",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198758"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/bertragungstechnik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198758",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Optimum and Adaptive Signal Processing Systems",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198759"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198760"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/optimum-and-adaptive-signal-processing-systems",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198759",
+         "concept_ids": [
+          "linear-algebra"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Radar System Engineering",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198761"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198762"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/radar-system-engineering",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198761",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Numerische Methoden in der Strömungsmechanik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198763"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/numerische-methoden-in-der-str-mungsmechanik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198763",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Grundlagenpraktikum Robotik",
+         "parts": [
+          {
+           "type": "PR",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198764"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/grundlagenpraktikum-robotik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198764",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Signale und Systeme",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198765"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198766"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/signale-und-systeme",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198765",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Einführung in die Partikelsimulation",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198767"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/einf-hrung-in-die-partikelsimulation",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198767",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Introduction to autonomous vehicles",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 6.0,
+           "url": "https://studienhandbuch.jku.at/199086"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/introduction-to-autonomous-vehicles",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/199086",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Medizintechnik 2",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198769"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/medizintechnik-2",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198769",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Medizintechnik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198770"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/medizintechnik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198770",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computational Physics I",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198771"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198772"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/mechatronics/computational-physics-i",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198771",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-msc/area-of-specialization/mechatronics"
+      },
+      {
+       "kind": "group",
+       "name": "Life Sciences",
+       "url": "https://studienhandbuch.jku.at/198773",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Artificial Intelligence in Life Sciences",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198774"
+          },
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198775"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/artificial-intelligence-in-life-sciences",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198774",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Biological Sequence Analysis",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198776"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198777"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/biological-sequence-analysis",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198776",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Genome Analysis & Transcriptomics",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198778"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/genome-analysis-transcriptomics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198778",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Scientific Machine Learning",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198779"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/scientific-machine-learning",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198779",
+         "concept_ids": [
+          "mlp",
+          "optimization"
+         ]
+        },
+        {
+         "kind": "course",
+         "name": "Structural Bioinformatics",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198780"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/structural-bioinformatics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198780",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Introduction to Biological Chemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198781"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/introduction-to-biological-chemistry",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198781",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Organic Chemistry 1 for Biological Chemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198782"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/organic-chemistry-1-for-biological-chemistry",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198782",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Bioanalytics I",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198783"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198784"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/bioanalytics-i",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198783",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Molekulare Biologie der Zelle I",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198785"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198786"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/molekulare-biologie-der-zelle-i",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198785",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Biometric Identification",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198787"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/biometric-identification",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198787",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Medizinische Bildgebung",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198788"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198789"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/medizinische-bildgebung",
+         "ects": 6.0,
+         "url": "https://studienhandbuch.jku.at/198788",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Advanced Topics of Molecular Biotechnologies",
+         "parts": [
+          {
+           "type": "VU",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198790"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/advanced-topics-of-molecular-biotechnologies",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198790",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Biochemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198791"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/biochemistry",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198791",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Instrumental Analytical Chemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198792"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/instrumental-analytical-chemistry",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198792",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Introduction to Organic Chemistry",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198793"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/introduction-to-organic-chemistry",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198793",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "NMR Spectroscopy",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198794"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/nmr-spectroscopy",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198794",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Organic Chemistry 1",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198795"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/organic-chemistry-1",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198795",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Advanced NMR 1",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198796"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/advanced-nmr-1",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198796",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Understanding NMR spectroscopy",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198797"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/understanding-nmr-spectroscopy",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198797",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Organische Chemie für Physik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198798"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/organische-chemie-f-r-physik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198798",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computational Physics II",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198799"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198800"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/computational-physics-ii",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198799",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computational Physics I",
+         "parts": [
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198801"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198802"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/life-sciences/computational-physics-i",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198801",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-msc/area-of-specialization/life-sciences"
+      },
+      {
+       "kind": "group",
+       "name": "Special Topics",
+       "url": "https://studienhandbuch.jku.at/198803",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "Special Topics in AI",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198804"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198805"
+          },
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198806"
+          },
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198807"
+          },
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198808"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198809"
+          },
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198810"
+          },
+          {
+           "type": "VL",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198811"
+          },
+          {
+           "type": "SE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198812"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/special-topics/special-topics-in-ai",
+         "ects": 25.5,
+         "url": "https://studienhandbuch.jku.at/198804",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics (1,5 ECTS)",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198813"
+          },
+          {
+           "type": "UE",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198814"
+          },
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198815"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/special-topics/special-topics-1-5-ects",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198813",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics (3 ECTS)",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198816"
+          },
+          {
+           "type": "UE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198817"
+          },
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198818"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/special-topics/special-topics-3-ects",
+         "ects": 9.0,
+         "url": "https://studienhandbuch.jku.at/198816",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics (4,5 ECTS)",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 4.5,
+           "url": "https://studienhandbuch.jku.at/198819"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/special-topics/special-topics-4-5-ects",
+         "ects": 4.5,
+         "url": "https://studienhandbuch.jku.at/198819",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Special Topics",
+         "parts": [
+          {
+           "type": "SE",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198820"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/special-topics/special-topics",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198820",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-msc/area-of-specialization/special-topics"
+      },
+      {
+       "kind": "group",
+       "name": "Miscellaneous",
+       "url": "https://studienhandbuch.jku.at/198821",
+       "ects": null,
+       "children": [
+        {
+         "kind": "course",
+         "name": "AI and Law II",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198822"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/ai-and-law-ii",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198822",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Einführung in Organisation",
+         "parts": [
+          {
+           "type": "KS",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198823"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/einf-hrung-in-organisation",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198823",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Einführung in Veränderungs- und Innovationsmanagement",
+         "parts": [
+          {
+           "type": "KS",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198824"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/einf-hrung-in-ver-nderungs-und-innovationsmanagement",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198824",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Grundlagen der Betriebswirtschaftslehre",
+         "parts": [
+          {
+           "type": "KS",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198825"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/grundlagen-der-betriebswirtschaftslehre",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198825",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Grundlagen des Supply Chain Management",
+         "parts": [
+          {
+           "type": "KS",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198826"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/grundlagen-des-supply-chain-management",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198826",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Projektorganisation",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198827"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/projektorganisation",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198827",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Präsentations- und Arbeitstechnik",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198828"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/pr-sentations-und-arbeitstechnik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198828",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Rechtsgrundlagen der Informatik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198829"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/rechtsgrundlagen-der-informatik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198829",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Wirtschaftsgrundlagen der Informatik",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198830"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/wirtschaftsgrundlagen-der-informatik",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198830",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Computer Forensics and IT Law",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198831"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/computer-forensics-and-it-law",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198831",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Literature Searching, Publishing and Patents",
+         "parts": [
+          {
+           "type": "VL",
+           "ects": 1.5,
+           "url": "https://studienhandbuch.jku.at/198832"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/literature-searching-publishing-and-patents",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198832",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Scientific Writing and Presenting",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198833"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/scientific-writing-and-presenting",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198833",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Soziale und geschlechterspezifische Aspekte der IT",
+         "parts": [
+          {
+           "type": "KS",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198834"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/soziale-und-geschlechterspezifische-aspekte-der-it",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198834",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Ethics and Gender Studies",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198835"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/ethics-and-gender-studies",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198835",
+         "concept_ids": []
+        },
+        {
+         "kind": "course",
+         "name": "Gender Studies Managing Equality TN",
+         "parts": [
+          {
+           "type": "KV",
+           "ects": 3.0,
+           "url": "https://studienhandbuch.jku.at/198836"
+          }
+         ],
+         "id": "ai-msc/area-of-specialization/miscellaneous/gender-studies-managing-equality-tn",
+         "ects": 3.0,
+         "url": "https://studienhandbuch.jku.at/198836",
+         "concept_ids": []
+        }
+       ],
+       "id": "ai-msc/area-of-specialization/miscellaneous"
+      }
+     ],
+     "id": "ai-msc/area-of-specialization"
+    },
+    {
+     "kind": "group",
+     "name": "Master's Thesis Seminar",
+     "url": "https://studienhandbuch.jku.at/198837",
+     "ects": 1.5,
+     "children": [
+      {
+       "kind": "course",
+       "name": "Master's Thesis Seminar",
+       "parts": [
+        {
+         "type": "SE",
+         "ects": 1.5,
+         "url": "https://studienhandbuch.jku.at/198838"
+        }
+       ],
+       "id": "ai-msc/master-s-thesis-seminar/master-s-thesis-seminar",
+       "ects": 1.5,
+       "url": "https://studienhandbuch.jku.at/198838",
+       "concept_ids": []
+      }
+     ],
+     "id": "ai-msc/master-s-thesis-seminar"
+    },
+    {
+     "kind": "group",
+     "name": "Free Electives",
+     "url": "https://studienhandbuch.jku.at/198839",
+     "ects": 12.0,
+     "children": [],
+     "id": "ai-msc/free-electives"
+    }
+   ],
+   "course_count": 181,
+   "mapped_count": 54
+  }
+ ]
+}

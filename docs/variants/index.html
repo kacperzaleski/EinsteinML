@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EinsteinML: course breakdown variants</title>
+<style>
+:root{--ink:#14161a;--mut:#5b636b;--rule:#d9dde1;--teal:#0b5d63}
+html,body{margin:0;height:100%}
+body{font:14px/1.4 system-ui,Segoe UI,sans-serif;color:var(--ink);display:flex;flex-direction:column}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule)}
+nav a.back{margin-right:10px;color:var(--teal)}
+nav button{font:inherit;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:6px;padding:4px 10px;cursor:pointer}
+nav button.on{background:var(--teal);color:#fff}
+#about{padding:6px 12px;color:var(--mut);border-bottom:1px solid var(--rule)}
+iframe{flex:1;border:0;width:100%}
+</style>
+</head>
+<body>
+<nav id="tabs"><a class="back" href="../system-design.html#contract">← system design</a></nav>
+<div id="about"></div>
+<iframe id="view" title="variant"></iframe>
+<script src="variants.js"></script>
+<script>
+const tabs = document.getElementById("tabs"), view = document.getElementById("view"), about = document.getElementById("about");
+function open(v) {
+  view.src = v.file;
+  about.innerHTML = `<b>${v.name}</b>: ${v.about} <a href="${v.file}" target="_blank">open alone ↗</a>`;
+  tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.file === v.file));
+  location.hash = v.file;
+}
+for (const v of window.VARIANTS) {
+  const b = document.createElement("button");
+  b.textContent = v.name; b.dataset.file = v.file; b.onclick = () => open(v);
+  tabs.appendChild(b);
+}
+open(window.VARIANTS.find(v => v.file === location.hash.slice(1)) ?? window.VARIANTS[0]);
+</script>
+</body>
+</html>

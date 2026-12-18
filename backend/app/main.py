@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.knowledge import olostep
 from app.knowledge.quest_routes import router as quest_router
 from app.knowledge.routes import router as knowledge_router
 from app.learning.routes import router as learning_router
@@ -37,4 +38,9 @@ app.include_router(quest_router, prefix="/api")
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "llm": llm.available(), "model": llm.active_model() if llm.available() else None}
+    return {
+        "ok": True,
+        "llm": llm.available(),
+        "model": llm.active_model() if llm.available() else None,
+        "olostep": olostep.available(),
+    }

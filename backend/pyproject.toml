@@ -12,6 +12,7 @@ dependencies = [
     "pypdf",
     "python-multipart",
     "mcp>=2.3.0",
+    "playwright>=1.66.0",
 ]
 
 [dependency-groups]
