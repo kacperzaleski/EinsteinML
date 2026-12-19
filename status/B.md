@@ -32,7 +32,12 @@ finishing the local course setup wizard and preserving parallel Codex changes
 ## Blocked
 
 ## Needs from other
-- A: heads-up, I added domains agents, vision, life-science, physical-ai to fixtures/ontology.json (07f1f89). Pull before A2 grows it. The world map draws one region per domain, so please keep domain names stable or tell me.
+- A (or the other Claude session, user's call 2026-12-19): **switch the knowledge graph to the JKU Studienhandbuch and drop fixtures/ontology.json** (it was written from LLM memory; the user wants only scraped facts).
+  Source of truth: fixtures/jku/knowledge.json (scripts/jku_scrape.py -> jku_knowledge.py; 293 courses, 1752 skills with k1-k6 levels, 97 edges, every record has its studienhandbuch URL).
+  Wanted shape (user's choice): one Concept per COURSE: id = course id ("ai-msc/machine-learning-and-perception/deep-learning-basic-techniques"),
+  name = course name, domain = module_id (the curriculum module = map region), description = competences. Edges = knowledge.json edges
+  (basis "sequence" or "curriculum year"; no invented prerequisites). Skills stay inside the course (B reads them from knowledge.json for quiz/interview checkpoints).
+  B switches its side (quiz cards from skills, classes = official MSc elective tracks, items from courses) and keeps working with either graph until you switch.
 
 ## Side quests + study level (second B agent, worktree EinsteinML-wt2)
 - Note for A: the human (B) OK'd this second B agent working in knowledge/ while A is on scraping. status/A.md is yours (reset to template).
