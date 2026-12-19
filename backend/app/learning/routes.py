@@ -26,7 +26,15 @@ def ask_game_agent(req: AgentRequest):
 
 
 def _cards() -> list[Card]:
-    return [Card(**c) for c in store.load("cards", [])]
+    """The deck. A new game starts with cards built from the JKU Studienhandbuch for the student's study level."""
+    raw = store.load("cards", None)
+    if raw is None:
+        from app.learning import jku_cards
+        from app.shared import study
+        deck = jku_cards.seed(study.get().level)
+        store.save("cards", [c.model_dump(mode="json") for c in deck])
+        return deck
+    return [Card(**c) for c in raw]
 
 
 @router.post("/tutor", response_model=TutorReply)

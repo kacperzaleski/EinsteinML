@@ -3,7 +3,7 @@
 export type Stat = "INT" | "WIS" | "ARC" | "CUN" | "VIT" | "CRF";
 export type Rarity = "common" | "uncommon" | "rare" | "epic" | "legendary";
 
-export interface Specialization { id: string; name: string; focus: string; concept_ids: string[]; perk: string }
+export interface Specialization { id: string; name: string; focus: string; concept_ids: string[]; perk: string; course_names: string[] }
 export type TalentEffect = "xp_class" | "xp_spec" | "reveal" | "rarity_up";
 export interface Talent { id: string; name: string; level: number; effect: TalentEffect; description: string }
 export interface HeroClass {

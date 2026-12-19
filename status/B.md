@@ -4,6 +4,7 @@
 finishing the local course setup wizard and preserving parallel Codex changes
 
 ## Done
+- JKU-only content (game side): quiz deck = Studienhandbuch learning outcomes (MC distractors = other real outcomes), classes = the official MSc tracks/foci (curriculum §1 quotes), specs = real modules + courses, items per course (flavor = first learning outcome, rarity = curriculum year). Dropped: fixtures/cards.json, hand-written item catalog, demo distractors, ontology-based class specs
 - Polish: one Einstein (pop-ups sit above the Ask Einstein launcher, no second portrait, hidden during the tour), welcome once a day, header brand + nav bar aligned with the wide Path screen
 - Quiz v2: multiple choice by default (GET /quiz/{id}/choices: LLM/Grok-generated + cached, demo distractors or borrowed answers offline); typed mode kept as a toggle
 - Quiz: typed answers + "I don't know"; POST /quiz/{id}/grade suggests a rating (LLM, else keyword guess), student confirms Again/Hard/Good/Easy

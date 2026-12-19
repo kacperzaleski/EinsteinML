@@ -9,17 +9,27 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.knowledge import graph as kgraph
+from app.learning import jku
 from app.shared import mastery, store
 from app.shared.schemas import Graph
 
 Stat = Literal["INT", "WIS", "ARC", "CUN", "VIT", "CRF"]
 STATS: list[Stat] = ["INT", "WIS", "ARC", "CUN", "VIT", "CRF"]
 STAT_NAMES = {"INT": "Intellect", "WIS": "Wisdom", "ARC": "Arcana", "CUN": "Cunning", "VIT": "Vitality", "CRF": "Craft"}
-DOMAIN_STAT: dict[str, Stat] = {
-    "math": "INT", "foundations": "WIS", "classical": "WIS", "tools": "CRF", "deep-learning": "ARC",
-    "vision": "ARC", "rl": "CUN", "agents": "CUN", "life-science": "VIT", "physical-ai": "CRF",
-    "side-quest": "WIS",  # self-chosen paths: curiosity is wisdom
-}
+# Which stat a curriculum module trains (game mechanics; matched on the JKU module id, first hit wins).
+MODULE_STAT: list[tuple[str, Stat]] = [
+    ("mathemati", "INT"), ("simulation", "INT"), ("machine-learning-and-perception", "ARC"),
+    ("knowledge-representation", "WIS"), ("symbolic", "WIS"), ("seminar", "WIS"), ("thesis", "WIS"),
+    ("life-science", "VIT"), ("ai-and-society", "CUN"), ("gender", "CUN"), ("special-topics", "CUN"),
+    ("embedded", "CRF"), ("mechatronics", "CRF"), ("computer", "CRF"), ("data-science", "CRF"),
+    ("practical", "CRF"), ("basics", "CRF"),
+]
+
+
+def stat_for(domain: str) -> Stat:
+    return next((st for key, st in MODULE_STAT if key in (domain or "")), "WIS")
+
+
 Rarity = Literal["common", "uncommon", "rare", "epic", "legendary"]
 ItemKind = Literal["weapon", "armor", "trinket", "tome", "potion"]
 
@@ -36,6 +46,7 @@ class Specialization(BaseModel):
     focus: str  # one line: what you get good at
     concept_ids: list[str]
     perk: str
+    course_names: list[str] = []  # same order as concept_ids (JKU course names)
 
 
 class Talent(BaseModel):
@@ -60,103 +71,90 @@ class HeroClass(BaseModel):
     talents: list[Talent] = []
 
 
+MSC = "ai-msc/"
+TRACK = MSC + "elective-tracks/"
+CORE = MSC + "machine-learning-and-perception"
+# Curriculum 2025 (UK 066/993, studienhandbuch.jku.at/text/1283) §1(3)-(4): one compulsory core subject and four
+# elective tracks; track 3 has two foci. `track` and the quoted descriptions are the curriculum's own words.
+# The fantasy class names, weapons and colors are game flavor only.
 CLASSES = [
-    HeroClass(id="sage", name="Rune Sage", track="Classical ML & Statistics", main_stat="WIS", color="#f2c14e",
-              description="Trusts old, proven runes: regression, trees, kernels. Explains every prediction.",
-              focus_domains=["classical", "foundations"]),
-    HeroClass(id="neuromancer", name="Neuromancer", track="Deep Learning", main_stat="ARC", color="#b46ef0",
-              description="Weaves layers of neurons into ever deeper spells. Lives in the Deep Forest.",
-              focus_domains=["deep-learning", "math"]),
-    HeroClass(id="seer", name="Seer", track="Computer Vision", main_stat="ARC", color="#4ea8de",
-              description="Reads the world through light: pixels, patches and the lenses that bind them to words.",
-              focus_domains=["vision", "deep-learning"]),
-    HeroClass(id="summoner", name="Summoner", track="LLMs & Agents", main_stat="CUN", color="#e84a5f",
-              description="Binds language spirits to tools and plans, and sends them off to act on their own.",
-              focus_domains=["agents", "rl"]),
-    HeroClass(id="alchemist", name="Alchemist", track="AI for Life Science", main_stat="VIT", color="#5fd068",
-              description="Brews models from sequences, cells and molecules. Folds proteins for breakfast.",
-              focus_domains=["life-science", "foundations"]),
-    HeroClass(id="artificer", name="Artificer", track="Physical AI & Robotics", main_stat="CRF", color="#f78154",
-              description="Builds golems that sense, plan and move. Their worst enemy: the sim-to-real gap.",
-              focus_domains=["physical-ai", "rl"]),
+    HeroClass(id="neuromancer", name="Neuromancer", track="Machine Learning and Perception (compulsory subject)",
+              main_stat="ARC", color="#b46ef0", focus_domains=[CORE],
+              description="“Methodical education in modern developments in the field of AI, in particular in deep "
+                          "learning.” (Curriculum §1)"),
+    HeroClass(id="seer", name="Seer", track="AI for Simulation", main_stat="INT", color="#4ea8de",
+              focus_domains=[TRACK + "ai-for-simulation", MSC + "area-of-specialization/ai-for-simulation"],
+              description="“Students learn to use AI techniques for simulations, comprising methods for computational "
+                          "fluid dynamics, particle simulations, multiphysics, and in general ordinary and partial "
+                          "differential equations.” (Curriculum §1)"),
+    HeroClass(id="artificer", name="Artificer", track="Embedded Intelligence and Signal Processing", main_stat="CRF",
+              color="#f78154", focus_domains=[TRACK + "embedded-intelligence-and-signal-processing"],
+              description="“Students learn skills and tools to embed AI into sensors and devices in order to make "
+                          "machines, production lines, and even factories more intelligent.” (Curriculum §1)"),
+    HeroClass(id="summoner", name="Summoner", track="Symbolic AI and Mathematical Foundations · focus Symbolic AI",
+              main_stat="WIS", color="#e84a5f",
+              focus_domains=[TRACK + "symbolic-ai-and-mathematical-foundations/symbolic-ai"],
+              description="“Classical methods in AI rely on symbolic reasoning based on logic and mathematics … "
+                          "deductive reasoning, including model checking and theorem proving.” (Curriculum §1)"),
+    HeroClass(id="sage", name="Rune Sage", track="Symbolic AI and Mathematical Foundations · focus Mathematical Foundations",
+              main_stat="INT", color="#f2c14e",
+              focus_domains=[TRACK + "symbolic-ai-and-mathematical-foundations/mathematical-foundations"],
+              description="“Students can focus on specialized mathematical topics in the fields of analysis, numerics, "
+                          "and statistics, which underpin modern AI technologies.” (Curriculum §1)"),
+    HeroClass(id="alchemist", name="Alchemist", track="AI and Life Sciences", main_stat="VIT", color="#5fd068",
+              focus_domains=[TRACK + "ai-and-life-sciences", MSC + "area-of-specialization/life-sciences"],
+              description="“Students learn to apply AI techniques in medicine, biology, biotechnology, genomics, "
+                          "genetics, and other life science fields.” (Curriculum §1)"),
 ]
 FOCUS_XP_MULT = 1.5
 SPEC_XP_MULT = 2.0
 TALENT_LEVELS: dict[TalentEffect, int] = {"xp_class": 1, "xp_spec": 2, "reveal": 4, "rarity_up": 6}
 
 
-def _spec(id, name, focus, concepts, perk):
-    return Specialization(id=id, name=name, focus=focus, concept_ids=concepts, perk=perk)
-
-
-CLASS_DETAILS: dict[str, dict] = {
-    "sage": dict(
-        role="Patient and precise. Wins with baselines, proofs and honest error bars.", weapon="Rune Staff",
-        talents=["Old Runes", "Discipline", "Ancient Maps", "Runeforged Relics"],
-        specs=[_spec("oracle", "Oracle of Inference", "Probability, estimation and knowing how sure you are.",
-                     ["probability", "statistics", "mle", "bayesian-inference", "cross-validation", "eval-metrics",
-                      "em-algorithm", "linear-regression", "logistic-regression"],
-                     "Sees through noise: every estimate comes with its uncertainty."),
-               _spec("warden", "Forest Warden", "Trees, margins and tabular data that just works.",
-                     ["decision-trees", "ensembles", "knn", "svm", "clustering", "pca", "regularization", "bias-variance"],
-                     "Commands the random forest: many weak learners, one strong verdict.")]),
-    "neuromancer": dict(
-        role="Goes deep. Builds and trains networks, layer by layer, until they learn.", weapon="Neural Orb",
-        talents=["Layered Mind", "Discipline", "Night Vision", "Neural Forging"],
-        specs=[_spec("architect", "Architect", "Network designs: convolutions, recurrence, attention.",
-                     ["mlp", "cnn", "rnn", "attention", "transformers", "autoencoders", "embeddings", "graph-neural-networks"],
-                     "Designs the shape of thought: knows which architecture fits which beast."),
-               _spec("tuner", "Gradient Tuner", "Training itself: losses, gradients and optimizers.",
-                     ["optimization", "gradient-descent", "sgd-optimizers", "backpropagation", "loss-functions",
-                      "regularization", "multivariable-calculus"],
-                     "Feels the loss landscape: never overshoots a valley.")]),
-    "seer": dict(
-        role="Observant. Turns pixels into meaning, and meaning back into pictures.", weapon="Crystal Lens",
-        talents=["Clear Sight", "Discipline", "Far Sight", "Prismatic Gems"],
-        specs=[_spec("lensmaster", "Lensmaster", "Seeing: detection, segmentation, vision transformers.",
-                     ["image-processing", "cnn", "object-detection", "segmentation", "vision-transformers", "clip"],
-                     "Nothing in the frame escapes: every object boxed, every pixel labeled."),
-               _spec("dreamweaver", "Dreamweaver", "Generating: VAEs, GANs and diffusion.",
-                     ["autoencoders", "vae", "gans", "diffusion", "clip"],
-                     "Paints from noise: conjures images that never existed.")]),
-    "summoner": dict(
-        role="A strategist. Binds language spirits to tools and sends them off to act.", weapon="Pact Grimoire",
-        talents=["Pact of Words", "Discipline", "Scrying Familiar", "Bound Artifacts"],
-        specs=[_spec("spiritbinder", "Spiritbinder", "Agents: tools, planning, many agents, evaluation.",
-                     ["tool-use-agents", "agent-planning", "multi-agent-systems", "agent-evals", "mdp", "q-learning"],
-                     "Spirits obey: agents that plan, use tools and check their own work."),
-               _spec("wordsmith", "Wordsmith", "Language models: prompting, retrieval, preference tuning.",
-                     ["language-models", "prompting", "rag", "rlhf", "embeddings", "transformers", "attention"],
-                     "Every word lands: prompts, retrieval and tuning that make oracles truthful.")]),
-    "alchemist": dict(
-        role="An experimenter. Brews models from sequences, cells and molecules.", weapon="Alembic Flask",
-        talents=["Living Reagents", "Discipline", "Field Notes", "Philosopher's Touch"],
-        specs=[_spec("geneweaver", "Geneweaver", "Sequences and proteins: the language of life.",
-                     ["bioinformatics", "biological-sequence-models", "protein-structure", "transformers", "attention"],
-                     "Reads the code of life: folds proteins in the mind's eye."),
-               _spec("cellwright", "Cellwright", "Cells and molecules: single-cell maps, molecular graphs.",
-                     ["single-cell", "molecular-ml", "graph-neural-networks", "clustering", "pca", "statistics"],
-                     "Sorts ten thousand cells before breakfast, then designs a molecule.")]),
-    "artificer": dict(
-        role="A builder. Makes golems that sense, plan and move in the real world.", weapon="Clockwork Hammer",
-        talents=["Steady Hands", "Discipline", "Survey Drone", "Masterwork Gears"],
-        specs=[_spec("golemsmith", "Golemsmith", "Robots: control, state estimation, imitation.",
-                     ["control-theory", "state-estimation", "imitation-learning", "vla-models", "bayesian-inference"],
-                     "Golems that stay upright: steady control, honest state estimates."),
-               _spec("simwalker", "Simwalker", "Learning by doing: RL, world models, sim-to-real.",
-                     ["mdp", "policy-gradient", "q-learning", "world-models", "sim2real"],
-                     "Trains in dreams, wins in reality: crosses the sim-to-real gap.")]),
+ROLES = {  # game flavor: how each class plays, and its signature weapon
+    "neuromancer": ("Goes deep: builds and trains networks until they learn.", "Neural Orb"),
+    "seer": ("Simulates worlds before they happen: fluids, particles, equations.", "Crystal Lens"),
+    "artificer": ("Puts intelligence into sensors, devices and machines.", "Clockwork Hammer"),
+    "summoner": ("Binds logic spirits: proofs, model checking, reasoning.", "Pact Grimoire"),
+    "sage": ("Masters the old runes beneath it all: analysis, numerics, statistics.", "Rune Staff"),
+    "alchemist": ("Brews models for medicine, biology and genomics.", "Alembic Flask"),
+}
+TALENT_NAMES = {
+    "neuromancer": ("Layered Mind", "Night Vision", "Neural Forging"),
+    "seer": ("Clear Sight", "Far Sight", "Prismatic Gems"),
+    "artificer": ("Steady Hands", "Survey Drone", "Masterwork Gears"),
+    "summoner": ("Pact of Words", "Scrying Familiar", "Bound Artifacts"),
+    "sage": ("Old Runes", "Ancient Maps", "Runeforged Relics"),
+    "alchemist": ("Living Reagents", "Field Notes", "Philosopher's Touch"),
 }
 
+
+def _specs_for(cls: HeroClass) -> list[Specialization]:
+    """One specialization per curriculum module the class covers, listing that module's courses."""
+    specs = []
+    for mid in cls.focus_domains:
+        mod, cs = jku.modules().get(mid), jku.module_courses(mid)
+        if not mod or not cs:
+            continue
+        ects = sum(c.get("ects") or 0 for c in cs)
+        specs.append(Specialization(
+            id=mid.rsplit("/", 1)[-1] + ("-pool" if "/area-of-specialization/" in mid else ""),
+            name=mod["name"] + (" (elective pool)" if "/area-of-specialization/" in mid else ""),
+            focus=f"{len(cs)} courses, {ects:g} ECTS in the Studienhandbuch.",
+            concept_ids=[c["id"] for c in cs], course_names=[c["name"] for c in cs],
+            perk="Double XP on these courses from level 2."))
+    return specs
+
+
 for _c in CLASSES:
-    _d = CLASS_DETAILS[_c.id]
-    _c.role, _c.weapon, _c.specs = _d["role"], _d["weapon"], _d["specs"]
-    n0, _, n2, n3 = _d["talents"]
+    _c.role, _c.weapon = ROLES[_c.id]
+    _c.specs = _specs_for(_c)
+    n0, n2, n3 = TALENT_NAMES[_c.id]
     _c.talents = [
         Talent(id="xp_class", name=n0, level=1, effect="xp_class",
-               description=f"+50% XP in your home regions."),
+               description="+50% XP in your home regions."),
         Talent(id="xp_spec", name="Discipline", level=2, effect="xp_spec",
-               description="Double XP on your specialization's concepts."),
+               description="Double XP on your specialization's courses."),
         Talent(id="reveal", name=n2, level=4, effect="reveal",
                description="Lifts the fog over every region your specialization needs."),
         Talent(id="rarity_up", name=n3, level=6, effect="rarity_up",
@@ -181,26 +179,26 @@ def _q(question: str, **answers: str) -> PersonalityQuestion:
 
 PERSONALITY_QUIZ = [
     _q("A dragon blocks the mountain pass. You…",
-       sage="Study centuries of dragon records and predict its next move",
-       neuromancer="Fight it a thousand times in your head until the pattern clicks",
-       seer="Watch it closely: every scale and shadow tells you something",
-       summoner="Send three clever helpers to negotiate while you plan",
-       alchemist="Brew something from the herbs around you that puts it to sleep",
-       artificer="Build a mechanical decoy that lures it away"),
+       neuromancer="Train a network on a thousand dragon sightings until it predicts the next move",
+       seer="Simulate the whole mountain, wind and rockfall included, before taking a step",
+       artificer="Scatter sensors along the pass and let them tell you where it sleeps",
+       summoner="Prove, step by logical step, that there is a safe path",
+       sage="Work out the exact numbers: speed, distance, odds",
+       alchemist="Study its biology: what does it eat, what makes it sick?"),
     _q("The kind of problem that keeps you up at night:",
-       sage="Messy tables of data that hide one clear, explainable answer",
-       neuromancer="Why a giant network learns at all, and how to make it learn faster",
-       seer="Getting a machine to truly see a scene",
-       summoner="An assistant that can plan and finish a whole task on its own",
-       alchemist="Cracking biology: proteins, cells, medicine",
-       artificer="Robots that move gracefully in the real, messy world"),
+       neuromancer="Why deep networks learn at all, and how to make them learn better",
+       seer="Fluids, particles and equations too big to solve by hand",
+       artificer="Making machines and factories smarter from their own sensor data",
+       summoner="Making sure a system is provably correct, not just probably",
+       sage="The analysis, numerics and statistics underneath every method",
+       alchemist="Proteins, drugs, medical images and patients"),
     _q("In an adventuring party you are the one who…",
-       sage="Explains why the plan works before anyone moves",
-       neuromancer="Goes deepest into the dungeon to find the most powerful artifact",
-       seer="Notices the trap nobody else saw",
-       summoner="Coordinates everyone and delegates the jobs",
-       alchemist="Keeps everyone alive with careful experiments",
-       artificer="Fixes the broken cart and turns it into a siege engine"),
+       neuromancer="Goes deepest into the dungeon for the most powerful artifact",
+       seer="Has already played out every possible battle in their head",
+       artificer="Rigs the camp with tripwires that report everything",
+       summoner="Writes the rules of the pact so no one can cheat",
+       sage="Checks every calculation before anyone moves",
+       alchemist="Keeps everyone alive with careful experiments"),
 ]
 
 
@@ -216,54 +214,10 @@ class Item(BaseModel):
     stat: Stat
 
 
-# Hand-made items for well-known concepts; everything else gets a generated one by domain.
-CATALOG: dict[str, tuple[str, ItemKind, str]] = {
-    "linear-algebra": ("Tome of Matrices", "tome", "Every spell in this land is secretly a matrix multiplication."),
-    "calculus": ("Tome of Infinitesimals", "tome", "Change, measured in steps too small to see."),
-    "probability": ("Dice of Chance", "trinket", "Fair dice. Probably."),
-    "bayesian-inference": ("Tome of Priors", "tome", "Its pages rewrite themselves as evidence arrives."),
-    "mle": ("Lens of Likelihood", "trinket", "Shows which story makes the data least surprising."),
-    "gradient-descent": ("Boots of Steepest Descent", "armor", "Every step goes downhill. Mind the step size, or you'll overshoot the valley."),
-    "regularization": ("Ridge Shield", "armor", "Absorbs overfitting at the price of a little bias."),
-    "cross-validation": ("Five-Fold Mirror", "trinket", "Shows you five views, never the one you trained on."),
-    "linear-regression": ("Straightedge of Least Squares", "weapon", "Draws the one line that annoys every point the least."),
-    "logistic-regression": ("Sigmoid Sling", "weapon", "Squashes any shot into a probability between 0 and 1."),
-    "decision-trees": ("Branching Wand", "weapon", "Asks one yes/no question at a time until the truth falls out."),
-    "ensembles": ("Staff of the Random Forest", "weapon", "A hundred weak trees, one strong staff."),
-    "svm": ("Blade of the Widest Margin", "weapon", "Cuts cleanly, leaving as much room as possible on both sides."),
-    "pca": ("Prism of Principal Components", "trinket", "Splits any light into its strongest directions."),
-    "clustering": ("k Lodestones", "trinket", "k stones that pull the scattered toward their centers."),
-    "backpropagation": ("Chain-Rule Gauntlets", "armor", "Pass the blame backward, link by link."),
-    "cnn": ("Kernel Lantern", "trinket", "Slides its small light across every patch of the dark."),
-    "rnn": ("Looping Hourglass", "trinket", "Remembers everything… until the gradient fades."),
-    "embeddings": ("Atlas of Hidden Space", "tome", "Things that mean alike sit close together on its pages."),
-    "attention": ("Amulet of Attention", "trinket", "Lets its wearer look at everything at once and weigh what matters."),
-    "transformers": ("Crown of Many Heads", "armor", "Eight heads are better than one."),
-    "gans": ("Twin Masks of Forger and Critic", "armor", "Two masks locked in an endless duel; both get better."),
-    "vae": ("Cauldron of Latent Brews", "trinket", "Pour in a face, stir the latent soup, ladle out a new one."),
-    "diffusion": ("Mist Staff", "weapon", "Summons images out of pure noise, one patient step at a time."),
-    "mdp": ("Map of States and Rewards", "tome", "Every crossroads marked with what it pays."),
-    "q-learning": ("Q-Table Codex", "tome", "Lists the worth of every move in every place. Very, very long."),
-    "policy-gradient": ("Gambler's Dice", "trinket", "Roll, see the reward, nudge the odds. Repeat."),
-    "language-models": ("Oracle's Quill", "weapon", "Writes the next word. Then the next."),
-    "rag": ("Key to the Endless Library", "trinket", "Fetches the right scroll before you speak."),
-    "rlhf": ("Feather of Human Preference", "trinket", "Tickles the oracle toward answers people like."),
-    "tool-use-agents": ("Summoning Circle", "trinket", "Binds a spirit to hammers, maps and calculators."),
-    "multi-agent-systems": ("Banner of the Many", "armor", "A whole party of spirits, one banner."),
-    "clip": ("Twin-Sight Spectacles", "trinket", "See a picture, hear its caption. Same thing."),
-    "object-detection": ("Hawk-Eye Monocle", "trinket", "Draws a box around anything worth noticing."),
-    "protein-structure": ("Elixir of Folding", "potion", "One sip and the chain of amino acids snaps into shape."),
-    "single-cell": ("Cell-Sorting Sieve", "trinket", "Ten thousand cells in, tidy little clusters out."),
-    "control-theory": ("Governor's Gyroscope", "trinket", "Keeps anything upright, given feedback."),
-    "state-estimation": ("Kalman Compass", "trinket", "Points where you probably are, and how sure it is."),
-    "world-models": ("Dreaming Orb", "trinket", "Imagines the future so the golem can practice in its sleep."),
-    "sim2real": ("Bridge-Stone", "trinket", "Carries what was learned in dreams into the real world. Mostly."),
-}
-DOMAIN_TEMPLATE: dict[str, tuple[str, ItemKind]] = {
-    "math": ("Tome of", "tome"), "foundations": ("Scroll of", "tome"), "classical": ("Rune of", "trinket"),
-    "tools": ("Tinker's", "weapon"), "deep-learning": ("Neural Charm of", "trinket"), "rl": ("Token of", "trinket"),
-    "agents": ("Sigil of", "trinket"), "vision": ("Lens of", "trinket"), "life-science": ("Elixir of", "potion"),
-    "physical-ai": ("Cog of", "trinket"), "side-quest": ("Wanderer's Compass of", "trinket"),
+# Item kind by the stat the module trains (game mechanics). Names are "<kind word> of <course name>".
+KIND_BY_STAT: dict[Stat, tuple[str, ItemKind]] = {
+    "INT": ("Tome", "tome"), "WIS": ("Scroll", "tome"), "ARC": ("Charm", "trinket"),
+    "CUN": ("Seal", "trinket"), "VIT": ("Elixir", "potion"), "CRF": ("Tool", "weapon"),
 }
 
 
@@ -291,17 +245,26 @@ def rarity(depth: int, max_depth: int) -> Rarity:
     return RARITIES[min(4, depth * 5 // (max_depth + 1))]
 
 
-def item_for(concept_id: str, g: Graph) -> Item:
-    c = next(c for c in g.concepts if c.id == concept_id)
-    stat = DOMAIN_STAT.get(c.domain, "WIS")
-    if concept_id in CATALOG:
-        name, kind, flavor = CATALOG[concept_id]
-    else:
-        prefix, kind = DOMAIN_TEMPLATE.get(c.domain, ("Relic of", "trinket"))
-        name, flavor = f"{prefix} {c.name}", f"Earned by mastering {c.name}."
+def item_for(concept_id: str, g: Graph | None = None, domain: str | None = None) -> Item:
+    """The treasure for mastering a concept. JKU courses: flavor is the course's first published learning outcome,
+    rarity its curriculum year (B1 common .. M2 legendary). Anything else: a plain relic, rarity by graph depth."""
+    c = jku.course(concept_id)
+    if c:
+        stat = stat_for(c["module_id"])
+        word, kind = KIND_BY_STAT[stat]
+        sk = c["skills"][0] if c["skills"] else None
+        flavor = (f"“{sk['title']}”" + (f" ({sk['k']})" if sk["k"] else "") + " · Studienhandbuch") if sk \
+            else "From the JKU Studienhandbuch."
+        y = jku.year(concept_id)
+        return Item(id=f"item-{concept_id}", concept_id=concept_id, name=f"{word} of {c['name']}", kind=kind,
+                    rarity=RARITIES[min(4, max(0, y - 1))] if y else "common", flavor=flavor, stat=stat)
+    g = g or kgraph.get_graph()
+    node = next((x for x in g.concepts if x.id == concept_id), None)
+    name = node.name if node else concept_id
     d = depths(g)
-    return Item(id=f"item-{concept_id}", concept_id=concept_id, name=name, kind=kind,
-                rarity=rarity(d.get(concept_id, 0), max(d.values(), default=0)), flavor=flavor, stat=stat)
+    return Item(id=f"item-{concept_id}", concept_id=concept_id, name=f"Relic of {name}", kind="trinket",
+                rarity=rarity(d.get(concept_id, 0), max(d.values(), default=0)),
+                flavor=f"Earned by mastering {name}.", stat=stat_for(domain or (node.domain if node else "")))
 
 
 # ---------- character & profile ----------
@@ -376,7 +339,8 @@ def level_for(xp: int) -> tuple[int, int, int]:
 
 def profile() -> Profile:
     g = kgraph.get_graph()
-    domain = {c.id: c.domain for c in g.concepts}
+    # Concept -> region. JKU courses are known here even while the graph still serves older concepts.
+    domain = {**{cid: c["module_id"] for cid, c in jku.courses().items()}, **{c.id: c.domain for c in g.concepts}}
     ch = get_character()
     cls = CLASS_BY_ID.get(ch.class_id) if ch else None
     focus = set(cls.focus_domains) if cls else set()
@@ -412,13 +376,13 @@ def profile() -> Profile:
     stats = {s: 1 for s in STATS}
     for cid, s in scores.items():
         if cid in domain:
-            stats[DOMAIN_STAT.get(domain[cid], "WIS")] += round(s * 3)
+            stats[stat_for(domain[cid])] += round(s * 3)
     if cls:
         stats[cls.main_stat] += 2
 
     mastered = [cid for cid, s in scores.items() if s >= kgraph.MASTERED and cid in domain]
     d = depths(g)
-    items = [item_for(cid, g) for cid in mastered]
+    items = [item_for(cid, g, domain.get(cid)) for cid in mastered]
     if "rarity_up" in unlocked:
         items = [i.model_copy(update={"rarity": RARITIES[min(4, RARITIES.index(i.rarity) + 1)]})
                  if i.concept_id in spec_concepts else i for i in items]

@@ -154,8 +154,8 @@ export default function HeroCreate({ onCreated, onMoodleImported, current }: { o
                     <button key={sp.id} className={`spec-card ${spec === sp.id ? "chosen" : "ghost"}`} onClick={() => setSpec(sp.id)}>
                       <b>{sp.name}</b>
                       <span className="small">{sp.focus}</span>
-                      <span className="small muted">“{sp.perk}”</span>
-                      <span className="small muted">{sp.concept_ids.map((c) => names[c] ?? c).join(" · ")}</span>
+                      <span className="small muted">{sp.perk}</span>
+                      <span className="small muted">{(sp.course_names.length ? sp.course_names : sp.concept_ids.map((c) => names[c] ?? c)).join(" · ")}</span>
                     </button>
                   ))}
                 </div>

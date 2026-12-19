@@ -91,7 +91,7 @@ export default function QuizScreen({ navigate }: ScreenProps) {
       {!card ? <div className="panel">No cards due. Come back tomorrow ✨</div> : (
         <div className="panel quiz">
           <div className="quiz-head">
-            <span className="muted">{cards.length} due · {card.concept_id}</span>
+            <span className="muted">{cards.length} due{card.id.startsWith("jku-") ? " · from the JKU Studienhandbuch" : ` · ${card.concept_id}`}</span>
             <span className="tabs">
               <button className={mode === "choice" ? "" : "ghost"} onClick={() => setMode("choice")}>Multiple choice</button>
               <button className={mode === "typed" ? "" : "ghost"} onClick={() => setMode("typed")}>Type answer</button>

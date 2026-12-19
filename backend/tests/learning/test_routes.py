@@ -12,15 +12,14 @@ def test_quiz_review_updates_card_and_mastery(monkeypatch):
     c = client.post(f"/api/quiz/{cards[0]['id']}/review", json={"quality": 5}).json()
     assert c["reps"] == 1
 
-    def state():
-        statuses = {s["concept_id"]: s for s in client.get("/api/graph/view").json()["statuses"]}
-        return statuses[c["concept_id"]]["state"]
+    from app.knowledge.graph import MASTERED
+    from app.shared import mastery as m
 
     # Mastery evidence ramps over three reviews (B5): one review alone stays below mastered.
-    assert state() != "mastered"
+    assert m.scores()[c["concept_id"]] < MASTERED
     for _ in range(2):
         client.post(f"/api/quiz/{cards[0]['id']}/review", json={"quality": 5})
-    assert state() == "mastered"
+    assert m.scores()[c["concept_id"]] >= MASTERED
 
 
 def test_interview_works_without_llm(monkeypatch):
@@ -77,3 +76,16 @@ def test_quiz_choices_borrow_other_answers_for_new_cards():
     cards = [Card(id=f"n{i}", concept_id="pca", front=f"q{i}", back=f"a{i}") for i in range(5)]
     ch = quiz_choices._fallback(cards[0], cards)
     assert ch.by == "borrowed" and ch.options[ch.answer] == "a0" and len(ch.options) == 4
+
+
+def test_new_deck_is_built_from_the_studienhandbuch():
+    from app.learning import jku
+    cards = client.get("/api/quiz/today").json()
+    assert 0 < len(cards) <= 5  # spread over days, not a wall
+    for card in cards:
+        course = jku.course(card["concept_id"])
+        assert course and card["back"] in {s["text"] for s in course["skills"]}
+        ch = client.get(f"/api/quiz/{card['id']}/choices").json()
+        assert ch["by"] == "jku" and ch["options"][ch["answer"]] == card["back"]
+        published = {s["text"] for c in jku.knowledge()["courses"] for s in c["skills"]}
+        assert set(ch["options"]) <= published  # every option is real Studienhandbuch text
