@@ -4,6 +4,7 @@
 finishing the local course setup wizard and preserving parallel Codex changes
 
 ## Done
+- Map is the start screen again (Path has its own nav button). Regions and the landmarks inside them run left to right in prerequisite order (world.ts travelOrder) instead of around a centre; works for any domain ids, so the JKU modules will lay out by themselves
 - JKU-only content (game side): quiz deck = Studienhandbuch learning outcomes (MC distractors = other real outcomes), classes = the official MSc tracks/foci (curriculum §1 quotes), specs = real modules + courses, items per course (flavor = first learning outcome, rarity = curriculum year). Dropped: fixtures/cards.json, hand-written item catalog, demo distractors, ontology-based class specs
 - Polish: one Einstein (pop-ups sit above the Ask Einstein launcher, no second portrait, hidden during the tour), welcome once a day, header brand + nav bar aligned with the wide Path screen
 - Quiz v2: multiple choice by default (GET /quiz/{id}/choices: LLM/Grok-generated + cached, demo distractors or borrowed answers offline); typed mode kept as a toggle

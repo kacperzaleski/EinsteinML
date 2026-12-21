@@ -255,5 +255,6 @@
 .app-nav .llm-status { padding: 4px 8px; border: 2px solid #34346a; }
 .app-nav .llm-status.on { color: var(--good); border-color: var(--good); }
 /* the Path screen is wider than the app column: widen the header with it so the edges line up */
-.app:has(.path-screen) > .brand, .app:has(.path-screen) > .app-nav {
+.app:has(.path-screen) > .brand, .app:has(.path-screen) > .app-nav,
+.app:has(.game) > .brand, .app:has(.game) > .app-nav, .game {
   position: relative; left: 50%; transform: translateX(-50%); width: min(96vw, 1800px); }
