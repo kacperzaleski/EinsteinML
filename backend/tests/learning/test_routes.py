@@ -24,22 +24,22 @@ def test_quiz_review_updates_card_and_mastery(monkeypatch):
 
 def test_interview_works_without_llm(monkeypatch):
     monkeypatch.setattr(llm, "available", lambda: False)
-    q = client.get("/api/interview/pca").json()
+    q = client.get("/api/interview/ai-bsc/mathematics/mathematics-for-ai-i").json()
     r = client.post("/api/interview/judge", json={**q, "explanation": "variance directions"}).json()
-    assert 0 <= r["score"] <= 1 and r["concept_id"] == "pca"
+    assert 0 <= r["score"] <= 1 and r["concept_id"] == "ai-bsc/mathematics/mathematics-for-ai-i"
 
 
 def test_judge_missing_concepts_become_gaps(monkeypatch):
     from app.learning import interview
     from app.shared.schemas import InterviewResult, Rubric
 
-    fake = InterviewResult(concept_id="backpropagation", score=0.3, feedback="",
+    fake = InterviewResult(concept_id="ai-bsc/mathematics/mathematics-for-ai-ii", score=0.3, feedback="",
                            rubric=Rubric(correctness=1, completeness=1, clarity=2, terminology=1),
-                           missing_concepts=["multivariable-calculus"])
+                           missing_concepts=["ai-bsc/mathematics/mathematics-for-ai-i"])
     monkeypatch.setattr(interview, "judge", lambda ans: fake)
-    client.post("/api/interview/judge", json={"concept_id": "backpropagation", "question": "q", "explanation": "e"})
+    client.post("/api/interview/judge", json={"concept_id": "ai-bsc/mathematics/mathematics-for-ai-ii", "question": "q", "explanation": "e"})
     statuses = {s["concept_id"]: s["state"] for s in client.get("/api/graph/view").json()["statuses"]}
-    assert statuses["multivariable-calculus"] == "gap"
+    assert statuses["ai-bsc/mathematics/mathematics-for-ai-i"] == "gap"
 
 
 def test_quiz_grade_suggests_rating_without_llm():
@@ -73,7 +73,7 @@ def test_quiz_choices_have_one_correct_answer_and_are_stable():
 def test_quiz_choices_borrow_other_answers_for_new_cards():
     from app.learning import quiz_choices
     from app.shared.schemas import Card
-    cards = [Card(id=f"n{i}", concept_id="pca", front=f"q{i}", back=f"a{i}") for i in range(5)]
+    cards = [Card(id=f"n{i}", concept_id="ai-bsc/mathematics/mathematics-for-ai-i", front=f"q{i}", back=f"a{i}") for i in range(5)]
     ch = quiz_choices._fallback(cards[0], cards)
     assert ch.by == "borrowed" and ch.options[ch.answer] == "a0" and len(ch.options) == 4
 
@@ -89,3 +89,14 @@ def test_new_deck_is_built_from_the_studienhandbuch():
         assert ch["by"] == "jku" and ch["options"][ch["answer"]] == card["back"]
         published = {s["text"] for c in jku.knowledge()["courses"] for s in c["skills"]}
         assert set(ch["options"]) <= published  # every option is real Studienhandbuch text
+
+
+def test_interview_on_a_course_uses_its_published_outcomes(monkeypatch):
+    from urllib.parse import quote
+
+    from app.learning import jku
+    monkeypatch.setattr(llm, "available", lambda: False)
+    cid = "ai-msc/machine-learning-and-perception/deep-learning-basic-techniques"
+    for path in (cid, quote(cid, safe="")):  # ids contain slashes; the frontend encodes them
+        q = client.get(f"/api/interview/{path}").json()
+        assert q["concept_id"] == cid and any(s["text"] and s["text"] in q["question"] for s in jku.course(cid)["skills"])

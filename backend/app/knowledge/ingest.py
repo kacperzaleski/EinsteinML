@@ -1,4 +1,4 @@
-"""Turn a syllabus / course page / PDF into a Course mapped onto the ontology. Owner: A.
+"""Turn a syllabus / course page / PDF into a Course mapped onto the concept graph (JKU courses). Owner: A.
 
 Public pages: prefer Olostep (OLOSTEP_API_KEY) for JS-rendered handbooks.
 SSO portals: fall back to PDF/text upload.
@@ -110,7 +110,7 @@ def _matched_concepts(text: str) -> list[str]:
     lowered = text.lower()
     matches = []
     for concept in get_graph().concepts:
-        terms = {concept.id.replace("-", " ").lower(), concept.name.lower()}
+        terms = {concept.name.lower()}
         if any(term and re.search(rf"(?<!\w){re.escape(term)}(?!\w)", lowered) for term in terms):
             matches.append(concept.id)
     return matches

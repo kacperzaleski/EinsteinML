@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from app.knowledge import graph as kgraph
 from app.learning import jku
-from app.shared import mastery, store
+from app.shared import mastery, store, study
 from app.shared.schemas import Graph
 
 Stat = Literal["INT", "WIS", "ARC", "CUN", "VIT", "CRF"]
@@ -146,9 +146,18 @@ def _specs_for(cls: HeroClass) -> list[Specialization]:
     return specs
 
 
+# The tracks are Master's tracks. So bachelor students have a home on their map too, each class also calls the closest
+# Bachelor module home (game mechanics, not an official mapping). Added after the specs, which stay Master-only.
+BSC = "ai-bsc/"
+BSC_HOME = {
+    "neuromancer": BSC + "machine-learning-and-perception", "sage": BSC + "mathematics",
+    "seer": BSC + "area-of-specialization/mathematics", "artificer": BSC + "area-of-specialization/mechatronics",
+    "summoner": BSC + "knowledge-representation-and-reasoning", "alchemist": BSC + "area-of-specialization/life-sciences",
+}
 for _c in CLASSES:
     _c.role, _c.weapon = ROLES[_c.id]
     _c.specs = _specs_for(_c)
+    _c.focus_domains.append(BSC_HOME[_c.id])
     n0, n2, n3 = TALENT_NAMES[_c.id]
     _c.talents = [
         Talent(id="xp_class", name=n0, level=1, effect="xp_class",
@@ -397,10 +406,11 @@ def profile() -> Profile:
     frontier = [c.id for c in g.concepts
                 if c.domain in focus and state.get(c.id) in ("unknown", "in_course")
                 and all(state.get(p) == "mastered" for p in parents.get(c.id, []))]
+    mine = MSC if study.get().level == "master" else BSC
     from app.learning import planner  # local import: planner doesn't depend on rpg, keep it that way
     quests = (planner.todays_concepts()  # what today's study plan schedules comes first
               + sorted(gaps, key=lambda c: (domain.get(c) not in focus, d.get(c, 0)))
-              + sorted(frontier, key=lambda c: d.get(c, 0)))
+              + sorted(frontier, key=lambda c: (not c.startswith(mine), jku.year(c), d.get(c, 0))))
 
     return Profile(character=ch, hero_class=cls, level=level, xp=xp, xp_into_level=into, xp_for_next=need,
                    stats=stats, spec=spec, talents_unlocked=unlocked, revealed_domains=revealed, items=items, position=events[-1].concept_id if events else None,

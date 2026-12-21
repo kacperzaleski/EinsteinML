@@ -100,7 +100,8 @@ def build() -> dict:
             if n2 == n1 + 1:
                 edges.add((a, b, "sequence"))
     # 2) same module, curriculum year N -> N+1 (only where the module has courses in both years)
-    year = lambda lv: int(lv[1]) if lv and len(lv) == 2 else None
+    # B1..B3 = years 1..3, M1/M2 = years 4/5: an M1 course in a Bachelor module comes after B3, not next to B1
+    year = lambda lv: int(lv[1]) + (3 if lv[0] == "M" else 0) if lv and len(lv) == 2 else None
     per_module = defaultdict(list)
     for c in courses:  # elective pools (Area of Specialization) have no recommended order between their courses
         if year(c["level"]) and "/area-of-specialization" not in c["module_id"]:
@@ -108,7 +109,7 @@ def build() -> dict:
     for cs in per_module.values():
         for a in cs:
             for b in cs:
-                if year(b["level"]) == year(a["level"]) + 1:
+                if year(b["level"]) == year(a["level"]) + 1 and (a["id"], b["id"], "sequence") not in edges:
                     edges.add((a["id"], b["id"], "curriculum year"))
     mod_ids = {m["id"] for m in modules}
     tracks = []

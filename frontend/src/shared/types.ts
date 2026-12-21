@@ -1,6 +1,6 @@
 // Mirror of backend/app/shared/schemas.py. Change both in the same `contract:` commit.
 
-export interface Concept { id: string; name: string; domain: string; description: string }
+export interface Concept { id: string; name: string; domain: string; description: string; year?: number | null }
 export interface Edge { prereq: string; concept: string }
 export interface Graph { concepts: Concept[]; edges: Edge[] }
 

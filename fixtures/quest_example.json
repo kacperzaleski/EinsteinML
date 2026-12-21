@@ -2,7 +2,7 @@
   "id": "example",
   "title": "From explainable AI to AI safety",
   "goal": "I just had the explainable-AI lecture and want to go deeper, toward AI safety",
-  "from_concept": "supervised-learning",
+  "from_concept": "ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques",
   "level": "bachelor",
   "mock": true,
   "steps": [
@@ -34,15 +34,17 @@
     {"id": "explainable-ai", "name": "Explainable AI", "domain": "side-quest", "description": "Making model decisions understandable to people."},
     {"id": "feature-attribution", "name": "Feature Attribution (LIME, SHAP)", "domain": "side-quest", "description": "Crediting input features for a single prediction."},
     {"id": "mechanistic-interpretability", "name": "Mechanistic Interpretability", "domain": "side-quest", "description": "Reverse-engineering the circuits inside a network."},
+    {"id": "rlhf", "name": "Learning from Human Feedback (RLHF)", "domain": "side-quest", "description": "Steering a model with a reward learned from human preferences."},
     {"id": "ai-safety", "name": "AI Safety", "domain": "side-quest", "description": "Making AI systems do what we intend, reliably."}
   ],
   "new_edges": [
-    {"prereq": "supervised-learning", "concept": "explainable-ai"},
-    {"prereq": "eval-metrics", "concept": "explainable-ai"},
+    {"prereq": "ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques", "concept": "explainable-ai"},
+    {"prereq": "ai-bsc/ai-and-society/responsible-ai", "concept": "explainable-ai"},
     {"prereq": "explainable-ai", "concept": "feature-attribution"},
     {"prereq": "feature-attribution", "concept": "mechanistic-interpretability"},
-    {"prereq": "transformers", "concept": "mechanistic-interpretability"},
+    {"prereq": "ai-msc/machine-learning-and-perception/lstm-transformers", "concept": "mechanistic-interpretability"},
     {"prereq": "mechanistic-interpretability", "concept": "ai-safety"},
+    {"prereq": "ai-msc/machine-learning-and-perception/deep-reinforcement-learning", "concept": "rlhf"},
     {"prereq": "rlhf", "concept": "ai-safety"}
   ],
   "created": "2026-12-18T14:00:00"

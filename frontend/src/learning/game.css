@@ -258,3 +258,9 @@
 .app:has(.path-screen) > .brand, .app:has(.path-screen) > .app-nav,
 .app:has(.game) > .brand, .app:has(.game) > .app-nav, .game {
   position: relative; left: 50%; transform: translateX(-50%); width: min(96vw, 1800px); }
+
+/* ---- map: which part to show, peeking without a hero ---- */
+.map-parts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.map-parts button { padding: 6px 12px; }
+.peek-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.world-controls select { max-width: 260px; }

@@ -17,7 +17,7 @@ export const api = {
   // learning (B)
   tutor: (body: T.TutorRequest) => post<T.TutorReply>("/tutor", body),
   gameAgent: (body: T.AgentRequest) => post<T.AgentReply>("/agent", body),
-  interviewQuestion: (conceptId: string) => req<T.InterviewQuestion>(`/interview/${conceptId}`),
+  interviewQuestion: (conceptId: string) => req<T.InterviewQuestion>(`/interview/${encodeURIComponent(conceptId)}`),
   interviewJudge: (body: T.InterviewAnswer) => post<T.InterviewResult>("/interview/judge", body),
   quizToday: () => req<T.Card[]>("/quiz/today"),
   quizReview: (cardId: string, quality: number) => post<T.Card>(`/quiz/${cardId}/review`, { quality }),

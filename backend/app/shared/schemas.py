@@ -11,10 +11,11 @@ from pydantic import BaseModel, Field
 # ---------- Knowledge (A produces, B consumes) ----------
 
 class Concept(BaseModel):
-    id: str  # kebab-case, e.g. "backpropagation"
+    id: str  # JKU course id ("<module id>/<course>"; contains slashes) or a side-quest slug
     name: str
-    domain: str  # math | foundations | classical | deep-learning | rl | ...
+    domain: str  # curriculum module id, e.g. "ai-msc/machine-learning-and-perception", or "side-quest"
     description: str = ""
+    year: int | None = None  # recommended curriculum year: 1-3 bachelor, 4-5 master
 
 
 class Edge(BaseModel):
@@ -161,7 +162,7 @@ class Resource(BaseModel):
 
 
 class QuestStep(BaseModel):
-    concept_id: str  # an ontology id, or one of Quest.new_concepts
+    concept_id: str  # a graph concept id, or one of Quest.new_concepts
     title: str
     summary: str  # what to learn here, pitched at the student's level
     resources: list[Resource] = []

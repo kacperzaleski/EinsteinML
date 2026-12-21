@@ -20617,13 +20617,18 @@
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-bsc/data-science/computational-data-analytics",
-   "course": "ai-bsc/data-science/machine-learning-basic-techniques",
+   "prereq": "ai-bsc/data-science/digital-signal-processing",
+   "course": "ai-bsc/data-science/computational-data-analytics",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-bsc/data-science/learning-from-user-generated-data",
-   "course": "ai-bsc/data-science/machine-learning-basic-techniques",
+   "prereq": "ai-bsc/data-science/digital-signal-processing",
+   "course": "ai-bsc/data-science/learning-from-user-generated-data",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-bsc/data-science/digital-signal-processing",
+   "course": "ai-bsc/data-science/visualization",
    "basis": "curriculum year"
   },
   {
@@ -20642,12 +20647,37 @@
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-bsc/data-science/statistics-for-ai",
-   "course": "ai-bsc/data-science/machine-learning-basic-techniques",
+   "prereq": "ai-bsc/data-science/natural-language-processing",
+   "course": "ai-bsc/data-science/computational-data-analytics",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-bsc/data-science/visualization",
+   "prereq": "ai-bsc/data-science/natural-language-processing",
+   "course": "ai-bsc/data-science/learning-from-user-generated-data",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-bsc/data-science/natural-language-processing",
+   "course": "ai-bsc/data-science/visualization",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-bsc/data-science/statistical-machine-learning",
+   "course": "ai-bsc/data-science/computational-data-analytics",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-bsc/data-science/statistical-machine-learning",
+   "course": "ai-bsc/data-science/learning-from-user-generated-data",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-bsc/data-science/statistical-machine-learning",
+   "course": "ai-bsc/data-science/visualization",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-bsc/data-science/statistics-for-ai",
    "course": "ai-bsc/data-science/machine-learning-basic-techniques",
    "basis": "curriculum year"
   },
@@ -20662,16 +20692,6 @@
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-bsc/machine-learning-and-perception/machine-learning-and-pattern-classification",
-   "course": "ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-bsc/machine-learning-and-perception/machine-learning-and-pattern-classification",
-   "course": "ai-bsc/machine-learning-and-perception/machine-learning-unsupervised-techniques",
-   "basis": "curriculum year"
-  },
-  {
    "prereq": "ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques",
    "course": "ai-bsc/machine-learning-and-perception/reinforcement-learning",
    "basis": "curriculum year"
@@ -20679,6 +20699,11 @@
   {
    "prereq": "ai-bsc/machine-learning-and-perception/machine-learning-unsupervised-techniques",
    "course": "ai-bsc/machine-learning-and-perception/reinforcement-learning",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-bsc/machine-learning-and-perception/reinforcement-learning",
+   "course": "ai-bsc/machine-learning-and-perception/machine-learning-and-pattern-classification",
    "basis": "curriculum year"
   },
   {
@@ -20694,11 +20719,6 @@
   {
    "prereq": "ai-bsc/mathematics/mathematics-for-ai-i",
    "course": "ai-bsc/mathematics/numerical-optimization",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-bsc/mathematics/mathematics-for-ai-ii",
-   "course": "ai-bsc/mathematics/mathematics-for-ai-iii",
    "basis": "curriculum year"
   },
   {
@@ -20747,13 +20767,13 @@
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/ai-and-life-sciences/artificial-intelligence-in-life-sciences",
-   "course": "ai-msc/elective-tracks/ai-and-life-sciences/genome-analysis-transcriptomics",
+   "prereq": "ai-msc/elective-tracks/ai-and-life-sciences/biological-sequence-analysis",
+   "course": "ai-msc/elective-tracks/ai-and-life-sciences/artificial-intelligence-in-life-sciences",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/ai-and-life-sciences/deep-learning-for-medical-imaging",
-   "course": "ai-msc/elective-tracks/ai-and-life-sciences/biological-sequence-analysis",
+   "prereq": "ai-msc/elective-tracks/ai-and-life-sciences/biological-sequence-analysis",
+   "course": "ai-msc/elective-tracks/ai-and-life-sciences/structural-bioinformatics",
    "basis": "curriculum year"
   },
   {
@@ -20764,11 +20784,6 @@
   {
    "prereq": "ai-msc/elective-tracks/ai-and-life-sciences/structural-bioinformatics",
    "course": "ai-msc/elective-tracks/ai-and-life-sciences/deep-learning-for-medical-imaging",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/ai-and-life-sciences/structural-bioinformatics",
-   "course": "ai-msc/elective-tracks/ai-and-life-sciences/genome-analysis-transcriptomics",
    "basis": "curriculum year"
   },
   {
@@ -20797,58 +20812,13 @@
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/classical-harmonic-analysis",
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/classical-harmonic-analysis",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/markov-chains",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematische-modelle-in-der-technik",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-von-differentialgleichungen",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-functional-analysis",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-functional-analysis-1-5-ects",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-numerical-analysis",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-probability-theory-and-mathematical-statistics",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-probability-theory-and-mathematical-statistics-1-5-ects",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/stochastic-simulation",
-   "basis": "curriculum year"
-  },
-  {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematical-programming",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/wahrscheinlichkeitstheorie-und-stochastische-prozesse",
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/markov-chains",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {
@@ -20904,6 +20874,11 @@
   {
    "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematik-3",
    "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/wahrscheinlichkeitstheorie-und-stochastische-prozesse",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematische-modelle-in-der-technik",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {
@@ -20912,33 +20887,43 @@
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/mathematik-3",
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-von-differentialgleichungen",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/computer-algebra-for-concrete-mathematics",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/berechenbarkeit-und-komplexit-t",
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-functional-analysis",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/knowledge-representation-and-learning",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/berechenbarkeit-und-komplexit-t",
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-functional-analysis-1-5-ects",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/manyvalued-logic",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/berechenbarkeit-und-komplexit-t",
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-numerical-analysis",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/model-checking",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/berechenbarkeit-und-komplexit-t",
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-probability-theory-and-mathematical-statistics",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {
-   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/planning-and-reasoning-in-artificial-intelligence",
-   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/symbolic-ai/berechenbarkeit-und-komplexit-t",
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/special-topics-probability-theory-and-mathematical-statistics-1-5-ects",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/stochastic-simulation",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
+   "basis": "curriculum year"
+  },
+  {
+   "prereq": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/wahrscheinlichkeitstheorie-und-stochastische-prozesse",
+   "course": "ai-msc/elective-tracks/symbolic-ai-and-mathematical-foundations/mathematical-foundations/numerik-und-optimierung",
    "basis": "curriculum year"
   },
   {

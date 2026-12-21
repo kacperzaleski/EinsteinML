@@ -4,6 +4,8 @@
 finishing the local course setup wizard and preserving parallel Codex changes
 
 ## Done
+- Map = the JKU curriculum: 31 worlds (15 Bachelor, 16 Master), 293 courses; Bachelor/Master/Both switch (default: study level), region stepper + dropdown, map viewable without a hero, course names always visible. Interviews ask about and grade against the course's published learning outcomes. Demo courses and the example quest hang off real courses
+- Fix: knowledge.json edges treated M1/M2 as year 1/2 (26 backwards links); regenerated
 - Map is the start screen again (Path has its own nav button). Regions and the landmarks inside them run left to right in prerequisite order (world.ts travelOrder) instead of around a centre; works for any domain ids, so the JKU modules will lay out by themselves
 - JKU-only content (game side): quiz deck = Studienhandbuch learning outcomes (MC distractors = other real outcomes), classes = the official MSc tracks/foci (curriculum §1 quotes), specs = real modules + courses, items per course (flavor = first learning outcome, rarity = curriculum year). Dropped: fixtures/cards.json, hand-written item catalog, demo distractors, ontology-based class specs
 - Polish: one Einstein (pop-ups sit above the Ask Einstein launcher, no second portrait, hidden during the tour), welcome once a day, header brand + nav bar aligned with the wide Path screen
@@ -34,12 +36,11 @@ finishing the local course setup wizard and preserving parallel Codex changes
 ## Blocked
 
 ## Needs from other
-- A (or the other Claude session, user's call 2026-12-19): **switch the knowledge graph to the JKU Studienhandbuch and drop fixtures/ontology.json** (it was written from LLM memory; the user wants only scraped facts).
-  Source of truth: fixtures/jku/knowledge.json (scripts/jku_scrape.py -> jku_knowledge.py; 293 courses, 1752 skills with k1-k6 levels, 97 edges, every record has its studienhandbuch URL).
-  Wanted shape (user's choice): one Concept per COURSE: id = course id ("ai-msc/machine-learning-and-perception/deep-learning-basic-techniques"),
-  name = course name, domain = module_id (the curriculum module = map region), description = competences. Edges = knowledge.json edges
-  (basis "sequence" or "curriculum year"; no invented prerequisites). Skills stay inside the course (B reads them from knowledge.json for quiz/interview checkpoints).
-  B switches its side (quiz cards from skills, classes = official MSc elective tracks, items from courses) and keeps working with either graph until you switch.
+- A, heads-up (B's human OK'd this edit in your area, 2026-12-21): knowledge/graph.py now serves the JKU curriculum from fixtures/jku/knowledge.json:
+  one concept per course (id = "<module id>/<course>", so ids contain slashes: use {concept_id:path} in routes, encodeURIComponent in URLs), domain = curriculum module,
+  Concept.year = recommended year (new optional field). ingest.py matches by course name only. tests/knowledge moved to JKU ids.
+  Also: path.py:185 caps the LLM at max_tokens=300; with gpt-6-luna 400 was too little for one question (thinking uses it up), so raise it.
+  Still on the old ids, yours to decide: fixtures/ontology.json + scripts/jku_parse.py RULES + docs/jku-courses.html (the app no longer reads them), `ontology` tags in scripts/splits, fixtures/path_demo.json.
 
 ## Side quests + study level (second B agent, worktree EinsteinML-wt2)
 - Note for A: the human (B) OK'd this second B agent working in knowledge/ while A is on scraping. status/A.md is yours (reset to template).

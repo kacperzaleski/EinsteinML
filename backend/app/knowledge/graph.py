@@ -1,4 +1,5 @@
 """Concept graph + gap detection. Owner: A."""
+from app.learning import jku
 from app.shared import mastery, store
 from app.shared.schemas import Concept, ConceptStatus, Course, Edge, Graph, GraphView
 
@@ -7,8 +8,15 @@ WEAK = 0.4  # assessed below this = gap, e.g. an interview's missing_concepts (B
 
 
 def get_graph() -> Graph:
-    """The shared ontology plus this student's side-quest branches (concepts with domain "side-quest")."""
-    g = Graph(**store.load("ontology"))
+    """The JKU curriculum plus this student's side-quest branches (concepts with domain "side-quest").
+
+    One concept per course, one domain per curriculum module, all from fixtures/jku/knowledge.json. Edges are the
+    published course series and the recommended year order; the Studienhandbuch lists no other prerequisites.
+    """
+    k = jku.knowledge()
+    g = Graph(concepts=[Concept(id=c["id"], name=c["name"], domain=c["module_id"], description=c["competences"] or "",
+                                year=jku.year(c["id"]) or None) for c in k["courses"]],
+              edges=[Edge(prereq=e["prereq"], concept=e["course"]) for e in k["edges"]])
     ids = {c.id for c in g.concepts}
     edges = {(e.prereq, e.concept) for e in g.edges}
     for q in store.load("quests", []):

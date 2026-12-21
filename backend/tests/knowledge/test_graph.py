@@ -25,12 +25,21 @@ def _state(cid):
 
 def test_weak_interview_score_is_gap_even_in_course():
     # B records score 0 for each of a judge's missing_concepts
-    mastery.record(MasteryEvent(concept_id="mlp", score=0.0, source="interview"))
-    s = _state("mlp")
+    mastery.record(MasteryEvent(concept_id="ai-bsc/data-science/machine-learning-basic-techniques", score=0.0, source="interview"))
+    s = _state("ai-bsc/data-science/machine-learning-basic-techniques")
     assert s.state == "gap"
-    assert "backpropagation" in s.needed_for  # in-course concepts that build on it
 
 
 def test_middling_score_is_learning():
-    mastery.record(MasteryEvent(concept_id="backpropagation", score=0.5, source="interview"))
-    assert _state("backpropagation").state == "learning"
+    mastery.record(MasteryEvent(concept_id="ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques", score=0.5, source="interview"))
+    assert _state("ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques").state == "learning"
+
+
+def test_graph_is_the_jku_curriculum():
+    from app.learning import jku
+    g = graph.get_graph()
+    assert {c.id for c in g.concepts} == set(jku.courses()) and {c.domain for c in g.concepts} <= set(jku.modules())
+    year = {c.id: c.year for c in g.concepts}
+    pairs = [(e.prereq, e.concept) for e in g.edges]
+    assert len(pairs) == len(set(pairs))
+    assert all(year[a] is None or year[b] is None or year[a] <= year[b] for a, b in pairs)  # never back in time

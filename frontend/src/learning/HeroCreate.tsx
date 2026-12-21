@@ -16,12 +16,12 @@ const EXPERIENCE = [
 ];
 
 const GOALS = [
-  { classId: "sage", title: "Build a strong foundation in ML and statistics" },
+  { classId: "sage", title: "Master the math underneath: analysis, numerics, statistics" },
   { classId: "neuromancer", title: "Understand deep learning and neural networks" },
-  { classId: "seer", title: "Work on computer vision" },
-  { classId: "summoner", title: "Build with language models and AI agents" },
+  { classId: "seer", title: "Use AI for simulations: fluids, particles, equations" },
+  { classId: "summoner", title: "Reason with logic: proofs, model checking, symbolic AI" },
   { classId: "alchemist", title: "Apply AI to biology, health, or medicine" },
-  { classId: "artificer", title: "Build robots and physical AI systems" },
+  { classId: "artificer", title: "Put AI into sensors, devices and machines" },
 ];
 
 export default function HeroCreate({ onCreated, onMoodleImported, current }: { onCreated: (p: Profile) => void; onMoodleImported: () => void; current?: Profile }) {
@@ -146,7 +146,7 @@ export default function HeroCreate({ onCreated, onMoodleImported, current }: { o
                 <p>{cls.description}</p>
                 <p className="small"><b>Role:</b> {cls.role}</p>
                 <p className="small"><b>Weapon:</b> {cls.weapon} · <b>Main stat:</b> {data.stat_names[cls.main_stat]} ·{" "}
-                  <b>Home:</b> {cls.focus_domains.map((d) => theme(d).name).join(", ")}</p>
+                  <b>Home:</b> {[...new Set(cls.focus_domains.map((d) => theme(d).name))].join(", ")}</p>
 
                 <h4>Specialization</h4>
                 <div className="spec-grid">

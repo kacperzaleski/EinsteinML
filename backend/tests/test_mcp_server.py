@@ -19,13 +19,13 @@ def test_tools_are_registered():
 
 def test_skill_tree_and_explore():
     assert "Gaps" in m.skill_tree()
-    out = m.explore_concept("Backpropagation")
-    assert "Behind it" in out and "Multilayer Perceptron" in out
+    out = m.explore_concept("Mathematics for AI II")
+    assert "Behind it" in out and "Mathematics for AI I " in out
     assert "No concept matches" in m.explore_concept("quantum gravity")
 
 
 def test_side_quest_lands_in_the_game():
-    out = m.design_side_quest("XAI to AI safety", "supervised learning")
+    out = m.design_side_quest("XAI to AI safety", "ai-bsc/machine-learning-and-perception/machine-learning-supervised-techniques")
     assert "example quest" in out and "arxiv.org" in out
     assert "From explainable AI" in m.list_side_quests()
     assert "AI Safety" in m.explore_concept("ai-safety")

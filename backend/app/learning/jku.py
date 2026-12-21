@@ -41,4 +41,23 @@ def year(course_id: str) -> int:
     lv = (course(course_id) or {}).get("level") or ""
     if len(lv) == 2 and lv[1].isdigit():
         return int(lv[1]) + (3 if lv[0] == "M" else 0)
-    return 0
+    return 4 if lv == "M" else 0  # "M" without a year: master level
+
+
+def brief(course_id: str) -> str:
+    """The published description of a course, for grounding prompts: competences plus learning outcomes."""
+    c = course(course_id)
+    if not c:
+        return ""
+    skills = "\n".join(f"- {s['title']}{' (' + s['k'] + ')' if s['k'] else ''}: {s['text']}" for s in c["skills"][:12])
+    return f"Course: {c['name']}\nCompetences: {c['competences']}\nLearning outcomes:\n{skills}"[:6000]
+
+
+def related(course_id: str) -> list[str]:
+    """Course ids a judge may name as missing: same module, plus the same program's compulsory modules."""
+    c = course(course_id)
+    if not c:
+        return []
+    electives = ("/area-of-specialization/", "/elective-tracks/")
+    return [x["id"] for x in knowledge()["courses"] if x["module_id"] == c["module_id"]
+            or (x["program"] == c["program"] and not any(e in x["module_id"] for e in electives))]

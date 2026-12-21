@@ -9,6 +9,7 @@ from app.shared.schemas import Assignment, Course
 
 client = TestClient(app)
 TODAY = date(2026, 12, 18)
+MATH1, MATH3 = "ai-bsc/mathematics/mathematics-for-ai-i", "ai-bsc/mathematics/mathematics-for-ai-iii"
 
 
 def _plan(courses, settings=None, progress=None):
@@ -28,23 +29,23 @@ def _asg(id, due_in, concepts):
 
 def test_never_exceeds_daily_budget_or_new_concept_cap():
     s = planner.PlanSettings(daily_minutes=60, max_new_concepts=1)
-    p = _plan(_course(_asg("a", 10, ["backpropagation", "cnn"]), _asg("b", 12, ["pca"])), s)
+    p = _plan(_course(_asg("a", 10, ["ai-bsc/mathematics/mathematics-for-ai-iii", "ai-bsc/machine-learning-and-perception/reinforcement-learning"]), _asg("b", 12, ["ai-bsc/data-science/statistics-for-ai"])), s)
     for d in p.days:
         assert d.load <= 60
         assert sum(i.kind == "learn" for i in d.items) <= 1
 
 
 def test_learns_prereq_gaps_before_working():
-    p = _plan(_course(_asg("a", 30, ["backpropagation"])))
+    p = _plan(_course(_asg("a", 30, [MATH3])))
     items = [i for d in p.days for i in d.items if i.assignment_id == "a"]
     first_work = next(n for n, i in enumerate(items) if i.kind == "work")
     learned = [i.concept_id for i in items[:first_work]]
-    assert "backpropagation" in learned and learned.index("multivariable-calculus") < learned.index("backpropagation")
+    assert MATH3 in learned and learned.index(MATH1) < learned.index(MATH3)
     assert all(i.kind == "work" for i in items[first_work:])
 
 
 def test_most_urgent_first_and_buffer_respected():
-    p = _plan(_course(_asg("later", 40, ["pca"]), _asg("soon", 9, ["linear-regression"])))
+    p = _plan(_course(_asg("later", 40, ["ai-bsc/data-science/statistics-for-ai"]), _asg("soon", 9, ["ai-bsc/mathematics/mathematics-for-ai-ii"])))
     assert [a.id for a in p.assignments] == ["soon", "later"]
     first = next(i for i in p.days[0].items if i.kind != "review")
     assert first.assignment_id == "soon"
@@ -53,7 +54,7 @@ def test_most_urgent_first_and_buffer_respected():
 
 
 def test_impossible_deadline_is_flagged_with_rescue_hint():
-    courses = _course(_asg("rush", 2, ["transformers"]))
+    courses = _course(_asg("rush", 2, [MATH3]))
     plan = planner.with_rescue_hint(
         lambda s: planner.build_plan(courses, kgraph.view(courses), [], {}, s, TODAY),
         planner.PlanSettings(daily_minutes=30))
@@ -71,7 +72,7 @@ def test_done_assignments_drop_out_and_progress_endpoint():
 
 
 def test_rescue_prefers_more_time_over_more_new_concepts():
-    courses = _course(_asg("a", 8, ["linear-regression"]))
+    courses = _course(_asg("a", 8, ["ai-bsc/mathematics/mathematics-for-ai-ii"]))
     plan = planner.with_rescue_hint(
         lambda s: planner.build_plan(courses, kgraph.view(courses), [], {}, s, TODAY),
         planner.PlanSettings(daily_minutes=30, max_new_concepts=2))

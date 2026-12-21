@@ -85,9 +85,9 @@ def _concepts_for(text: str, concepts) -> list[str]:
     words = _tokens(text)
     mapped = []
     for concept in concepts:
-        names = _tokens(f"{concept.name} {concept.id.replace('-', ' ')}")
-        # Avoid mapping on a single generic word; a full phrase or two matching terms is stronger.
-        if names and (len(names) == 1 and next(iter(names)) in words or len(names) > 1 and len(names & words) >= 2):
+        # Concepts are whole courses: every significant word of the course name has to be there.
+        names = _tokens(concept.name) - {"and", "for", "the", "und", "der", "die", "von"}
+        if names and names <= words:
             mapped.append(concept.id)
     return mapped
 

@@ -8,28 +8,61 @@ export const H = 36; // tiles; the width grows with the number of regions
 export const WORLD_H = H * TILE;
 
 export interface Theme {
-  name: string; blurb: string; base: string; alt: string;
-  deco: string[];
+  name: string; // fantasy name (game flavor)
+  official: string; // the curriculum module it stands for
+  base: string; alt: string; deco: string[];
 }
 
-export const THEMES: Record<string, Theme> = {
-  foundations: { name: "The Heartlands", blurb: "Where every journey starts.", base: "#6aa84f", alt: "#78b85a", deco: ["tree", "house"] },
-  math: { name: "Mount Axiom", blurb: "Cold peaks of pure reason.", base: "#8d8d9b", alt: "#9a9aa8", deco: ["mountain"] },
-  tools: { name: "Tinker's Cove", blurb: "Where the tools are forged.", base: "#d9b26f", alt: "#e0bc7c", deco: ["house"] },
-  classical: { name: "The Old Kingdom", blurb: "Proven runes, ancient castles.", base: "#9bc26b", alt: "#a6cb78", deco: ["tree", "tower"] },
-  "deep-learning": { name: "The Deep Forest", blurb: "Layers upon layers of trees.", base: "#2f6b3a", alt: "#36753f", deco: ["pine", "pine", "mushroom"] },
-  rl: { name: "Gambler's Wastes", blurb: "Try, fail, collect reward.", base: "#d8a657", alt: "#cf9b4b", deco: ["cactus"] },
-  agents: { name: "Summoners' Spire", blurb: "Spirits that plan and act.", base: "#6d5a8c", alt: "#76629a", deco: ["tower", "crystal"] },
-  vision: { name: "Crystal Lakes", blurb: "Everything here reflects light.", base: "#8fc7d9", alt: "#9fd1e0", deco: ["crystal"] },
-  "life-science": { name: "Verdant Marsh", blurb: "Life, folded and sequenced.", base: "#4f8a6b", alt: "#5a9675", deco: ["mushroom", "tree"] },
-  "side-quest": { name: "The Wandering Isles", blurb: "Quests you chose for yourself.", base: "#c9a0dc", alt: "#d3ade4", deco: ["crystal", "tree"] },
-  "physical-ai": { name: "Clockwork Peaks", blurb: "Golems learning to walk.", base: "#9a6b4f", alt: "#a5755a", deco: ["gear", "mountain"] },
+type Look = [name: string, base: string, alt: string, deco: string[]];
+// Look per curriculum module, keyed by the last part of its JKU id, so the Bachelor and Master version of a module
+// match. Only names and scenery are invented; which courses belong where comes from the Studienhandbuch.
+const LOOKS: Record<string, Look> = {
+  "ai-basics-and-practical-training": ["The Heartlands", "#6aa84f", "#78b85a", ["tree", "house"]],
+  mathematics: ["Mount Axiom", "#8d8d9b", "#9a9aa8", ["mountain"]],
+  "mathematical-foundations": ["Rune Peaks", "#7c86a8", "#8892b4", ["mountain", "crystal"]],
+  "computer-science": ["Tinker's Cove", "#d9b26f", "#e0bc7c", ["house"]],
+  "data-science": ["Data Delta", "#5fa8a0", "#6cb5ad", ["tree", "house"]],
+  "computer-and-data-science": ["Port Compile", "#c98f5a", "#d29a66", ["house", "tower"]],
+  "machine-learning-and-perception": ["The Deep Forest", "#2f6b3a", "#36753f", ["pine", "pine", "mushroom"]],
+  "knowledge-representation-and-reasoning": ["The Old Kingdom", "#9bc26b", "#a6cb78", ["tree", "tower"]],
+  "symbolic-ai": ["Logic Spire", "#6d5a8c", "#76629a", ["tower", "crystal"]],
+  "ai-for-simulation": ["Crystal Lakes", "#8fc7d9", "#9fd1e0", ["crystal"]],
+  "embedded-intelligence-and-signal-processing": ["Clockwork Hills", "#9a6b4f", "#a5755a", ["gear"]],
+  mechatronics: ["Gearworks", "#a87f5f", "#b3896a", ["gear", "house"]],
+  "ai-and-life-sciences": ["Verdant Marsh", "#4f8a6b", "#5a9675", ["mushroom", "tree"]],
+  "life-sciences": ["Herb Gardens", "#7fae4f", "#8bba5b", ["mushroom", "tree"]],
+  "ai-and-society": ["Council City", "#c4a484", "#cdae90", ["house", "tower"]],
+  "gender-studies": ["Agora", "#d08fa0", "#d99cac", ["house", "tree"]],
+  "seminar-and-practical-training": ["Guild Hall", "#b08a4a", "#ba9556", ["house", "tower"]],
+  "special-topics": ["Curio Bazaar", "#b46a8c", "#be7698", ["house", "crystal"]],
+  miscellaneous: ["The Wilds", "#d8a657", "#cf9b4b", ["cactus"]],
+  "bachelor-s-thesis": ["Bachelor's Gate", "#e0c65a", "#e8d06a", ["tower"]],
+  "master-s-thesis-seminar": ["Master's Gate", "#e0c65a", "#e8d06a", ["tower"]],
+  "side-quest": ["The Wandering Isles", "#c9a0dc", "#d3ade4", ["crystal", "tree"]],
 };
 const OCEAN = { base: "#2b4c7e", alt: "#2f5387" };
-const FALLBACK = { base: "#7a7a5a", alt: "#85856a", deco: ["tree"] };
+const ELECTIVE = "/area-of-specialization/";
 
 export function theme(domain: string): Theme {
-  return THEMES[domain] ?? { name: domain, blurb: "Uncharted lands.", ...FALLBACK };
+  const key = domain.split("/").pop()!;
+  const words = key.replace(/-s-/g, "'s ").replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase())
+    .replace(/\b(ai)\b/gi, "AI");
+  const [name, base, alt, deco] = LOOKS[key] ?? [words, "#7a7a5a", "#85856a", ["tree"]];
+  return { name, official: words + (domain.includes(ELECTIVE) ? " (elective pool)" : ""), base, alt, deco };
+}
+
+// ---- which part of the curriculum to show ----
+export type Part = "ai-bsc" | "ai-msc" | "all";
+export const PARTS: { id: Part; label: string }[] = [
+  { id: "ai-bsc", label: "Bachelor" }, { id: "ai-msc", label: "Master" }, { id: "all", label: "Both" }];
+export const partOf = (domain: string): Part => (domain.startsWith("ai-bsc/") ? "ai-bsc" : domain.startsWith("ai-msc/") ? "ai-msc" : "all");
+
+/** The graph cut down to one program. Side quests belong to every part. */
+export function graphPart(g: Graph, part: Part): Graph {
+  if (part === "all") return g;
+  const concepts = g.concepts.filter((c) => partOf(c.domain) === part || partOf(c.domain) === "all");
+  const ids = new Set(concepts.map((c) => c.id));
+  return { concepts, edges: g.edges.filter((e) => ids.has(e.prereq) && ids.has(e.concept)) };
 }
 
 /** Stable pseudo-random in [0, 1) per (x, y, salt). */
@@ -62,23 +95,25 @@ export function depths(g: Graph): Record<string, number> {
   return memo;
 }
 
-/** Regions in travel order: a region comes after the regions it needs; ties (and cycles) go shallowest first. */
-export function travelOrder(g: Graph, depth: Record<string, number>): string[] {
-  const byDomain: Record<string, number[]> = {};
+/** Regions in travel order. Bachelor before Master; in each: compulsory modules by recommended year, then the elective
+ *  tracks, then the elective pools, then the thesis. Side quests last. Prerequisites between regions always win. */
+export function travelOrder(g: Graph): string[] {
+  const years: Record<string, number[]> = {};
   const domainOf: Record<string, string> = {};
-  for (const c of g.concepts) { (byDomain[c.domain] ??= []).push(depth[c.id]); domainOf[c.id] = c.domain; }
-  const mean = (d: string) => byDomain[d].reduce((a, b) => a + b, 0) / byDomain[d].length;
-  const net: Record<string, number> = {}; // "a>b": edges a->b minus edges b->a
-  for (const e of g.edges) {
-    const a = domainOf[e.prereq], b = domainOf[e.concept];
-    if (!a || !b || a === b) continue;
-    net[`${a}>${b}`] = (net[`${a}>${b}`] ?? 0) + 1;
-    net[`${b}>${a}`] = (net[`${b}>${a}`] ?? 0) - 1;
+  for (const c of g.concepts) {
+    domainOf[c.id] = c.domain;
+    (years[c.domain] ??= []).push(...(c.year ? [c.year] : []));
   }
-  const left = Object.keys(byDomain).sort((a, b) => mean(a) - mean(b) || a.localeCompare(b));
+  const mean = (d: string) => (years[d].length ? years[d].reduce((a, b) => a + b, 0) / years[d].length : 9);
+  const stage = (d: string) => (d.includes("thesis") ? 3 : d.includes(ELECTIVE) ? 2 : d.includes("/elective-tracks/") ? 1 : 0);
+  const program = (d: string) => ["ai-bsc", "ai-msc", "all"].indexOf(partOf(d));
+  const needs = new Set<string>(); // "a>b": region b has a course that builds on one in region a
+  for (const e of g.edges) needs.add(`${domainOf[e.prereq]}>${domainOf[e.concept]}`);
+  const left = Object.keys(years).sort((a, b) =>
+    program(a) - program(b) || stage(a) - stage(b) || mean(a) - mean(b) || a.localeCompare(b));
   const order: string[] = [];
   while (left.length) {
-    const ready = left.findIndex((d) => left.every((o) => o === d || (net[`${o}>${d}`] ?? 0) <= 0));
+    const ready = left.findIndex((d) => left.every((o) => o === d || !needs.has(`${o}>${d}`) || needs.has(`${d}>${o}`)));
     order.push(...left.splice(Math.max(0, ready), 1));
   }
   return order;
@@ -88,7 +123,8 @@ export function buildWorld(g: Graph): World {
   const byDomain: Record<string, string[]> = {};
   for (const c of g.concepts) (byDomain[c.domain] ??= []).push(c.id);
   const depth = depths(g);
-  const domains = travelOrder(g, depth);
+  const domains = travelOrder(g);
+  const year = Object.fromEntries(g.concepts.map((c) => [c.id, c.year ?? 9]));
 
   // Region seeds: one after the other, bigger regions get more room, winding gently up and down.
   const weight = (d: string) => 0.8 + Math.sqrt(byDomain[d].length) / 3;
@@ -127,7 +163,7 @@ export function buildWorld(g: Graph): World {
       for (let x = 1; x < w - 1; x++)
         if (same(x, y) && same(x - 1, y) && same(x + 1, y) && same(x, y - 1) && same(x, y + 1)) inner.push([x, y]);
     inner.sort((a, b) => Math.hypot(a[0] - sx, a[1] - sy) - Math.hypot(b[0] - sx, b[1] - sy) || hash(a[0], a[1]) - hash(b[0], b[1]));
-    const todo = [...byDomain[d]].sort((a, b) => depth[a] - depth[b] || a.localeCompare(b));
+    const todo = [...byDomain[d]].sort((a, b) => year[a] - year[b] || depth[a] - depth[b] || a.localeCompare(b));
     const taken: [number, number][] = [];
     for (const gap of [4, 3, 2, 1]) {
       for (const [x, y] of inner) {
@@ -145,23 +181,24 @@ export function buildWorld(g: Graph): World {
   return { w, domains, owner, centers, nodes, depth };
 }
 
-/** Horizontal runs of tiles with the same fill, to keep the SVG small. */
-export function tileRuns(world: World, fillFor: (domain: string | null, x: number, y: number) => string | null) {
-  const runs: { x: number; y: number; w: number; fill: string }[] = [];
+/** One SVG path per color (rows of same-colored tiles merged): thousands of tiles, a few dozen elements. */
+export function tilePaths(world: World, fillFor: (domain: string | null, x: number, y: number) => string | null) {
+  const paths: Record<string, string> = {};
   for (let y = 0; y < H; y++) {
     let x = 0;
     while (x < world.w) {
       const f = fillFor(world.owner[y * world.w + x], x, y);
       let end = x + 1;
       while (end < world.w && fillFor(world.owner[y * world.w + end], end, y) === f) end++;
-      if (f) runs.push({ x, y, w: end - x, fill: f });
+      if (f) paths[f] = (paths[f] ?? "") + `M${x * TILE},${y * TILE}h${(end - x) * TILE}v${TILE}h${-(end - x) * TILE}z`;
       x = end;
     }
   }
-  return runs;
+  return Object.entries(paths).map(([fill, d]) => ({ fill, d }));
 }
 
+const fills: Record<string, Theme> = {};
 export function tileFill(domain: string | null, x: number, y: number): string {
-  const t = domain ? theme(domain) : OCEAN;
+  const t = domain ? (fills[domain] ??= theme(domain)) : OCEAN;
   return hash(x, y, 1) < 0.3 ? t.alt : t.base;
 }

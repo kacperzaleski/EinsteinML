@@ -68,7 +68,7 @@ def tutor_status(assignment_id: str):
     return {"attempts": attempts, "solution_unlocked": attempts >= 2}
 
 
-@router.get("/interview/{concept_id}", response_model=InterviewQuestion)
+@router.get("/interview/{concept_id:path}", response_model=InterviewQuestion)
 def interview_question(concept_id: str):
     return interview.question(concept_id)
 

@@ -1,17 +1,23 @@
 // Owner: B. The concept graph in disguise: a zoomable tile world.
 // Zoomed out: themed regions (one per domain) with progress. Zoomed in: one landmark per concept,
-// prerequisite edges as roads, fog over regions you haven't discovered yet.
+// prerequisite edges as roads, a light haze over regions you haven't been to yet (you can still look around there).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ConceptState, GraphView } from "../shared/types";
 import type { Profile } from "./rpg";
 import { SpriteDefs } from "./sprites";
-import { TILE, H, WORLD_H, buildWorld, hash, theme, tileFill, tileRuns } from "./world";
+import { TILE, H, WORLD_H, buildWorld, hash, theme, tileFill, tilePaths } from "./world";
 
 const LANDMARK: Record<ConceptState, string> = {
   mastered: "flag", learning: "tent", in_course: "castle", gap: "quest", unknown: "ruin",
 };
 
-const short = (name: string) => (name.length > 15 ? `${name.slice(0, 14)}…` : name);
+/** Course names on two lines of up to 18 characters, cut with an ellipsis if longer (full name: tooltip and panel). */
+function twoLines(name: string): string[] {
+  const cut = (s: string) => (s.length > 18 ? `${s.slice(0, 17)}…` : s);
+  if (name.length <= 18) return [name];
+  const at = name.lastIndexOf(" ", 18);
+  return at > 0 ? [name.slice(0, at), cut(name.slice(at + 1))] : [cut(name)];
+}
 
 interface Props {
   view: GraphView;
@@ -37,8 +43,9 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
     return s;
   }, [view, state, start, profile.hero_class, profile.revealed_domains]);
 
-  const ground = useMemo(() => tileRuns(world, tileFill), [world]);
-  const fog = useMemo(() => tileRuns(world, (d) => (d && !discovered.has(d) ? "fog" : null)), [world, discovered]);
+  const ground = useMemo(() => tilePaths(world, tileFill).map((p) => <path key={p.fill} d={p.d} fill={p.fill} />), [world]);
+  const fog = useMemo(() => tilePaths(world, (d) => (d && !discovered.has(d) ? "#0d0d1f" : null))
+    .map((p) => <path key={p.fill} d={p.d} fill={p.fill} opacity={0.4} pointerEvents="none" />), [world, discovered]);
   const deco = useMemo(() => {
     const occupied = new Set(Object.values(world.nodes).map((n) => `${Math.floor(n.x / TILE)},${Math.floor(n.y / TILE)}`));
     const out: { x: number; y: number; spr: string }[] = [];
@@ -53,7 +60,7 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
           out.push({ x, y, spr: opts[Math.floor(hash(x, y, 6) * opts.length)] });
         }
       }
-    return out;
+    return out.map((d) => <use key={`${d.x},${d.y}`} href={`#spr-${d.spr}`} x={d.x * TILE + 2} y={d.y * TILE + 2} width={TILE - 4} height={TILE - 4} opacity={0.85} />);
   }, [world]);
 
   // ---- pan & zoom ----
@@ -125,7 +132,7 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
   };
 
   const detail = t.k >= fitK.current * 1.7;
-  const far = Math.max(1, Math.min(2.2, fitK.current / t.k)); // keep names readable in the overview
+  const far = Math.max(1, Math.min(5, fitK.current / t.k)); // keep names readable in the overview
   const toWorld = (clientX: number, clientY: number) => {
     const r = size();
     return { x: (clientX - r.left - t.x) / t.k, y: (clientY - r.top - t.y) / t.k };
@@ -145,6 +152,17 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
 
   // The main road: region to region, in travel order.
   const trail = world.domains.map((d) => world.centers[d]);
+
+  // Region by region: the one nearest the middle of the view is "here".
+  const [viewW, setViewW] = useState(0);
+  useEffect(() => { setViewW(size().width); }, [t.k]);
+  const midX = (viewW / 2 - t.x) / t.k;
+  const here = world.domains.reduce((best, d, i) =>
+    (Math.abs(world.centers[d][0] - midX) < Math.abs(world.centers[world.domains[best]][0] - midX) ? i : best), 0);
+  const visit = (i: number) => {
+    const c = world.centers[world.domains[i]];
+    if (c) flyTo(c[0], WORLD_H / 2, fitK.current);
+  };
 
   const regionStats = (d: string) => {
     const ids = view.graph.concepts.filter((c) => c.domain === d).map((c) => c.id);
@@ -166,8 +184,8 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
         <rect width="100%" height="100%" fill="#2b4c7e" />
         <g style={{ transform: `translate(${t.x}px, ${t.y}px) scale(${t.k})`, transformOrigin: "0 0", transition: anim ? "transform .5s ease" : "none" }}
           shapeRendering="crispEdges">
-          {ground.map((r) => <rect key={`g${r.x},${r.y}`} x={r.x * TILE} y={r.y * TILE} width={r.w * TILE} height={TILE} fill={r.fill} />)}
-          {deco.map((d) => <use key={`d${d.x},${d.y}`} href={`#spr-${d.spr}`} x={d.x * TILE + 2} y={d.y * TILE + 2} width={TILE - 4} height={TILE - 4} opacity={0.85} />)}
+          {ground}
+          {deco}
 
           {/* main road through the regions, with arrows pointing forward */}
           <g shapeRendering="auto" pointerEvents="none">
@@ -194,7 +212,7 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
             })}
           </g>
 
-          {fog.map((r) => <rect key={`f${r.x},${r.y}`} x={r.x * TILE} y={r.y * TILE} width={r.w * TILE} height={TILE} fill="#0d0d1f" opacity={0.55} />)}
+          {fog}
 
           {/* landmarks */}
           {view.graph.concepts.map((c) => {
@@ -204,13 +222,15 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
             const sz = s === "unknown" ? TILE : TILE * 1.4;
             return (
               <g key={c.id} className="landmark" onClick={(e) => { e.stopPropagation(); if (!drag.current?.moved) onSelect(c.id); }}>
-                <title>{s === "unknown" && selected !== c.id ? "???" : names[c.id]}</title>
+                <title>{names[c.id]}</title>
                 {selected === c.id && <rect x={n.x - sz / 2 - 3} y={n.y - sz / 2 - 3} width={sz + 6} height={sz + 6} fill="none" stroke="#f2c14e" strokeWidth={2} />}
                 <use href={`#spr-${LANDMARK[s]}`} x={n.x - sz / 2} y={n.y - sz / 2} width={sz} height={sz} opacity={s === "unknown" ? 0.6 : 1}
                   className={s === "gap" ? "pulse" : undefined} />
                 {quests.has(c.id) && <text x={n.x} y={n.y - sz / 2 - 2} textAnchor="middle" fontSize={9} fill="#f2c14e">★</text>}
-                {detail && (s !== "unknown" || selected === c.id || related.has(c.id)) && (
-                  <text x={n.x} y={n.y + sz / 2 + 7} textAnchor="middle" fontSize={5.5} className="label">{short(names[c.id])}</text>
+                {detail && (
+                  <text x={n.x} y={n.y + sz / 2 + 7} textAnchor="middle" fontSize={5} className="label">
+                    {twoLines(names[c.id]).map((line, i) => <tspan key={i} x={n.x} dy={i ? 5.5 : 0}>{line}</tspan>)}
+                  </text>
                 )}
               </g>
             );
@@ -222,16 +242,20 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
           {/* region names */}
           {world.domains.map((d) => {
             const [x, y] = world.centers[d];
-            const th = theme(d), st = regionStats(d), known = discovered.has(d);
+            const th = theme(d), st = regionStats(d);
+            const tiny = far > 1.3; // overview: names only
             return (
               <g key={d} pointerEvents="none" opacity={detail ? 0.35 : 1}>
-                <text x={x} y={y - 20 * far} textAnchor="middle" fontSize={detail ? 9 : 15 * far} className="region-label">
-                  {known ? th.name : "???"}{focusDomains.has(d) ? " ⚑" : ""}
+                <text x={x} y={tiny ? y : y - 30} textAnchor="middle" fontSize={detail ? 9 : tiny ? 10 * far : 15} className="region-label">
+                  {th.name}{focusDomains.has(d) ? " ⚑" : ""}
                 </text>
-                {!detail && (
-                  <text x={x} y={y - 6 * far} textAnchor="middle" fontSize={8 * far} className="region-sub">
-                    {known ? `${st.done}/${st.total} mastered${st.gaps ? ` · ${st.gaps}!` : ""}` : "uncharted"}
-                  </text>
+                {!detail && !tiny && (
+                  <>
+                    <text x={x} y={y - 19} textAnchor="middle" fontSize={8} className="label">{th.official}</text>
+                    <text x={x} y={y - 9} textAnchor="middle" fontSize={8} className="region-sub">
+                      {`${st.done}/${st.total} mastered${st.gaps ? ` · ${st.gaps}!` : ""}`}
+                    </text>
+                  </>
                 )}
               </g>
             );
@@ -239,6 +263,11 @@ export default function WorldMap({ view, profile, selected, onSelect, focus }: P
         </g>
       </svg>
       <div className="world-controls">
+        <button className="ghost" aria-label="Previous region" disabled={here <= 0} onClick={() => visit(here - 1)}>◀</button>
+        <select aria-label="Go to region" value={here} onChange={(e) => visit(Number(e.target.value))}>
+          {world.domains.map((d, i) => <option key={d} value={i}>{i + 1}. {theme(d).name} · {theme(d).official}</option>)}
+        </select>
+        <button className="ghost" aria-label="Next region" disabled={here >= world.domains.length - 1} onClick={() => visit(here + 1)}>▶</button>
         <button className="ghost" onClick={() => zoomBy(1.4)}>+</button>
         <button className="ghost" onClick={() => zoomBy(1 / 1.4)}>−</button>
         <button className="ghost" onClick={() => animateTo(atHero())}>Hero</button>
